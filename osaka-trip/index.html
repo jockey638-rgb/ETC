@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a family trip plan to carry on the phone (3 nights Namba + 1 night Arima onsen ryokan)
+/* VOICE everyday: a family trip plan to carry on the phone (Gimpo-Kansai, 3 nights Namba + 1 night Arima onsen ryokan)
    IDEA a rail route diagram with Namba as the hub station, plus a boarding-pass stub for flights
    PICTURE isochrone map: distance from Namba = ride time, direction = real bearing, day numbers on each stop
    COLOUR white ground, near-black ink, torii vermilion band, ai-indigo support, warm grey panels
@@ -132,60 +132,70 @@ footer{font-size:14px;color:var(--mute)}
 <header class="hero band">
   <div class="wrap">
     <h1>오사카 3박 + 아리마 온천 1박</h1>
-    <p class="lede">난바에서 3박하며 USJ·교토·나라를 다녀오고, 마지막 밤은 고베 뒷산의 아리마 온천 료칸에서 가족끼리만 쓰는 온천으로 마무리합니다. 귀국은 아리마에서 1시간 거리인 고베공항에서 합니다. 아빠·엄마·수능 끝난 딸, 세 사람 기준입니다.</p>
+    <p class="lede">새해 첫날 김포에서 간사이공항으로 들어가 교통이 편한 난바에서 3박하고, 마지막 밤은 아리마 온천의 모토유 류센카쿠에서 보냅니다. 아빠·엄마·수능 끝난 딸, 세 사람 기준입니다.</p>
     <div class="hgrid">
       <div>
-        <div class="fig"><svg id="map" role="img" aria-label="난바 숙소를 중심으로 USJ 30분, 나라 40분, 교토 55분, 고베공항 70분, 아리마 온천 80분 거리를 보여 주는 이동시간 지도"></svg></div>
+        <div class="fig"><svg id="map" role="img" aria-label="난바 숙소를 중심으로 USJ 30분, 나라 40분, 간사이공항 40분, 교토 55분, 아리마 온천 80분 거리를 보여 주는 이동시간 지도"></svg></div>
         <p class="cap">중심에서 멀수록 난바에서 가는 시간이 깁니다(점선 원은 30분·60분). 방향은 대략적인 실제 방위입니다.</p>
       </div>
       <dl class="sum">
-        <div><dt>일정 (예시)</dt><dd>2027년 1월 25일(월) – 29일(금). 평일만 써서 USJ가 덜 붐비고 료칸 요금도 낮습니다. 항공권이 싼 날로 옮겨도 구성은 같고, 료칸만 토요일 밤을 피하면 됩니다.</dd></div>
-        <div><dt>항공</dt><dd>진에어 인천↔고베. 12:50 출발, 귀국편은 고베 15:30 출발. 위탁수하물 15kg 포함</dd></div>
-        <div><dt>숙소</dt><dd>난바·닛폰바시 3박 + 아리마 온천 가족탕 료칸 1박 (저녁·아침 포함)</dd></div>
-        <div><dt>예상 경비 · 3인, 항공 1인 30만원 기준, 쇼핑 제외</dt><dd class="big" id="range">약 408만~578만원</dd></div>
+        <div><dt>일정</dt><dd>2027년 1월 1일(금) – 5일(화). 일본 설 연휴(1/1~3)와 겹쳐 1/1은 백화점 등이 쉬고, 숙박·USJ는 성수기 요금입니다.</dd></div>
+        <div><dt>항공</dt><dd>김포↔간사이(KIX). 김포에서 오사카로 가는 국제선은 간사이공항뿐입니다. 1/1 오전에 출발하고, 1/5 오후 3시 이후 편으로 귀국합니다.</dd></div>
+        <div><dt>숙소</dt><dd>난바 3박(1/1~3) + 모토유 류센카쿠 1박(1/4). 1/1 밤은 연말연시 요금이라 료칸은 연휴가 끝난 월요일 밤으로 잡았습니다.</dd></div>
+        <div><dt>예상 경비 · 3인, 항공 1인 50만원 가정, 쇼핑 제외</dt><dd class="big" id="range">약 482만~679만원</dd></div>
       </dl>
     </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="목차">
-  <a href="#flight">항공권</a><a href="#hotel">오사카 숙소</a><a href="#ryokan">아리마 료칸</a><a href="#plan">일정</a><a href="#budget">경비</a><a href="#tips">교통·제도</a><a href="#todo">체크리스트</a><a href="#src">출처</a>
+  <a href="#flight">공항·항공권</a><a href="#hotel">오사카 숙소</a><a href="#ryokan">아리마 료칸</a><a href="#plan">일정</a><a href="#budget">경비</a><a href="#tips">교통·설 연휴</a><a href="#todo">체크리스트</a><a href="#src">출처</a>
 </nav>
 
 <section class="band" id="flight">
   <div class="wrap">
-    <h2>항공권: 고베공항 왕복</h2>
-    <p class="sub">마지막 밤을 아리마에서 자면 고베공항까지 1시간 남짓이라 가장 편합니다. 진에어 인천–고베는 하루 1편이고, 보내 주신 예약 화면의 시간대를 기준으로 했습니다.</p>
-    <div class="tix">
-      <div class="tk"><div class="stub"><span>가는 편</span><b>1/25</b><span>월요일</span></div>
-        <div class="bd"><div class="leg"><span class="code">ICN</span><span class="tm">12:50 출발</span></div><div class="leg"><span class="code">UKB</span><span class="tm">14:30 도착</span></div></div></div>
-      <div class="tk"><div class="stub"><span>오는 편</span><b>1/29</b><span>금요일</span></div>
-        <div class="bd"><div class="leg"><span class="code">UKB</span><span class="tm">15:30 출발</span></div><div class="leg"><span class="code">ICN</span><span class="tm">18:15 도착</span></div></div></div>
-    </div>
+    <h2>공항: 김포 출발이면 간사이공항</h2>
+    <p class="sub">오사카 주변 공항은 세 곳이지만, 김포에서 출발하는 국제선이 있는 곳은 간사이공항뿐입니다.</p>
     <div class="scroll">
       <table class="stack">
-        <thead><tr><th>구분</th><th>진에어 고베 (추천)</th><th>트리니티 고베</th><th>간사이공항을 쓴다면</th></tr></thead>
+        <thead><tr><th>공항</th><th>김포 출발편</th><th>이번 일정에서</th></tr></thead>
         <tbody>
-          <tr><td>시간</td><td>12:50→14:30, 15:30→18:15</td><td>14:10→15:55, 16:55→18:55 (12/18부터)</td><td>항공사·시간대 선택이 넓음</td></tr>
-          <tr><td>위탁수하물</td><td>15kg 포함</td><td>운임별 (최저 운임 없음, 15kg, 20kg)</td><td>항공사·운임별</td></tr>
-          <tr><td>마지막 날</td><td>아리마 → 산노미야 → 공항, 약 1시간</td><td>같은 경로, 1시간 더 여유</td><td>고베공항에서 고속선 베이셔틀 약 30분(¥1,880)으로 연결, 2시간 이상</td></tr>
-          <tr><td>주의</td><td>하루 1편이라 결항 때 대체편이 적음</td><td>첫날 도착이 늦어 1일차는 저녁만</td><td>오전 귀국편은 아리마 1박과 맞지 않음</td></tr>
+          <tr><td>간사이 (KIX)</td><td>대한항공·아시아나·제주항공·피치 매일 운항</td><td>난바까지 라피트 40분, 아리마에서 약 2시간. <b>추천</b></td></tr>
+          <tr><td>고베 (UKB)</td><td>없음. 한국 노선은 인천·청주 출발 전세편만</td><td>쓰려면 인천 출발로 바꿔야 함</td></tr>
+          <tr><td>이타미 (ITM)</td><td>없음. 국내선 전용</td><td>해당 없음</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note" style="margin-top:12px">고베공항 국제선은 2025년 4월 문을 연 제2터미널을 씁니다. 일본 출국세 3,000엔은 항공권에 포함됩니다. 세 사람을 한 예약번호로 묶어야 좌석을 붙여 지정하기 쉽습니다.</p>
+    <div class="tix" style="margin-top:26px">
+      <div class="tk"><div class="stub"><span>가는 편</span><b>1/1</b><span>금요일</span></div>
+        <div class="bd"><div class="leg"><span class="code">GMP</span><span class="tm">08:10–09:00 출발</span></div><div class="leg"><span class="code">KIX</span><span class="tm">09:50–10:45 도착</span></div></div></div>
+      <div class="tk"><div class="stub"><span>오는 편</span><b>1/5</b><span>화요일</span></div>
+        <div class="bd"><div class="leg"><span class="code">KIX</span><span class="tm">15:00 이후 출발</span></div><div class="leg"><span class="code">GMP</span><span class="tm">17:00 이후 도착</span></div></div></div>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>항공사</th><th>김포 → 간사이</th><th>간사이 → 김포</th></tr></thead>
+        <tbody>
+          <tr><td>아시아나</td><td>OZ1145 08:10→09:50</td><td>확인 필요</td></tr>
+          <tr><td>대한항공</td><td>KE2117 09:00→10:45</td><td>KE2118 12:25→14:20 (1/5에는 이름)</td></tr>
+          <tr><td>제주항공</td><td>08:20 출발편 등</td><td>확인 필요</td></tr>
+          <tr><td>피치</td><td>하루 여러 편</td><td>08:30→10:30, 14:10→16:10 (14:10편은 빠듯)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">시각은 피치 겨울 시간표와 항공편 조회 사이트 기준이라 예약 화면에서 다시 확인하세요. 아시아나는 12월 17일 대한항공 통합 이후 편명이 바뀔 수 있습니다. 1/5은 아리마에서 공항까지 약 2시간 걸리므로 오후 3시 이후 출발편이 편합니다. 연휴 출발·귀국이라 운임이 비싸고 빨리 마감되니 서둘러 예약하세요.</p>
   </div>
 </section>
 
 <section class="band" id="hotel">
   <div class="wrap">
-    <h2>오사카 3박: 난바·닛폰바시</h2>
-    <p class="sub">고베공항(한신선)과 나라(긴테츠선)에 갈아타지 않고 닿는 역이 오사카난바와 긴테츠닛폰바시입니다. 침대 3개(또는 아파트형)인지 객실 설명에서 꼭 확인하고, 무료 취소 요금으로 먼저 잡아 두세요.</p>
+    <h2>오사카 3박: 난바·닛폰바시 (1/1~3)</h2>
+    <p class="sub">라피트로 간사이공항 직통, 긴테츠로 나라 직통, 미도스지선으로 우메다(아리마행 버스)까지 10분인 곳입니다. 설 연휴라 평소보다 비싸고 빨리 차니 침대 3개(또는 아파트형)인 방을 무료 취소 요금으로 먼저 잡아 두세요.</p>
     <div class="scroll">
       <table class="stack">
         <thead><tr><th>목적지</th><th>난바 숙소에서</th><th>시간</th></tr></thead>
         <tbody>
-          <tr><td>고베공항</td><td>한신 쾌속급행 → 고베산노미야, 포트라이너</td><td class="nw">약 1시간 10분</td></tr>
+          <tr><td>간사이공항</td><td>난카이 라피트 직통</td><td class="nw">약 40분</td></tr>
           <tr><td>USJ</td><td>한신 난바선 → 니시쿠조, JR 유메사키선</td><td class="nw">약 30분</td></tr>
           <tr><td>교토</td><td>미도스지선 요도야바시 → 게이한</td><td class="nw">약 55~60분</td></tr>
           <tr><td>나라</td><td>긴테츠 직통</td><td class="nw">약 40분</td></tr>
@@ -201,9 +211,8 @@ footer{font-size:14px;color:var(--mute)}
         <ul>
           <li>13층 천연온천 대욕장·사우나 (15:00~다음 날 10:00), 밤에 무료 라멘</li>
           <li>베이직 트리플 27㎡. 침대 구성이 사이트마다 달라 예약 때 확인 필요</li>
-          <li>한신선·긴테츠선 닛폰바시역과 가까움</li>
         </ul>
-        <p class="price">1박 약 ¥22,000~38,000<small>약 18만~32만원</small></p>
+        <p class="price">1박 약 ¥30,000~48,000<small>약 25만~40만원, 연휴 추정</small></p>
       </article>
       <article class="card">
         <span class="tag">넓게 쓰고 싶다면</span>
@@ -211,21 +220,19 @@ footer{font-size:14px;color:var(--mute)}
         <p class="loc">난카이 난바역 남쪽 출구 도보 약 4분</p>
         <ul>
           <li>패밀리 아파트 35㎡ (2층 침대 + 싱글 침대 2개), 주방·세탁기</li>
-          <li>캐리어 펼칠 공간이 넉넉하고 시장 먹거리를 사 와서 먹기 좋음</li>
-          <li>조식·컨시어지 같은 호텔식 서비스는 간소한 편</li>
+          <li>라피트 타는 난카이 난바역과 가장 가까움</li>
         </ul>
-        <p class="price">1박 약 ¥25,000~40,000<small>약 21만~34만원</small></p>
+        <p class="price">1박 약 ¥32,000~50,000<small>약 27만~42만원, 연휴 추정</small></p>
       </article>
       <article class="card">
         <span class="tag">시장 옆 아파트형</span>
         <h3>아파트먼트 호텔 11 구로몬 4</h3>
         <p class="loc">닛폰바시역 도보 약 5~8분, 도톤보리 약 8분</p>
         <ul>
-          <li>슈피리어 트리플 27㎡ (더블 침대 1 + 싱글 이불)</li>
-          <li>평점 8.8~9.2, 청결 9.4로 후기가 좋은 편</li>
-          <li>체크인 16:00, 체크아웃 10:00으로 일반 호텔보다 빡빡함</li>
+          <li>슈피리어 트리플 27㎡ (더블 침대 1 + 싱글 이불), 청결 평점 9.4</li>
+          <li>체크인 16:00, 체크아웃 10:00으로 빡빡한 편</li>
         </ul>
-        <p class="price">1박 약 ¥18,000~32,000<small>약 15만~27만원</small></p>
+        <p class="price">1박 약 ¥24,000~40,000<small>약 20만~34만원, 연휴 추정</small></p>
       </article>
       <article class="card">
         <span class="tag">가성비</span>
@@ -233,34 +240,41 @@ footer{font-size:14px;color:var(--mute)}
         <p class="loc">난카이·JR 난바역 도보 약 5~7분</p>
         <ul>
           <li>트리플룸 운영 (메리어트 공식 사이트)</li>
-          <li>도톤보리 도보 약 9분, 메리어트 포인트 적립</li>
           <li>트리플은 객실 수가 적어 일찍 마감될 수 있음</li>
         </ul>
-        <p class="price">1박 약 ¥20,000~32,000<small>약 17만~27만원</small></p>
+        <p class="price">1박 약 ¥26,000~40,000<small>약 22만~34만원, 연휴 추정</small></p>
       </article>
     </div>
-    <p class="note" style="margin-top:12px">요금은 1월 평일 3인 1실 기준 추정치이며, 날짜와 예약 시점에 따라 크게 달라집니다. 원화는 100엔=840원으로 환산했습니다.</p>
+    <p class="note" style="margin-top:12px">요금은 설 연휴 3인 1실 기준 추정치이며 날짜와 예약 시점에 따라 크게 달라집니다. 원화는 100엔=840원으로 환산했습니다.</p>
   </div>
 </section>
 
 <section class="band" id="ryokan">
   <div class="wrap">
-    <h2>아리마 료칸 1박: 가족끼리만 쓰는 온천</h2>
-    <p class="sub">아리마는 롯코산 뒤편의 온천 마을로, 철분이 많은 적갈색 금천(金泉)과 무색의 탄산천인 은천(銀泉)이 함께 나옵니다. 가족끼리 쓰는 온천은 아래 두 방식이 있습니다.</p>
-    <div class="tips">
-      <div><h3>전세탕 (貸切風呂, 가시키리부로)</h3><p>료칸 안의 탕을 45~50분 단위로 예약해 가족만 씁니다. 숙박객은 무료인 곳과 1회 4,000~5,500엔을 받는 곳이 있습니다. 체크인 때 선착순으로 시간을 정하는 곳이 많으니 15시 체크인에 맞춰 도착하세요.</p></div>
-      <div><h3>객실 노천탕 (露天風呂付客室)</h3><p>객실 테라스에 탕이 있어 시간 제약 없이 쓸 수 있습니다. 엄마와 딸, 아빠가 번갈아 들어가기 편하지만 요금이 크게 오릅니다. 객실 탕 물이 천연온천(금천·은천)인지 일반 온수인지 객실 설명에서 확인하세요.</p></div>
+    <h2>아리마 료칸 1박: 모토유 류센카쿠 (1/4)</h2>
+    <p class="sub">자란에 올라온 이 료칸의 연말연시 플랜(12/31~1/2 숙박)은 2인 기준 1인 약 ¥135,000~150,000(저녁만 포함)이고, 같은 크기 객실의 12월 평시 플랜은 1인 약 ¥77,000입니다. 1/1 밤을 피해 연휴 직후인 1/4(월) 밤에 넣은 이유입니다.</p>
+    <div class="scroll">
+      <table>
+        <tbody>
+          <tr><td class="nw">위치·송영</td><td>아리마온센역·버스정류장에서 도보 약 10분. 송영 차량은 오후 15~18시(저녁 포함 숙박)와 아침 7~10시에 다니고, 도착하면 료칸에 전화하면 됩니다.</td></tr>
+          <tr><td class="nw">체크인·아웃</td><td>15:00 (저녁 포함이면 18:00까지 도착) / 10:00</td></tr>
+          <tr><td class="nw">가족탕</td><td>전세 노천 가족탕 '사쿠라·카에데', 5인용, 45분 ¥2,160~2,200, 예약제, 15:00~22:45(사이트에 따라 21:45)·7:00~9:45. KNT 시설 정보에는 <b>온천수가 아니라고</b> 적혀 있습니다.</td></tr>
+          <tr><td class="nw">대욕장</td><td>남녀 실내탕 + 노천탕, 적갈색 온천(가온·순환), 15:00~다음 날 9:30</td></tr>
+          <tr><td class="nw">객실·식사</td><td>객실 30개, 다다미방(8~14첩). 저녁은 객실에서 가이세키(고베규 스테이크 플랜 있음). 전용 노천탕이 딸린 '패밀리 스위트'도 있습니다.</td></tr>
+          <tr><td class="nw">요금 (1/4 추정)</td><td>일반 객실 3인 2식 약 ¥70,000~90,000 + 가족탕. 패밀리 스위트는 12월 평시 2인 기준 1인 약 ¥77,000~91,000이라 3인이면 20만엔대로 추정됩니다.</td></tr>
+          <tr><td class="nw">분위기</td><td>실내 수영장, 키즈 코너, 아기용품 대여 등 영유아 가족에 맞춘 료칸입니다.</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="cards">
+    <h3 style="margin-top:26px">가족탕도 온천수로 원한다면</h3>
+    <div class="cards" style="margin-top:12px">
       <article class="card">
-        <span class="tag">무료 전세탕 1순위</span>
+        <span class="tag">무료 전세탕</span>
         <h3>다케토리테이 마루야마 (竹取亭円山)</h3>
-        <p class="loc">아리마온센역·버스정류장에서 무료 송영 약 5분</p>
+        <p class="loc">아리마온센역에서 무료 송영 약 5분</p>
         <ul>
-          <li>숙박객 무료 전세탕 여러 곳. 사이트에 따라 4곳 또는 8곳으로 다르게 나옵니다. 1회 45분, 금천·은천</li>
-          <li>전세탕은 사전 예약제라 숙소 예약 후 희망 시간을 연락</li>
-          <li>은천 객실탕이나 금천 노천탕이 딸린 방도 있음</li>
-          <li>체크인 15:00, 체크아웃 11:00</li>
+          <li>숙박객 무료 전세탕 여러 곳(사이트에 따라 4곳 또는 8곳), 1회 45분, 금천·은천</li>
+          <li>사전 예약제. 체크인 15:00, 체크아웃 11:00</li>
         </ul>
         <p class="price">3인 2식 약 ¥120,000~150,000<small>약 101만~126만원</small></p>
       </article>
@@ -269,152 +283,129 @@ footer{font-size:14px;color:var(--mute)}
         <h3>효에 고요카쿠 (兵衛向陽閣)</h3>
         <p class="loc">아리마온센역 도보 약 6분, 무료 송영</p>
         <ul>
-          <li>금천을 쓰는 정원 딸린 전세 노천탕 2곳 (6인용, 4인용). 50분 ¥4,400~5,500, 11:00~22:00</li>
-          <li>전세탕 1회 무료가 들어간 숙박 플랜도 있음</li>
-          <li>창업 약 700년, 객실 129개의 대형 료칸이라 3인 다다미방을 잡기 쉬움. 대욕장 3곳</li>
+          <li>금천 전세 노천탕 2곳(6인용, 4인용), 50분 ¥4,400~5,500</li>
+          <li>객실 129개 대형 료칸이라 3인 다다미방을 잡기 쉬움</li>
         </ul>
         <p class="price">3인 2식 약 ¥95,000~125,000<small>약 80만~105만원, 전세탕 별도</small></p>
       </article>
-      <article class="card">
-        <span class="tag">시간 제약 없이 쓰려면</span>
-        <h3>아리마 그랜드 호텔 (有馬グランドホテル)</h3>
-        <p class="loc">무료 송영, 온천가 위쪽 언덕의 대형 호텔</p>
-        <ul>
-          <li>금천 노천탕이 딸린 객실(북관 트윈, 별관 '벳쇼 유라' 화양실). 객실에서 식사하는 플랜도 있음</li>
-          <li>전세탕 5곳(유료)이 있어 일반 객실에 전세탕을 더하는 방법도 가능</li>
-          <li>1월 12일(화) 2인 기준 노천탕 객실은 1인 약 ¥85,000~96,000</li>
-          <li>체크인 14:30, 체크아웃 10:30</li>
-        </ul>
-        <p class="price">노천탕 객실 3인 약 ¥200,000~250,000<small>약 168만~210만원</small></p>
-      </article>
-      <article class="card">
-        <span class="tag">가성비</span>
-        <h3>네기야 료후카쿠 (ねぎや陵楓閣)</h3>
-        <p class="loc">온천가 안의 객실 21개 소규모 료칸</p>
-        <ul>
-          <li>추가 요금 없는 전세탕 (예약제, 이메일로 미리 확인 권장)</li>
-          <li>금천·은천을 모두 갖춤</li>
-          <li>송영 여부와 체크인 시간은 예약 때 확인 필요</li>
-        </ul>
-        <p class="price">3인 2식 약 ¥80,000~100,000<small>약 67만~84만원</small></p>
-      </article>
     </div>
-    <p class="note" style="margin-top:12px">요금은 1월 평일, 3인 1실, 저녁·아침 포함 기준 추정치입니다. 같은 료칸도 객실과 식사 플랜에 따라 두 배 가까이 차이 납니다. 예약 사이트에서는 '大人3名'으로 검색하세요. 입탕세(1인 150엔 안팎)는 현지에서 따로 냅니다.</p>
+    <p class="note" style="margin-top:12px">료칸 요금은 1월 평일 3인 1실, 저녁·아침 포함 기준 추정치입니다. 예약 사이트에서는 '大人3名'으로 검색하고, 입탕세(1인 150엔 안팎)는 현지에서 따로 냅니다.</p>
   </div>
 </section>
 
 <section class="band" id="plan">
   <div class="wrap">
     <h2>일정: 오사카 3박, 마지막 밤은 온천</h2>
-    <p class="sub">1~3일차는 난바에서 하루 한 방향씩 다녀오고, 짐은 4일차에 한 번만 옮깁니다. 1월 일몰은 17시 10분 전후라 야외 일정은 오후 4시 전에 끝내는 편이 좋습니다.</p>
+    <p class="sub">1~3일차는 난바에서 하루 한 방향씩 다녀오고, 짐은 4일차에 한 번만 옮깁니다. 설 연휴(1/1~3)라 유명 신사와 USJ가 가장 붐비는 때여서 아침 일찍 움직이는 일정으로 짰습니다.</p>
 
     <div class="day">
-      <div class="dh"><p class="n">1일차 · 1월 25일 (월)</p><h3>고베공항 도착, 도톤보리 야경</h3><p>고베공항 → 산노미야 → 난바 → 도톤보리</p></div>
+      <div class="dh"><p class="n">1일차 · 1월 1일 (금)</p><h3>김포 출발, 오사카 첫 참배</h3><p>간사이공항 → 난바 → 스미요시타이샤 → 도톤보리</p></div>
       <ul class="sch">
-        <li><span class="t">12:50</span><span class="w"><b>인천 출발 (진에어)</b><span>인천공항에서 점심을 먹고 탑승.</span></span></li>
-        <li><span class="t">14:30</span><span class="w"><b>고베공항 도착</b><span>입국심사·세관은 Visit Japan Web QR로.</span></span></li>
-        <li><span class="t">15:20</span><span class="w"><b>포트라이너 → 산노미야, 한신선 → 난바</b><span>포트라이너 18분, 한신 쾌속급행으로 오사카난바까지 약 40분. 닛폰바시 쪽 숙소면 한 정거장 더 가서 긴테츠닛폰바시에서 내립니다.</span></span></li>
-        <li><span class="t">16:45</span><span class="w"><b>체크인, 잠깐 휴식</b></span></li>
-        <li><span class="t">17:30</span><span class="w"><b>도톤보리 야경</b><span>글리코 간판, 톤보리 리버크루즈(약 20분), 호젠지 요코초.</span></span></li>
-        <li><span class="t">19:00</span><span class="w"><b>저녁: 오코노미야키·쿠시카츠</b><span>도톤보리와 우라난바 골목.</span></span></li>
-        <li><span class="t">20:00</span><span class="w"><b>신사이바시스지 상점가</b><span>대부분 21시 전후에 닫습니다.</span></span></li>
+        <li><span class="t">08:10</span><span class="w"><b>김포 출발</b><span>아시아나 08:10편 또는 대한항공 09:00편.</span></span></li>
+        <li><span class="t">09:50</span><span class="w"><b>간사이공항 도착</b><span>입국심사·세관은 Visit Japan Web QR로. 공항역에서 ICOCA 구매.</span></span></li>
+        <li><span class="t">11:05</span><span class="w"><b>난카이 라피트로 난바</b><span>약 40분, 전석 지정석. 호텔에 짐 맡기기.</span></span></li>
+        <li><span class="t">12:30</span><span class="w"><b>점심</b><span>1/1은 쉬는 식당이 많아 도톤보리 일대 대형 체인점이 무난합니다.</span></span></li>
+        <li><span class="t">14:00</span><span class="w"><b>스미요시타이샤 하쓰모데(새해 첫 참배)</b><span>난카이 난바역에서 약 10분. 정초 사흘 동안 오사카에서 가장 붐비는 신사입니다.</span></span></li>
+        <li><span class="t">16:30</span><span class="w"><b>체크인, 휴식</b></span></li>
+        <li><span class="t">17:30</span><span class="w"><b>도톤보리 야경 · 저녁</b><span>글리코 간판, 호젠지 요코초. 리버크루즈는 연말연시 운항 여부를 확인하세요.</span></span></li>
       </ul>
     </div>
 
     <div class="day">
-      <div class="dh"><p class="n">2일차 · 1월 26일 (화)</p><h3>유니버설 스튜디오 재팬</h3><p>평일이라 주말보다 덜 붐비는 날로 배치</p></div>
+      <div class="dh"><p class="n">2일차 · 1월 2일 (토)</p><h3>교토, 인파 전에 일찍</h3><p>신사는 정초 사흘 동안 10시 이후 크게 붐비니 7시에 출발</p></div>
       <ul class="sch">
-        <li><span class="t">07:50</span><span class="w"><b>호텔 출발</b><span>오사카난바(한신 난바선) → 니시쿠조에서 JR 유메사키선 환승 → 유니버설시티, 약 30분.</span></span></li>
-        <li><span class="t">08:30</span><span class="w"><b>입장 대기</b><span>개장 시간은 날짜마다 달라 공식 캘린더 확인. 개장 30~60분 전 도착.</span></span></li>
-        <li><span class="t">개장 직후</span><span class="w"><b>슈퍼 닌텐도 월드</b><span>마리오카트, 동키콩 컨트리. 익스프레스 패스에 입장 확약이 없으면 앱에서 구역 입장 정리권부터 받기.</span></span></li>
-        <li><span class="t">오후</span><span class="w"><b>해리포터 · 할리우드 구역</b><span>플라잉 다이노소어, 할리우드 드림 더 라이드. 해가 빨리 지니 야외 어트랙션 먼저.</span></span></li>
+        <li><span class="t">07:00</span><span class="w"><b>난바 출발</b><span>미도스지선 요도야바시 → 게이한 → 후시미이나리역, 약 60분.</span></span></li>
+        <li><span class="t">08:00</span><span class="w"><b>후시미이나리 신사</b><span>센본도리이 입구까지만 보고 내려와도 충분합니다.</span></span></li>
+        <li><span class="t">10:00</span><span class="w"><b>기요미즈데라</b><span>게이한 기요미즈고조역에서 오르막 도보 약 20분.</span></span></li>
+        <li><span class="t">12:00</span><span class="w"><b>산넨자카 · 니넨자카에서 점심</b></span></li>
+        <li><span class="t">14:00</span><span class="w"><b>야사카 신사 → 기온 하나미코지</b><span>야사카 신사도 참배객이 많습니다.</span></span></li>
+        <li><span class="t">15:30</span><span class="w"><b>가모가와 강변 · 폰토초 산책</b><span>니시키 시장은 정초에 쉬는 가게가 많습니다.</span></span></li>
+        <li><span class="t">17:00</span><span class="w"><b>게이한 기온시조역 → 난바</b><span>약 60분. 저녁은 난바에서.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><p class="n">3일차 · 1월 3일 (일)</p><h3>유니버설 스튜디오 재팬</h3><p>연휴 마지막 날이라 매우 붐빕니다. 익스프레스 패스를 사실상 필수로 보세요.</p></div>
+      <ul class="sch">
+        <li><span class="t">07:30</span><span class="w"><b>호텔 출발</b><span>오사카난바(한신 난바선) → 니시쿠조에서 JR 유메사키선 환승 → 유니버설시티, 약 30분.</span></span></li>
+        <li><span class="t">08:00</span><span class="w"><b>입장 대기</b><span>개장 시간은 공식 캘린더 확인. 개장 1시간 전 도착 목표.</span></span></li>
+        <li><span class="t">개장 직후</span><span class="w"><b>슈퍼 닌텐도 월드</b><span>익스프레스 패스에 입장 확약이 없으면 앱에서 구역 입장 정리권부터 받기.</span></span></li>
+        <li><span class="t">오후</span><span class="w"><b>해리포터 · 할리우드 구역</b><span>해가 빨리 지니 야외 어트랙션 먼저.</span></span></li>
         <li><span class="t">19:00</span><span class="w"><b>시티워크에서 저녁, 난바 복귀</b></span></li>
       </ul>
     </div>
 
     <div class="day">
-      <div class="dh"><p class="n">3일차 · 1월 27일 (수)</p><h3>교토 당일치기</h3><p>게이한 전철 한 줄로 이어지는 동선, 시내버스 없이 이동</p></div>
-      <ul class="sch">
-        <li><span class="t">08:00</span><span class="w"><b>난바 출발</b><span>미도스지선 요도야바시 → 게이한 특급 → 단바바시나 주쇼지마에서 보통 환승 → 후시미이나리역, 약 60분.</span></span></li>
-        <li><span class="t">09:10</span><span class="w"><b>후시미이나리 신사</b><span>센본도리이. 이른 시간일수록 한산합니다. 요쓰쓰지 전망대까지 왕복 약 1시간 30분.</span></span></li>
-        <li><span class="t">11:30</span><span class="w"><b>기요미즈데라</b><span>게이한 기요미즈고조역에서 오르막 도보 약 20분.</span></span></li>
-        <li><span class="t">12:30</span><span class="w"><b>산넨자카 · 니넨자카에서 점심</b><span>유도후나 소바, 골목 상점 구경.</span></span></li>
-        <li><span class="t">14:30</span><span class="w"><b>야사카 신사 → 기온 하나미코지</b><span>전통 거리 산책. 사유지 골목은 촬영 금지 표지를 지켜 주세요.</span></span></li>
-        <li><span class="t">16:00</span><span class="w"><b>니시키 시장 간식</b><span>17시 전후부터 가게가 닫기 시작합니다.</span></span></li>
-        <li><span class="t">17:30</span><span class="w"><b>게이한 기온시조역 → 난바</b><span>약 60분. 저녁은 난바에서.</span></span></li>
-      </ul>
-    </div>
-
-    <div class="day">
-      <div class="dh"><p class="n">4일차 · 1월 28일 (목)</p><h3>나라 반나절, 아리마 온천으로</h3><p>오전 사슴과 대불, 오후에 짐을 찾아 료칸으로. 나라가 빠듯하면 구로몬 시장과 오사카성으로 바꿔도 됩니다.</p></div>
+      <div class="dh"><p class="n">4일차 · 1월 4일 (월)</p><h3>나라 반나절, 아리마 온천으로</h3><p>오전 사슴과 대불, 오후에 짐을 찾아 료칸으로. 나라가 빠듯하면 오사카성(1/2부터 개관, 예년 기준)으로 바꿔도 됩니다.</p></div>
       <ul class="sch">
         <li><span class="t">08:00</span><span class="w"><b>체크아웃, 짐은 프런트에 맡기기</b></span></li>
         <li><span class="t">08:20</span><span class="w"><b>긴테츠 오사카난바 → 긴테츠나라</b><span>쾌속급행 약 40분, 환승 없음.</span></span></li>
         <li><span class="t">09:10</span><span class="w"><b>나라공원 · 도다이지</b><span>사슴 센베이, 대불전. 역에서 도보 약 20분.</span></span></li>
-        <li><span class="t">11:15</span><span class="w"><b>이른 점심 후 난바 복귀</b><span>감잎초밥(가키노하스시) 등. 12시쯤 열차를 타면 12시 40분 전후 난바 도착.</span></span></li>
-        <li><span class="t">12:45</span><span class="w"><b>짐 찾기 → 미도스지선 우메다</b><span>난바에서 우메다까지 약 10분.</span></span></li>
-        <li><span class="t">13:40</span><span class="w"><b>한큐 고속버스 → 아리마 온천</b><span>오사카우메다 출발, 약 1시간. 편도씩 예약하는 좌석제라 미리 예약하고, 시각은 예약 때 확정합니다.</span></span></li>
-        <li><span class="t">14:45</span><span class="w"><b>아리마 도착 → 료칸 송영 → 체크인</b><span>정류장에 도착하면 료칸에 전화. 체크인할 때 가족탕 시간부터 정합니다.</span></span></li>
-        <li><span class="t">15:30</span><span class="w"><b>온천가 산책</b><span>유모토자카 골목, 공중탕 긴노유·킨노유, 탄산센베이, 아리마 사이다.</span></span></li>
-        <li><span class="t">17:00</span><span class="w"><b>가족탕 1회차</b><span>저녁 식사 전에.</span></span></li>
-        <li><span class="t">18:30</span><span class="w"><b>가이세키 저녁</b><span>고베규가 들어간 플랜이면 따로 고베규를 먹지 않아도 됩니다.</span></span></li>
-        <li><span class="t">21:00</span><span class="w"><b>대욕장 또는 객실탕</b><span>대욕장은 남녀 분리입니다.</span></span></li>
+        <li><span class="t">11:15</span><span class="w"><b>이른 점심 후 난바 복귀</b><span>12시쯤 열차를 타면 12시 40분 전후 난바 도착.</span></span></li>
+        <li><span class="t">12:45</span><span class="w"><b>짐 찾기 → 미도스지선 우메다</b><span>약 10분.</span></span></li>
+        <li><span class="t">13:40</span><span class="w"><b>한큐 고속버스 → 아리마 온천</b><span>약 1시간. 편도씩 예약하는 좌석제라 미리 예약하세요.</span></span></li>
+        <li><span class="t">14:45</span><span class="w"><b>아리마 도착 → 송영 → 체크인</b><span>송영은 15시부터라 정류장에서 전화하거나 도보 10분. 체크인할 때 가족탕 시간부터 정합니다.</span></span></li>
+        <li><span class="t">15:30</span><span class="w"><b>온천가 산책</b><span>유모토자카 골목, 공중탕 킨노유·긴노유, 탄산센베이.</span></span></li>
+        <li><span class="t">17:00</span><span class="w"><b>가족탕 (45분)</b></span></li>
+        <li><span class="t">18:00</span><span class="w"><b>객실에서 가이세키 저녁</b></span></li>
+        <li><span class="t">20:30</span><span class="w"><b>대욕장 (온천)</b><span>남녀 분리, 다음 날 9:30까지.</span></span></li>
       </ul>
     </div>
 
     <div class="day">
-      <div class="dh"><p class="n">5일차 · 1월 29일 (금)</p><h3>아침 온천, 고베 점심, 귀국</h3><p>아리마 → 산노미야 → 고베공항</p></div>
+      <div class="dh"><p class="n">5일차 · 1월 5일 (화)</p><h3>아침 온천, 간사이공항으로</h3><p>아리마 → 산노미야 → 간사이공항, 약 2시간</p></div>
       <ul class="sch">
-        <li><span class="t">07:00</span><span class="w"><b>아침 온천</b><span>대욕장이나 전세탕. 전세탕 아침 시간대는 전날 함께 예약.</span></span></li>
-        <li><span class="t">08:00</span><span class="w"><b>료칸 조식</b></span></li>
-        <li><span class="t">10:30</span><span class="w"><b>체크아웃 → 송영 차량으로 버스정류장</b></span></li>
-        <li><span class="t">11:00</span><span class="w"><b>버스로 산노미야</b><span>약 30~45분. 산노미야역 코인로커에 짐 보관. 큰 캐리어용 칸은 적은 편입니다.</span></span></li>
-        <li><span class="t">12:00</span><span class="w"><b>고베 점심</b><span>고베규 철판구이 런치나 난킨마치(차이나타운). 짐이 많으면 공항으로 바로 가서 공항에서 먹어도 됩니다.</span></span></li>
-        <li><span class="t">13:10</span><span class="w"><b>포트라이너 → 고베공항</b><span>약 18분. 출발 2시간 전 도착 목표.</span></span></li>
-        <li><span class="t">15:30</span><span class="w"><b>고베 출발 → 18:15 인천 도착</b></span></li>
+        <li><span class="t">07:00</span><span class="w"><b>아침 온천</b><span>대욕장이나 가족탕(7:00~9:45 예약).</span></span></li>
+        <li><span class="t">08:00</span><span class="w"><b>조식</b></span></li>
+        <li><span class="t">10:00</span><span class="w"><b>체크아웃 → 송영 차량으로 버스정류장</b></span></li>
+        <li><span class="t">10:30</span><span class="w"><b>버스로 고베 산노미야</b><span>약 30~45분.</span></span></li>
+        <li><span class="t">11:30</span><span class="w"><b>산노미야에서 점심</b><span>고베규 런치. 출발이 이르면 생략하고 바로 공항으로.</span></span></li>
+        <li><span class="t">13:00</span><span class="w"><b>리무진버스 → 간사이공항</b><span>약 65~80분, 1인 2,000엔 안팎.</span></span></li>
+        <li><span class="t">14:30</span><span class="w"><b>공항 도착, 면세 환급 확인, 탑승수속</b></span></li>
+        <li><span class="t">16:00</span><span class="w"><b>간사이 출발 → 김포</b><span>오후 3시 이후 출발편 기준.</span></span></li>
       </ul>
     </div>
 
-    <div class="alt"><p><b>바꿔 쓰는 방법</b> 비가 오면 4일차 오전을 가이유칸 수족관이나 오사카성 천수각으로 바꾸세요. 간사이공항으로 귀국한다면 5일차에 고베공항에서 고속선 베이셔틀(약 30분)을 타고 넘어가면 되는데, 오후 늦게 출발하는 편이어야 합니다.</p></div>
+    <div class="alt"><p><b>료칸을 1/1 밤으로 당긴다면</b> 마지막 날 공항 이동이 라피트 40분으로 편해지고, 백화점이 쉬는 설날을 온천에서 보낼 수 있습니다. 대신 연말연시 요금이라 1박 요금이 평소의 약 2배이고, 1/1 낮에 간사이공항에서 아리마까지 리무진버스와 노선버스로 약 2시간 이동해야 합니다.</p></div>
   </div>
 </section>
 
 <section class="band" id="budget">
   <div class="wrap">
-    <h2>경비: 선택에 따라 약 408만~578만원</h2>
+    <h2>경비: 선택에 따라 약 482만~679만원</h2>
     <p class="sub">항공권에 실제 운임을 넣고 숙소를 고르면 합계가 다시 계산됩니다. 쇼핑은 빼고, 식비는 1인 하루 9,000엔에서 료칸 저녁·아침을 뺐습니다.</p>
     <div class="calc">
       <form class="ctl" id="cf">
         <label for="fl">항공권 1인 왕복 (원)
-          <input type="number" id="fl" value="300000" min="50000" max="3000000" step="10000" inputmode="numeric"></label>
-        <label for="ho">오사카 호텔 (3박, 3인 1실)
-          <select id="ho"><option value="dormy">도미인 프리미엄 난바 · 1박 약 ¥30,000</option><option value="mimaru">미마루 난바 · 1박 약 ¥32,500</option><option value="ah11">아파트먼트 호텔 11 구로몬 4 · 1박 약 ¥25,000</option><option value="fair">페어필드 난바 · 1박 약 ¥26,000</option></select></label>
-        <label for="ry">아리마 료칸 (1박, 3인 2식)
-          <select id="ry"><option value="taketori">다케토리테이 마루야마 · 약 ¥135,000</option><option value="hyoe">효에 고요카쿠 · 약 ¥110,000 (전세탕 포함)</option><option value="grand">아리마 그랜드 노천탕 객실 · 약 ¥225,000</option><option value="negiya">네기야 료후카쿠 · 약 ¥90,000</option></select></label>
-        <div class="chk"><input type="checkbox" id="ex" checked><label for="ex" style="display:block">USJ 익스프레스 패스 (1인 약 ¥15,000)</label></div>
+          <input type="number" id="fl" value="500000" min="50000" max="3000000" step="10000" inputmode="numeric"></label>
+        <label for="ho">오사카 호텔 (3박, 3인 1실, 연휴)
+          <select id="ho"><option value="dormy">도미인 프리미엄 난바 · 1박 약 ¥39,000</option><option value="mimaru">미마루 난바 · 1박 약 ¥41,000</option><option value="ah11">아파트먼트 호텔 11 구로몬 4 · 1박 약 ¥32,000</option><option value="fair">페어필드 난바 · 1박 약 ¥33,000</option></select></label>
+        <label for="ry">아리마 료칸 (1/4, 3인 2식)
+          <select id="ry"><option value="ryu">류센카쿠 일반 객실 + 가족탕 · 약 ¥82,000</option><option value="suite">류센카쿠 패밀리 스위트 · 약 ¥230,000</option><option value="taketori">다케토리테이 마루야마 · 약 ¥135,000</option><option value="hyoe">효에 고요카쿠 · 약 ¥115,000 (전세탕 포함)</option></select></label>
+        <div class="chk"><input type="checkbox" id="ex" checked><label for="ex" style="display:block">USJ 익스프레스 패스 (1인 약 ¥20,000)</label></div>
         <label for="fx">환율 (100엔당 원)
           <input type="number" id="fx" value="840" min="500" max="1500" step="10" inputmode="numeric"></label>
       </form>
       <div>
-        <div class="tot" id="tot">약 496만원</div>
-        <p class="pp" id="pp">1인당 약 165만원 · 쇼핑 제외</p>
+        <div class="tot" id="tot">약 550만원</div>
+        <p class="pp" id="pp">1인당 약 183만원 · 쇼핑 제외</p>
         <div class="rows" id="rows"></div>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">USJ 스튜디오 패스는 날짜별 변동가(성인 8,900엔부터)라 1인 9,500엔으로 잡았습니다. 딸도 성인 요금(만 12세 이상)입니다. 진에어 운임을 확인하면 항공권 칸에 1인 왕복 금액을 넣으세요.</p>
+    <p class="note" style="margin-top:16px">항공권 기본값 1인 50만원은 설 연휴 김포–간사이 왕복을 가정한 값입니다. USJ는 날짜별 변동가라 연휴 최고 가격대를 가정해 1인 10,900엔, 익스프레스 패스는 1인 약 2만엔으로 잡았습니다. 딸도 성인 요금입니다.</p>
   </div>
 </section>
 
 <section class="band" id="tips">
   <div class="wrap">
-    <h2>교통과 바뀐 제도</h2>
-    <p class="sub">2026년에 바뀐 세금·면세 제도가 있어 예전 후기와 다를 수 있습니다.</p>
+    <h2>교통과 설 연휴</h2>
+    <p class="sub">일본은 1월 1~3일이 설 연휴라 문을 닫는 곳과 붐비는 곳이 평소와 다릅니다.</p>
     <div class="tips">
-      <div><h3>고베공항 ↔ 난바</h3><p>포트라이너로 산노미야까지 18분(¥340), 한신 쾌속급행으로 오사카난바까지 약 40분입니다. 교통카드는 ICOCA 하나면 되고, 오사카 메트로·긴테츠·한신·한큐는 컨택리스 신용카드 터치 승차도 됩니다.</p></div>
-      <div><h3>우메다 → 아리마</h3><p>한큐 고속버스로 약 1시간, 1인 ¥1,100~1,400입니다. 왕복 요금 없이 편도씩 예약합니다. 열차로 가면 세 번 갈아타야 해서 캐리어가 있을 땐 버스가 편합니다.</p></div>
-      <div><h3>아리마 → 고베공항</h3><p>산노미야까지 버스로 약 30~45분, 포트라이너로 18분입니다. 고속버스와 산노미야행 버스 모두 시간표를 출발 전에 확인하세요.</p></div>
-      <div><h3>면세는 이제 환급 방식</h3><p>2026년 11월 1일부터 매장에서는 세금 포함 가격으로 결제하고, 출국할 때 공항 세관 확인을 받은 뒤 돌려받습니다. 고베공항 국제선은 규모가 작으니 환급 확인 절차를 미리 알아 두세요.</p></div>
-      <div><h3>출국세 · 숙박세 · 입탕세</h3><p>출국세 1인 3,000엔은 항공권에 포함됩니다. 오사카 숙박세는 1인 1박 200~500엔(요금 구간별), 아리마 료칸은 입탕세 1인 150엔 안팎을 현지에서 냅니다.</p></div>
+      <div><h3>간사이공항 ↔ 난바</h3><p>난카이 라피트 약 40분, 1,490엔. ICOCA 하나면 되고, 오사카 메트로·긴테츠·한신·한큐는 컨택리스 신용카드 터치 승차도 됩니다.</p></div>
+      <div><h3>난바 → 아리마</h3><p>미도스지선으로 우메다(10분), 한큐 고속버스로 아리마(약 1시간, 1인 ¥1,100~1,400)입니다. 왕복 요금 없이 편도씩 예약합니다.</p></div>
+      <div><h3>아리마 → 간사이공항</h3><p>직통 대중교통은 없습니다. 버스로 산노미야(30~45분), 리무진버스로 간사이공항(65~80분)이 가장 단순합니다. 고베공항에서 고속선 베이셔틀(약 30분, ¥1,880)로 건너가는 방법도 있습니다.</p></div>
+      <div><h3>설 연휴에 달라지는 것</h3><p>오사카 백화점은 1/1 휴무, 1/2~3부터 첫 세일과 복주머니(후쿠부쿠로) 판매를 시작합니다. 오사카성 천수각은 예년 기준 12/28~1/1 휴관입니다. 후시미이나리·스미요시타이샤 같은 큰 신사는 1/1~3 참배 인파가 몰립니다.</p></div>
+      <div><h3>면세 · 세금</h3><p>면세는 2026년 11월부터 출국 때 공항 세관 확인 후 돌려받는 방식입니다. 출국세 3,000엔은 항공권에 포함되고, 오사카 숙박세 1인 1박 200~500엔과 아리마 입탕세 150엔 안팎은 현지에서 냅니다.</p></div>
       <div><h3>날씨와 입국 준비</h3><p>1월 오사카는 낮 9~10℃, 아침 2~3℃ 안팎이고 산속인 아리마와 교토의 아침은 더 춥습니다. Visit Japan Web에 세 사람을 미리 등록하면 입국·세관을 QR로 통과합니다.</p></div>
     </div>
   </div>
@@ -423,13 +414,13 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="todo">
   <div class="wrap">
     <h2>예약 체크리스트</h2>
-    <p class="sub">체크한 항목은 이 기기에 저장됩니다.</p>
+    <p class="sub">체크한 항목은 이 기기에 저장됩니다. 연휴라 항공·숙소부터 서두르세요.</p>
     <ul class="cl">
-      <li><label><input type="checkbox" id="c1"><span>항공권: 진에어 고베, 3인 한 예약번호, 수하물 15kg 포함 확인</span></label></li>
-      <li><label><input type="checkbox" id="c2"><span>오사카 호텔 3박: 침대 3개, 무료 취소 요금</span></label></li>
-      <li><label><input type="checkbox" id="c3"><span>아리마 료칸 1박: 大人3名, 저녁·아침 포함 플랜, 가족탕 예약 방법 확인</span></label></li>
-      <li><label><input type="checkbox" id="c4"><span>우메다 → 아리마 한큐 고속버스 좌석 예약 (4일차)</span></label></li>
-      <li><label><input type="checkbox" id="c5"><span>USJ 스튜디오 패스·익스프레스 패스 구매 (2일차 날짜 지정)</span></label></li>
+      <li><label><input type="checkbox" id="c1"><span>항공권: 김포↔간사이, 1/1 오전편·1/5 오후 3시 이후 편, 3인 한 예약번호</span></label></li>
+      <li><label><input type="checkbox" id="c2"><span>오사카 호텔 1/1~3 3박: 침대 3개, 무료 취소 요금</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span>모토유 류센카쿠 1/4: 大人3名, 저녁·아침 포함 플랜, 가족탕 예약 방법 확인</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>우메다 → 아리마 한큐 고속버스 좌석 예약 (1/4)</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span>USJ 스튜디오 패스·익스프레스 패스 (1/3 날짜 지정)</span></label></li>
       <li><label><input type="checkbox" id="c6"><span>세 사람 여권 유효기간 확인</span></label></li>
       <li><label><input type="checkbox" id="c7"><span>Visit Japan Web 등록 (3인)</span></label></li>
       <li><label><input type="checkbox" id="c8"><span>eSIM 또는 로밍, 여행자보험</span></label></li>
@@ -444,15 +435,21 @@ footer{font-size:14px;color:var(--mute)}
     <h2>출처</h2>
     <p class="sub">2026년 12월 5일에 확인했습니다. 항공·숙소 요금은 검색 결과와 통상 시세로 잡은 추정치이니 예약할 때 다시 확인하세요.</p>
     <ol class="src">
-      <li><a href="https://www.japanryokanguide.com/ko/blog/best-ryokans-arima">아리마 온천 료칸 가이드 (2026년 5월 확인)</a></li>
+      <li><a href="https://www.city.kobe.lg.jp/a11380/536880289576.html">고베공항 국제 전세편 2026년 겨울 스케줄 (고베시)</a></li>
+      <li><a href="https://www.flypeach.com/application/files/8917/9245/8562/20261021_W26_20261025-20270327_int_JP.pdf">피치 국제선 2026년 겨울 시간표</a></li>
+      <li><a href="https://uk.trip.com/flights/status-ke2117">대한항공 KE2117 운항 정보 (Trip.com)</a></li>
+      <li><a href="https://www.planemapper.com/flights/KE2118">대한항공 KE2118 운항 정보 (Planemapper)</a></li>
+      <li><a href="https://yado.knt.co.jp/st/S280247/">모토유 류센카쿠 시설 정보 (KNT)</a></li>
+      <li><a href="https://www.jalan.net/yad325092/plan/">모토유 류센카쿠 요금 플랜 (자란)</a></li>
+      <li><a href="https://www.jalan.net/yad325092/qa/">모토유 류센카쿠 Q&amp;A (자란)</a></li>
       <li><a href="https://yado.knt.co.jp/st/S280050/">다케토리테이 마루야마 시설 정보 (KNT)</a></li>
-      <li><a href="https://icotto.jp/hotels-2805/">다케토리테이 마루야마 객실·요금 (icotto)</a></li>
-      <li><a href="https://www.cocolocala.jp/hotels/463832">다케토리테이 마루야마 전세탕 (cocolocala)</a></li>
       <li><a href="https://yado.knt.co.jp/st/S280043/?fgid=a4216">효에 고요카쿠 전세탕·송영 (KNT)</a></li>
-      <li><a href="https://icotto.jp/hotels-324/">아리마 그랜드 호텔 객실·요금 (icotto)</a></li>
       <li><a href="https://enjoy-osaka-kyoto-kobe.com/ko/article/a/arima-onsen-access/">오사카·고베에서 아리마 온천 가는 법</a></li>
       <li><a href="https://www.nta.co.jp/bus/route/osakaarimaonsen-osakaumeda-arimaonsen">한큐 고속버스 오사카–아리마 (일본여행)</a></li>
       <li><a href="https://www.kansai-airport.or.jp/access/from-airport/ferry">고베–간사이공항 베이셔틀 (간사이공항)</a></li>
+      <li><a href="https://www.moocota.com/department-nenmatsu-nenshi/">오사카 백화점 연말연시 영업</a></li>
+      <li><a href="https://www.museum.or.jp/museum/5368">오사카성 천수각 휴관일 (박물관 정보)</a></li>
+      <li><a href="https://rurubu.jp/andmore/spot/80027318/hatsumode">후시미이나리 신사 새해 참배 (루루부)</a></li>
       <li><a href="https://www.japan.travel/ko/kr/topic/2026nyeon-7weol-1ilbuteo-jeogyongdoeneun-gugjegwangwangyeogaegse-insang-annae/">국제관광여객세 인상 안내 (일본정부관광국)</a></li>
       <li><a href="https://www.japan.travel/ko/kr/topic/saesosig-2026nyeon-11weolbuteo-sobija-myeonse-jedoga-ripeondeu-bangsigeuro-baggwibnida/">면세 제도 리펀드 방식 전환 (일본정부관광국)</a></li>
       <li><a href="https://osaka-info.jp/ko/information/to-tourist/news-lodging-tax/">오사카 숙박세 (오사카관광국)</a></li>
@@ -461,7 +458,6 @@ footer{font-size:14px;color:var(--mute)}
       <li><a href="https://osaka-info.jp/en/spot/mimaruosaka/">미마루 오사카 난바 스테이션 (오사카관광국)</a></li>
       <li><a href="https://www.marriott.com/ko/hotels/osafn-fairfield-osaka-namba/rooms/">페어필드 바이 메리어트 오사카 난바 객실</a></li>
       <li><a href="https://www.japan-guide.com/e/e2359_credit_card_tap.html">일본 철도 신용카드 터치 승차 (japan-guide)</a></li>
-      <li><a href="https://www.judal.co.kr/usMarket/10/fx">원·엔 환율 일별 시세 (주달)</a></li>
     </ol>
   </div>
 </section>
@@ -472,10 +468,10 @@ footer{font-size:14px;color:var(--mute)}
 {
 const svg=document.getElementById('map');
 const P=[
-  {n:'교토',d:'3일차',r:'게이한 경유',m:55,a:-57,p:'tr'},
+  {n:'교토',d:'2일차',r:'게이한 경유',m:55,a:-57,p:'tr'},
   {n:'나라',d:'4일차',r:'긴테츠 직통',m:40,a:-4,p:'t'},
-  {n:'USJ',d:'2일차',r:'한신+JR',m:30,a:182,p:'l'},
-  {n:'고베공항',d:'1·5일차',r:'한신+포트라이너',m:70,a:165,p:'b'},
+  {n:'간사이공항',d:'1·5일차',r:'난카이 라피트',m:40,a:128,p:'b'},
+  {n:'USJ',d:'3일차',r:'한신+JR',m:30,a:182,p:'l'},
   {n:'아리마 온천',d:'4·5일차',r:'우메다 경유 버스',m:80,a:212,p:'t'}
 ];
 const tw=(s,fs)=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)>0x1100?fs:fs*.6),0);
@@ -509,12 +505,12 @@ const mapObs=new ResizeObserver(draw);
 mapObs.observe(svg);
 
 const $=id=>document.getElementById(id);
-const KEY='osaka-trip-2027-arima';
+const KEY='osaka-trip-2027-newyear';
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const HO={dormy:30000,mimaru:32500,ah11:25000,fair:26000};
-const RY={taketori:135000,hyoe:110000,grand:225000,negiya:90000};
+const HO={dormy:39000,mimaru:41000,ah11:32000,fair:33000};
+const RY={ryu:82000,suite:230000,taketori:135000,hyoe:115000};
 const tax=pp=>pp<5000?0:pp<15000?200:pp<20000?400:500;
 const calc=(fl,ho,ry,ex,fx)=>{
   const k=fx/100,hy=HO[ho]*3+tax(HO[ho]/3)*3*3,ryo=RY[ry]+150*3;
@@ -522,11 +518,11 @@ const calc=(fl,ho,ry,ex,fx)=>{
     ['항공권 3인 왕복',fl*3,0],
     ['오사카 호텔 3박 + 숙박세',hy*k,hy],
     ['아리마 료칸 1박 (2식·입탕세)',ryo*k,ryo],
-    ['USJ 스튜디오 패스',28500*k,28500],
-    ['USJ 익스프레스 패스',ex?45000*k:0,ex?45000:0],
+    ['USJ 스튜디오 패스',32700*k,32700],
+    ['USJ 익스프레스 패스',ex?60000*k:0,ex?60000:0],
     ['교통 (공항·교토·나라·아리마)',30000*k,30000],
     ['식비 (료칸 저녁·아침 제외)',120000*k,120000],
-    ['입장료 · 크루즈',18000*k,18000],
+    ['입장료 · 기타',18000*k,18000],
     ['통신 · 여행자보험',120000,0]
   ];
 };
@@ -535,7 +531,7 @@ const man=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만원';
 const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
 const num=(id,lo,hi,d)=>{const v=Number($(id).value);return v>=lo&&v<=hi?v:d};
 const render=()=>{
-  const fx=num('fx',500,1500,840),fl=num('fl',50000,3000000,300000);
+  const fx=num('fx',500,1500,840),fl=num('fl',50000,3000000,500000);
   const r=calc(fl,$('ho').value,$('ry').value,$('ex').checked,fx),tot=sum(r),mx=Math.max(...r.map(x=>x[1]));
   $('tot').textContent='약 '+man(tot);
   $('pp').textContent='1인당 약 '+man(tot/3)+' · 쇼핑 제외';
@@ -547,7 +543,7 @@ if(st.ho&&HO[st.ho])$('ho').value=st.ho;
 if(st.ry&&RY[st.ry])$('ry').value=st.ry;
 if(typeof st.ex==='boolean')$('ex').checked=st.ex;
 if(st.fx)$('fx').value=st.fx;
-const lo=sum(calc(300000,'ah11','negiya',false,840)),hi=sum(calc(300000,'mimaru','grand',true,840));
+const lo=sum(calc(500000,'ah11','ryu',false,840)),hi=sum(calc(500000,'mimaru','suite',true,840));
 $('range').textContent='약 '+Math.round(lo/10000)+'만~'+man(hi);
 $('cf').addEventListener('input',render);
 $('cf').addEventListener('change',render);
