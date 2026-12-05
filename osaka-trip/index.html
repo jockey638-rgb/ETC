@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오사카 가족여행 계획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a family trip plan to carry on the phone
+   IDEA a rail route diagram with Namba as the hub station, plus a boarding-pass stub for flights
+   PICTURE isochrone map: distance from Namba = ride time, direction = real bearing, day numbers on each stop
+   COLOUR white ground, near-black ink, torii vermilion band, ai-indigo support, warm grey panels
+   TYPE IBM Plex Sans KR 700 for titles, 400 for text
+   LAYOUT vermilion band: title across, map wide + decision summary beside; phone: title, map, summary */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121418);--ink:light-dark(#16181d,#ecebe7);--mute:light-dark(#5a5e66,#a6aab2);--red:light-dark(#c8341a,#ff7a58);--band:light-dark(#c8341a,#7a2312);--ind:light-dark(#22385c,#8fb0e6);--panel:light-dark(#f4f2ee,#1b1e24);--line:light-dark(#e3e0d9,#2d3139)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--ind)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:clamp(17px,2vw,20px);margin:0;max-width:38em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:20px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{font-size:13px;margin:6px 0 0;opacity:.9}
+.sum{margin:0;border-top:1px solid rgba(255,255,255,.5);align-self:start}
+.sum div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.sum dt{font-size:13px;opacity:.85}
+.sum dd{margin:2px 0 0;font-weight:500}
+.sum .big{font-size:clamp(26px,3vw,32px);font-weight:700;line-height:1.15;white-space:nowrap}
+.ring{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2;stroke-dasharray:3 5}
+.rt{stroke:#fff;stroke-width:3.5;stroke-linecap:round;fill:none}
+.an{stroke-dasharray:1;animation:dr 1s ease-out both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.st{fill:var(--band);stroke:#fff;stroke-width:3}
+.hub{fill:#fff}
+.hubi{fill:var(--band)}
+svg text{fill:#fff;paint-order:stroke;stroke:var(--band);stroke-width:4px;stroke-linejoin:round}
+.nm{font-size:15px;font-weight:700}
+.dy{font-weight:400}
+.sb,.rl{font-size:13px}
+nav.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:0 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+.alert{background:color-mix(in srgb,var(--red) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:14px;padding:16px 20px}
+.alert h2{font-size:20px;color:var(--red);margin:0 0 6px;letter-spacing:0}
+.alert p{margin:0}
+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:46em}
+h3{font-size:19px;margin:0 0 6px;line-height:1.3}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:500}
+.nw{white-space:nowrap}
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.tk{display:grid;grid-template-columns:6.5em minmax(0,1fr);background:var(--panel);border-radius:14px;overflow:hidden}
+.tk .stub{background:#22385c;color:#fff;padding:14px;display:grid;align-content:center;gap:2px}
+.tk .stub b{font-size:22px;line-height:1.1}
+.tk .bd{padding:14px 16px;border-left:2px dashed var(--line)}
+.leg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.code{font-size:26px;font-weight:700}
+.tm{color:var(--mute);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card ul{margin:0;padding-left:1.1em}
+.card li+li{margin-top:4px}
+.tag{font-size:14px;font-weight:700;color:var(--red)}
+.loc{margin:0;font-weight:500}
+.price{margin:auto 0 0;font-size:20px;font-weight:700;white-space:nowrap}
+.price small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.note{margin:0;font-size:14px;color:var(--mute)}
+.day{display:grid;grid-template-columns:15em minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0;padding-top:4px}
+.dh .n{font-size:15px;font-weight:700;color:var(--red);margin:0}
+.dh h3{font-size:22px;margin:2px 0 4px}
+.dh p{color:var(--mute);margin:0;font-size:15px}
+@media(min-width:900px){.dh{position:sticky;top:76px;align-self:start}}
+.sch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:20px}
+.sch li{display:contents}
+.sch .t,.sch .w{padding:10px 0;border-top:1px solid var(--line)}
+.sch li:first-child .t,.sch li:first-child .w{border-top:0;padding-top:0}
+.sch .t{font-size:20px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.35}
+.sch .w b{display:block}
+.sch .w span{color:var(--mute);font-size:15px}
+.alt{background:var(--panel);border-radius:14px;padding:16px 20px;margin-top:10px}
+.alt p{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.ctl{display:grid;gap:14px;background:var(--panel);padding:18px 20px;border-radius:14px}
+.ctl label{font-weight:500;font-size:15px;display:grid;gap:6px}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 60%,transparent);outline-offset:2px}
+.ctl .chk{display:flex;gap:10px;align-items:center;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+.tot{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--red);white-space:nowrap}
+.pp{color:var(--mute);margin:8px 0 0}
+.rows{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:15px}
+.row small{display:block;color:var(--mute);font-size:13px}
+.bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ind);border-radius:6px}
+.row .v{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:22px 32px}
+.tips p{margin:0}
+.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:0 28px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cl input{margin-top:2px}
+.cl input:checked+span{color:var(--mute);text-decoration:line-through}
+.src{font-size:14px;color:var(--mute);columns:2 22em;padding-left:1.1em;margin:0}
+.src li{margin-bottom:4px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:330px}}
+@media(max-width:760px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.calc{grid-template-columns:minmax(0,1fr)}.tix,.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td:first-child{font-size:15px;text-align:left}.stack td:first-child::before{content:none}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) max-content}.row .bar{grid-column:1/-1;grid-row:2}.row .v{grid-column:2;grid-row:1}.sch .t{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.an{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1>오사카 가족여행 4박 5일</h1>
+    <p class="lede">숙소를 난바에 두면 공항과 나라는 직통, USJ와 교토도 1시간 안에 닿습니다. 아빠·엄마·수능 끝난 딸, 세 사람 기준 계획입니다.</p>
+    <div class="hgrid">
+      <div>
+        <div class="fig"><svg id="map" role="img" aria-label="난바 숙소를 중심으로 우메다 10분, USJ 30분, 나라 40분, 간사이공항 40분, 교토 55분 거리를 보여 주는 이동시간 지도"></svg></div>
+        <p class="cap">중심에서 멀수록 난바 출발 이동시간이 깁니다(점선 원 30분·60분). 방향은 실제 방위입니다.</p>
+      </div>
+      <dl class="sum">
+        <div><dt>일정</dt><dd>2027년 1월 12일(화) – 16일(토). 일본 연휴(1/11 성인의 날) 다음 날 출발, USJ는 평일 수요일</dd></div>
+        <div><dt>항공</dt><dd>인천 오전 출발, 간사이 오후 출발. 수하물 포함 대형항공사 추천 (1인 왕복 약 40만~55만원)</dd></div>
+        <div><dt>숙소</dt><dd>난바 역세권 트리플룸 4박: 스위소텔 난카이(편의 최고) 또는 페어필드 난바(가성비)</dd></div>
+        <div><dt>예상 경비 · 3인, 쇼핑 제외</dt><dd class="big" id="range">약 369만~600만원</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <a href="#check">먼저 확인</a><a href="#flight">항공권</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#budget">경비</a><a href="#tips">교통·제도</a><a href="#todo">체크리스트</a><a href="#src">출처</a>
+</nav>
+
+<div class="band" id="check" style="padding-bottom:0">
+  <div class="wrap alert">
+    <h2>정시 일정과 겹치는지 먼저 확인하세요</h2>
+    <p>2027학년도 정시는 원서접수 1월 4~7일, <b>가군 전형기간 1월 11~17일</b>, 나군 18~24일, 다군 25~31일입니다. 이 계획(1/12~16)은 가군 기간과 겹칩니다. 수능 100% 전형만 지원했다면 문제없지만, 가군에 면접·실기가 있으면 그 고사일을 피해 출발일을 하루이틀 옮기세요. 원서접수는 출발 전에 끝납니다.</p>
+  </div>
+</div>
+
+<section class="band" id="flight">
+  <div class="wrap">
+    <h2>항공권: 아침에 가고 오후에 돌아오기</h2>
+    <p class="sub">첫날과 마지막 날을 반나절씩 쓰는 시간대입니다. 인천–간사이는 약 1시간 45분, 돌아오는 편은 약 2시간입니다.</p>
+    <div class="tix">
+      <div class="tk"><div class="stub"><span>가는 편</span><b>1/12</b><span>화요일</span></div>
+        <div class="bd"><div class="leg"><span class="code">ICN</span><span class="tm">08:00–09:30 출발</span></div><div class="leg"><span class="code">KIX</span><span class="tm">10:00–11:30 도착</span></div></div></div>
+      <div class="tk"><div class="stub"><span>오는 편</span><b>1/16</b><span>토요일</span></div>
+        <div class="bd"><div class="leg"><span class="code">KIX</span><span class="tm">15:30–18:00 출발</span></div><div class="leg"><span class="code">ICN</span><span class="tm">17:30–20:00 도착</span></div></div></div>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>구분</th><th>대형항공사</th><th>저비용항공사</th></tr></thead>
+        <tbody>
+          <tr><td>항공사</td><td>대한항공·아시아나 (12월 17일 통합 법인 출범)</td><td>제주항공, 진에어, 티웨이, 에어서울, 이스타, 피치 등</td></tr>
+          <tr><td>1인 왕복 (추정)</td><td class="nw">약 40만~55만원</td><td class="nw">약 25만~35만원</td></tr>
+          <tr><td>위탁수하물</td><td>23kg 포함</td><td>운임 종류별로 포함 또는 유료</td></tr>
+          <tr><td>이럴 때</td><td>수하물 포함 LCC와 차액이 1인 10만원 이내면</td><td>짐이 가볍고 날짜가 확정됐으면</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">일본 출국세 3,000엔(2026년 7월 인상분)은 항공권 금액에 포함됩니다. 정시 일정이 확정되지 않았다면 날짜 변경이 되는 운임을 고르세요. 세 사람을 한 예약번호로 묶어야 좌석을 붙여 지정하기 쉽습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="hotel">
+  <div class="wrap">
+    <h2>숙소: 난바 역세권, 침대 3개짜리 방</h2>
+    <p class="sub">일본 호텔은 2인실 위주라 3인 객실이 적습니다. 엑스트라베드나 소파베드가 아닌 침대 3개(또는 아파트형)인지 객실 설명에서 꼭 확인하고, 무료 취소 요금으로 먼저 잡아 두세요.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>이동</th><th>난바 (추천)</th><th>우메다</th></tr></thead>
+        <tbody>
+          <tr><td>간사이공항</td><td>라피트 직통 약 40분</td><td>하루카·리무진버스 약 50~60분</td></tr>
+          <tr><td>USJ</td><td>한신+JR 약 30분</td><td>JR 약 15분</td></tr>
+          <tr><td>교토</td><td>게이한 경유 약 55~60분</td><td>JR 신쾌속 약 30분</td></tr>
+          <tr><td>나라</td><td>긴테츠 직통 약 40분</td><td>환승 약 50~60분</td></tr>
+          <tr><td>저녁 시간</td><td>도톤보리·구로몬 시장 도보권</td><td>백화점 식당가·쇼핑 중심</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">공항 짐 이동, 나라 직통, 밤 산책까지 생각하면 이번 일정은 난바가 유리합니다. 교토를 두 번 이상 갈 계획이라면 우메다가 낫습니다.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">편의 1순위</span>
+        <h3>스위소텔 난카이 오사카</h3>
+        <p class="loc">난카이 난바역 바로 위, 역 직결</p>
+        <ul>
+          <li>라피트에서 내려 바로 로비로. 미도스지선·긴테츠·한신 난바역도 지하로 이어집니다</li>
+          <li>3인 객실: 스위스 이그제큐티브 트리플 45㎡, 싱글 침대 3개</li>
+          <li>도톤보리까지 걸어서 몇 분</li>
+        </ul>
+        <p class="note">객실 최대 인원 표기가 사이트마다 달라 예약 때 3인 확정을 확인하세요.</p>
+        <p class="price">1박 약 ¥55,000~80,000<small>약 46만~67만원</small></p>
+      </article>
+      <article class="card">
+        <span class="tag">가성비 1순위</span>
+        <h3>페어필드 바이 메리어트 오사카 난바</h3>
+        <p class="loc">난카이·JR 난바역 남쪽 출구 도보 약 5~7분</p>
+        <ul>
+          <li>트리플룸 운영 (메리어트 공식 사이트)</li>
+          <li>도톤보리 도보 약 9분, 메리어트 포인트 적립</li>
+          <li>트리플은 객실 수가 적어 일찍 마감될 수 있습니다</li>
+        </ul>
+        <p class="price">1박 약 ¥20,000~32,000<small>약 17만~27만원</small></p>
+      </article>
+      <article class="card">
+        <span class="tag">넓게 쓰고 싶다면</span>
+        <h3>미마루 오사카 난바 스테이션</h3>
+        <p class="loc">난카이 난바역 남쪽 출구 도보 약 4분</p>
+        <ul>
+          <li>4~6인용 아파트형, 전 객실 주방(IH·냉장고·전자레인지)</li>
+          <li>캐리어 펼칠 공간이 넉넉하고, 시장 먹거리를 사 와서 먹기 좋습니다</li>
+          <li>조식·컨시어지 같은 호텔식 서비스는 간소한 편</li>
+        </ul>
+        <p class="price">1박 약 ¥25,000~40,000<small>약 21만~34만원</small></p>
+      </article>
+      <article class="card">
+        <span class="tag">우메다를 고른다면</span>
+        <h3>호텔 한큐 레스파이어 오사카</h3>
+        <p class="loc">JR 오사카역 도보 약 3분, 미도스지선 우메다역 약 5분</p>
+        <ul>
+          <li>고층 스탠다드·디럭스 트리플룸</li>
+          <li>USJ·교토가 가장 가깝고 백화점가 한복판</li>
+          <li>객실이 넓지 않아 캐리어 3개는 빠듯하다는 후기, 나라는 환승 필요</li>
+        </ul>
+        <p class="price">1박 약 ¥24,000~38,000<small>약 20만~32만원</small></p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:12px">요금은 1월 평일 3인 1실 기준 추정치이며 날짜·예약 시점에 따라 크게 달라집니다. 원화는 100엔=840원으로 환산했습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>일정: 하루에 한 방향씩</h2>
+    <p class="sub">매일 난바에서 출발해 한 지역만 다녀오는 동선이라 짐을 옮길 일이 없습니다. 1월 오사카 일몰은 17시 10분 전후라 야외 일정은 오후 4시 전에 끝내는 편이 좋습니다.</p>
+
+    <div class="day">
+      <div class="dh"><p class="n">1일차 · 1월 12일 (화)</p><h3>도착, 미나미 산책</h3><p>간사이공항 → 난바 → 신사이바시 → 도톤보리</p></div>
+      <ul class="sch">
+        <li><span class="t">10:30</span><span class="w"><b>간사이공항 도착</b><span>입국심사·세관은 Visit Japan Web QR로. 공항역에서 ICOCA 구매.</span></span></li>
+        <li><span class="t">11:35</span><span class="w"><b>난카이 라피트로 난바</b><span>약 40분, 전석 지정석. 호텔에 짐 맡기기.</span></span></li>
+        <li><span class="t">13:00</span><span class="w"><b>점심: 오코노미야키</b><span>난바·센니치마에 일대. 평일 낮은 줄이 짧은 편.</span></span></li>
+        <li><span class="t">14:30</span><span class="w"><b>신사이바시스지 상점가</b><span>다이마루 신사이바시 9층 포켓몬센터 오사카 DX, 신사이바시 PARCO.</span></span></li>
+        <li><span class="t">16:30</span><span class="w"><b>체크인, 잠깐 휴식</b></span></li>
+        <li><span class="t">17:30</span><span class="w"><b>도톤보리 야경</b><span>글리코 간판, 톤보리 리버크루즈(약 20분), 호젠지 요코초.</span></span></li>
+        <li><span class="t">19:00</span><span class="w"><b>저녁: 쿠시카츠·타코야키</b><span>도톤보리와 우라난바 골목.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><p class="n">2일차 · 1월 13일 (수)</p><h3>유니버설 스튜디오 재팬</h3><p>평일이라 주말보다 덜 붐비는 날로 배치</p></div>
+      <ul class="sch">
+        <li><span class="t">07:50</span><span class="w"><b>호텔 출발</b><span>오사카난바(한신 난바선) → 니시쿠조에서 JR 유메사키선 환승 → 유니버설시티, 약 30분.</span></span></li>
+        <li><span class="t">08:30</span><span class="w"><b>입장 대기</b><span>개장 시간은 날짜마다 달라 공식 캘린더 확인. 개장 30~60분 전 도착.</span></span></li>
+        <li><span class="t">개장 직후</span><span class="w"><b>슈퍼 닌텐도 월드</b><span>마리오카트, 동키콩 컨트리. 익스프레스 패스에 입장 확약이 없으면 앱에서 구역 입장 정리권부터 받기.</span></span></li>
+        <li><span class="t">오후</span><span class="w"><b>해리포터 · 할리우드 구역</b><span>플라잉 다이노소어, 할리우드 드림 더 라이드. 해가 빨리 지니 야외 어트랙션 먼저.</span></span></li>
+        <li><span class="t">19:00</span><span class="w"><b>시티워크에서 저녁, 난바 복귀</b></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><p class="n">3일차 · 1월 14일 (목)</p><h3>교토 당일치기</h3><p>게이한 전철 한 줄로 이어지는 동선, 시내버스 없이 이동</p></div>
+      <ul class="sch">
+        <li><span class="t">08:00</span><span class="w"><b>난바 출발</b><span>미도스지선 요도야바시 → 게이한 특급 → 단바바시나 주쇼지마에서 보통 환승 → 후시미이나리역, 약 60분.</span></span></li>
+        <li><span class="t">09:10</span><span class="w"><b>후시미이나리 신사</b><span>센본도리이. 이른 시간일수록 한산합니다. 요쓰쓰지 전망대까지 왕복 약 1시간 30분.</span></span></li>
+        <li><span class="t">11:30</span><span class="w"><b>기요미즈데라</b><span>게이한 기요미즈고조역에서 오르막 도보 약 20분.</span></span></li>
+        <li><span class="t">12:30</span><span class="w"><b>산넨자카 · 니넨자카에서 점심</b><span>유도후나 소바, 골목 상점 구경.</span></span></li>
+        <li><span class="t">14:30</span><span class="w"><b>야사카 신사 → 기온 하나미코지</b><span>전통 거리 산책. 사유지 골목은 촬영 금지 표지를 지켜 주세요.</span></span></li>
+        <li><span class="t">16:00</span><span class="w"><b>니시키 시장 간식</b><span>17시 전후부터 가게가 닫기 시작합니다.</span></span></li>
+        <li><span class="t">17:30</span><span class="w"><b>게이한 기온시조역 → 난바</b><span>약 60분. 저녁은 난바에서.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><p class="n">4일차 · 1월 15일 (금)</p><h3>나라 반나절, 우메다 저녁</h3><p>오전 사슴과 대불, 오후 전망대와 쇼핑</p></div>
+      <ul class="sch">
+        <li><span class="t">09:00</span><span class="w"><b>긴테츠 오사카난바 → 긴테츠나라</b><span>쾌속급행 약 40분, 환승 없음.</span></span></li>
+        <li><span class="t">09:45</span><span class="w"><b>나라공원 · 도다이지 · 가스가타이샤</b><span>사슴 센베이, 대불전 관람 후 숲길 산책.</span></span></li>
+        <li><span class="t">12:30</span><span class="w"><b>점심: 나라마치</b><span>감잎초밥(가키노하스시) 등.</span></span></li>
+        <li><span class="t">14:00</span><span class="w"><b>난바 복귀 → 미도스지선 우메다</b><span>난바에서 우메다까지 약 10분.</span></span></li>
+        <li><span class="t">16:30</span><span class="w"><b>우메다 스카이빌딩 공중정원</b><span>일몰 시간에 맞추면 노을과 야경을 한 번에.</span></span></li>
+        <li><span class="t">18:00</span><span class="w"><b>우메다 쇼핑 · 저녁</b><span>다이마루 우메다 13층 닌텐도 오사카, 루쿠아, 한큐백화점, 그랜드 그린 오사카.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><p class="n">5일차 · 1월 16일 (토)</p><h3>시장 아침, 귀국</h3><p>면세 환급 확인 때문에 공항은 넉넉히</p></div>
+      <ul class="sch">
+        <li><span class="t">09:00</span><span class="w"><b>구로몬 시장 아침</b><span>해산물, 과일, 와규 꼬치. 난바에서 도보권.</span></span></li>
+        <li><span class="t">10:30</span><span class="w"><b>마지막 쇼핑</b><span>돈키호테·드러그스토어. 면세품은 세관 확인 전까지 꺼낼 수 있게 보관.</span></span></li>
+        <li><span class="t">12:30</span><span class="w"><b>호텔 짐 찾기 → 라피트</b><span>간사이공항까지 약 40분.</span></span></li>
+        <li><span class="t">13:30</span><span class="w"><b>공항 도착, 면세 환급 확인, 탑승수속</b><span>출발 2시간 30분 전 도착 목표.</span></span></li>
+        <li><span class="t">16:00</span><span class="w"><b>간사이 출발 → 인천</b></span></li>
+      </ul>
+    </div>
+
+    <div class="alt"><p><b>비가 오거나 쉬어 가고 싶을 때</b> 오사카성 천수각, 가이유칸 수족관, 아베노 하루카스 전망대로 바꾸거나, 한큐 우메다역에서 약 30분 걸리는 고베 반나절로 대신할 수 있습니다.</p></div>
+  </div>
+</section>
+
+<section class="band" id="budget">
+  <div class="wrap">
+    <h2>경비: 선택에 따라 약 369만~600만원</h2>
+    <p class="sub">항공·호텔·익스프레스 패스를 바꾸면 합계가 다시 계산됩니다. 쇼핑은 빼고, 식비는 1인 하루 9,000엔으로 잡았습니다.</p>
+    <div class="calc">
+      <form class="ctl" id="cf">
+        <label for="fl">항공권
+          <select id="fl"><option value="fsc">대형항공사 · 1인 약 47만원</option><option value="lcc">저비용항공사(수하물 포함) · 1인 약 30만원</option></select></label>
+        <label for="ho">호텔 (4박, 3인 1실)
+          <select id="ho"><option value="fair">페어필드 난바 · 1박 약 ¥26,000</option><option value="swiss">스위소텔 난카이 · 1박 약 ¥67,500</option><option value="mimaru">미마루 난바 · 1박 약 ¥32,500</option><option value="respire">한큐 레스파이어 · 1박 약 ¥31,000</option></select></label>
+        <div class="chk"><input type="checkbox" id="ex" checked><label for="ex" style="display:block">USJ 익스프레스 패스 (1인 약 ¥15,000)</label></div>
+        <label for="fx">환율 (100엔당 원)
+          <input type="number" id="fx" value="840" min="500" max="1500" step="10" inputmode="numeric"></label>
+      </form>
+      <div>
+        <div class="tot" id="tot">약 458만원</div>
+        <p class="pp" id="pp">1인당 약 153만원 · 쇼핑 제외</p>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">USJ 스튜디오 패스는 2026년 9월부터 날짜별 변동가(성인 8,900엔부터)로 바뀌어 1인 9,500엔으로 잡았습니다. 딸도 성인 요금(만 12세 이상)입니다. 환율 기본값은 2026년 11월 중하순 시세(100엔당 약 830~840원)입니다.</p>
+  </div>
+</section>
+
+<section class="band" id="tips">
+  <div class="wrap">
+    <h2>교통과 바뀐 제도</h2>
+    <p class="sub">2026년에 바뀐 세금·면세 제도가 있어 예전 후기와 다를 수 있습니다.</p>
+    <div class="tips">
+      <div><h3>공항 ↔ 난바</h3><p>난카이 라피트 약 40분, 일반석 1,490엔(스마트폰 전자승차권은 할인). 지정석 없는 공항급행은 970엔대지만 약 45~50분 걸립니다.</p></div>
+      <div><h3>교통카드</h3><p>공항역에서 ICOCA를 사서 충전해 쓰면 됩니다. 오사카 메트로·긴테츠·한신·한큐는 컨택리스 신용카드 터치 승차도 됩니다. 하루 이동량이 많지 않아 1일권 같은 패스는 이득이 크지 않습니다.</p></div>
+      <div><h3>면세는 이제 환급 방식</h3><p>2026년 11월 1일부터 매장에서는 세금 포함 가격으로 결제하고, 출국일 공항 세관 확인 후 돌려받습니다. 한 매장 하루 5,000엔(세전) 이상 조건은 같습니다.</p></div>
+      <div><h3>출국세 · 숙박세</h3><p>출국세는 1인 3,000엔으로 올랐고 항공권에 포함됩니다. 오사카 숙박세는 1인 1박 200~500엔(요금 구간별)이며 보통 호텔에서 따로 냅니다.</p></div>
+      <div><h3>날씨와 옷</h3><p>1월 오사카는 낮 9~10℃, 아침 2~3℃ 안팎이고 교토 아침은 더 춥습니다. 패딩, 목도리, 핫팩을 챙기고 많이 걷는 날은 편한 운동화로.</p></div>
+      <div><h3>입국 준비</h3><p>Visit Japan Web에 세 사람 정보를 미리 등록하면 입국·세관을 QR로 통과합니다. 한국인은 90일 무비자이며, 여권 유효기간을 출발 전에 확인하세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="todo">
+  <div class="wrap">
+    <h2>예약 체크리스트</h2>
+    <p class="sub">체크한 항목은 이 기기에 저장됩니다.</p>
+    <ul class="cl">
+      <li><label><input type="checkbox" id="c1"><span>딸 정시 가군 면접·실기 일정 확인 (1/11~17)</span></label></li>
+      <li><label><input type="checkbox" id="c2"><span>항공권 예약: 3인 한 예약번호, 수하물 포함 운임</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span>호텔 예약: 침대 3개 확인, 무료 취소 요금</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>세 사람 여권 유효기간 확인</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span>USJ 스튜디오 패스·익스프레스 패스 구매 (1/13 날짜 지정)</span></label></li>
+      <li><label><input type="checkbox" id="c6"><span>Visit Japan Web 등록 (3인)</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>eSIM 또는 로밍, 여행자보험</span></label></li>
+      <li><label><input type="checkbox" id="c8"><span>해외 결제용 컨택리스 카드 준비, 엔화 소액 환전</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>방한복·핫팩·편한 운동화</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="src">
+  <div class="wrap">
+    <h2>출처</h2>
+    <p class="sub">2026년 12월 5일에 확인했습니다. 항공·호텔 요금은 검색 결과와 통상 시세로 잡은 추정치이니 예약할 때 다시 확인하세요.</p>
+    <ol class="src">
+      <li><a href="https://www.hankyung.com/article/2026022790951">2027학년도 대입 일정 (한국경제, 대교협 자료)</a></li>
+      <li><a href="https://www.japan.travel/ko/kr/topic/2026nyeon-7weol-1ilbuteo-jeogyongdoeneun-gugjegwangwangyeogaegse-insang-annae/">국제관광여객세 인상 안내 (일본정부관광국)</a></li>
+      <li><a href="https://www.japan.travel/ko/kr/topic/saesosig-2026nyeon-11weolbuteo-sobija-myeonse-jedoga-ripeondeu-bangsigeuro-baggwibnida/">면세 제도 리펀드 방식 전환 (일본정부관광국)</a></li>
+      <li><a href="https://osaka-info.jp/ko/information/to-tourist/news-lodging-tax/">오사카 숙박세 (오사카관광국)</a></li>
+      <li><a href="https://wdwnt.com/2026/06/studio-pass-pricing-updated-at-universal-studios-japan-making-early-purchases-more-affordable/">USJ 스튜디오 패스 가격제 변경 (WDWNT)</a></li>
+      <li><a href="https://ekitan.com/ko/article/rapit-alpha-jikoku-ryoukin">라피트 시간표·요금 (Ekitan)</a></li>
+      <li><a href="https://www.swissotel.com/hotels/nankai-osaka/accommodation/swiss-executive-room-triple/">스위소텔 난카이 이그제큐티브 트리플</a></li>
+      <li><a href="https://www.marriott.com/ko/hotels/osafn-fairfield-osaka-namba/rooms/">페어필드 바이 메리어트 오사카 난바 객실</a></li>
+      <li><a href="https://osaka-info.jp/en/spot/mimaruosaka/">미마루 오사카 난바 스테이션 (오사카관광국)</a></li>
+      <li><a href="https://uk.trip.com/hotels/osaka-hotel-detail-37082416/hotel-hankyu-respire-osaka">호텔 한큐 레스파이어 오사카 (Trip.com)</a></li>
+      <li><a href="https://www.news1.kr/amp/industry/general-industry/6165861">대한항공·아시아나 12월 17일 통합 출범 (뉴스1)</a></li>
+      <li><a href="https://www.japan-guide.com/e/e2359_credit_card_tap.html">일본 철도 신용카드 터치 승차 (japan-guide)</a></li>
+      <li><a href="https://www.judal.co.kr/usMarket/10/fx">원·엔 환율 일별 시세 (주달)</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">가격·운임·운영시간은 바뀔 수 있습니다. 예약 직전 공식 사이트에서 다시 확인하세요.</div></footer>
+
+<script>
+{
+const svg=document.getElementById('map');
+const P=[
+  {n:'우메다',d:'4일차',r:'미도스지선',m:10,a:-90,p:'tl'},
+  {n:'교토',d:'3일차',r:'게이한 경유',m:55,a:-57,p:'tr'},
+  {n:'나라',d:'4일차',r:'긴테츠 직통',m:40,a:-4,p:'t'},
+  {n:'간사이공항',d:'1·5일차',r:'난카이 라피트',m:40,a:128,p:'b'},
+  {n:'USJ',d:'2일차',r:'한신+JR',m:30,a:182,p:'l'}
+];
+const tw=(s,fs)=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)>0x1100?fs:fs*.6),0);
+let first=true;
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;
+  if(!W||!H)return;
+  const cx=W/2,cy=H/2,rx=W*.38,ry=H*.4,narrow=W<520;
+  let s='';
+  for(const m of [30,60]){const k=m/60;s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*k}" ry="${ry*k}" class="ring"/><text x="${cx+rx*k*.5}" y="${cy+ry*k*.87+4}" class="rl">${m}분</text>`}
+  const pts=P.map(p=>{const k=p.m/60,t=p.a*Math.PI/180;return Object.assign({},p,{x:cx+rx*k*Math.cos(t),y:cy+ry*k*Math.sin(t)})});
+  for(const p of pts)s+=`<path d="M${cx} ${cy}L${p.x} ${p.y}" class="rt${first?' an':''}" pathLength="1"/>`;
+  for(const p of pts){
+    const day=narrow?'':' · '+p.d,sub=narrow?`${p.m}분 · ${p.d}`:`${p.r} ${p.m}분`;
+    const w=Math.max(tw(p.n,15)+tw(day,15),tw(sub,13));
+    let anc='middle',tx=p.x,y1=p.y+26,y2=p.y+42;
+    if(p.p==='l'){anc='end';tx=p.x-14;y1=p.y-3;y2=p.y+14}
+    else if(p.p==='t'){y1=p.y-30;y2=p.y-14}
+    else if(p.p==='tl'){anc='end';tx=p.x+6;y1=p.y-30;y2=p.y-14}
+    else if(p.p==='tr'){anc='start';tx=p.x-6;y1=p.y-30;y2=p.y-14}
+    const left=anc==='start'?tx:anc==='end'?tx-w:tx-w/2;
+    if(left+w>W-6)tx-=left+w-(W-6);
+    if(left<6)tx+=6-left;
+    s+=`<circle cx="${p.x}" cy="${p.y}" r="7" class="st"/><text x="${tx}" y="${y1}" text-anchor="${anc}" class="nm">${p.n}<tspan class="dy">${day}</tspan></text><text x="${tx}" y="${y2}" text-anchor="${anc}" class="sb">${sub}</text>`;
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="12" class="hub"/><circle cx="${cx}" cy="${cy}" r="5" class="hubi"/><text x="${cx+14}" y="${cy+30}" class="nm">난바 · 숙소</text>`;
+  svg.innerHTML=s;
+  first=false;
+};
+const mapObs=new ResizeObserver(draw);
+mapObs.observe(svg);
+
+const $=id=>document.getElementById(id);
+const KEY='osaka-trip-2027';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const HO={fair:26000,swiss:67500,mimaru:32500,respire:31000};
+const FL={fsc:470000,lcc:300000};
+const tax=pp=>pp<5000?0:pp<15000?200:pp<20000?400:500;
+const calc=(fl,ho,ex,fx)=>{
+  const k=fx/100,hy=HO[ho]*4+tax(HO[ho]/3)*3*4;
+  return [
+    ['항공권 3인 왕복',FL[fl]*3,0],
+    ['호텔 4박 + 숙박세',hy*k,hy],
+    ['USJ 스튜디오 패스',28500*k,28500],
+    ['USJ 익스프레스 패스',ex?45000*k:0,ex?45000:0],
+    ['교통 (공항·교토·나라·시내)',30000*k,30000],
+    ['식비 (5일)',135000*k,135000],
+    ['입장료 · 크루즈',18000*k,18000],
+    ['통신 · 여행자보험',120000,0]
+  ];
+};
+const sum=r=>r.reduce((a,x)=>a+x[1],0);
+const man=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만원';
+const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
+const render=()=>{
+  let fx=Number($('fx').value);
+  if(!(fx>=500&&fx<=1500))fx=840;
+  const r=calc($('fl').value,$('ho').value,$('ex').checked,fx),tot=sum(r),mx=Math.max(...r.map(x=>x[1]));
+  $('tot').textContent='약 '+man(tot);
+  $('pp').textContent='1인당 약 '+man(tot/3)+' · 쇼핑 제외';
+  $('rows').innerHTML=r.map(x=>`<div class="row"><span>${x[0]}${x[2]?`<small>${yen(x[2])}</small>`:''}</span><span class="bar"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></span><span class="v">${x[1]?man(x[1]):'미포함'}</span></div>`).join('');
+  st.fl=$('fl').value;st.ho=$('ho').value;st.ex=$('ex').checked;st.fx=$('fx').value;save();
+};
+if(st.fl&&FL[st.fl])$('fl').value=st.fl;
+if(st.ho&&HO[st.ho])$('ho').value=st.ho;
+if(typeof st.ex==='boolean')$('ex').checked=st.ex;
+if(st.fx)$('fx').value=st.fx;
+const lo=sum(calc('lcc','fair',false,840)),hi=sum(calc('fsc','swiss',true,840));
+$('range').textContent='약 '+Math.round(lo/10000)+'만~'+man(hi);
+$('cf').addEventListener('input',render);
+$('cf').addEventListener('change',render);
+$('cf').addEventListener('submit',e=>e.preventDefault());
+render();
+
+document.querySelectorAll('.cl input').forEach(c=>{
+  c.checked=!!(st.ck&&st.ck[c.id]);
+  c.addEventListener('change',()=>{st.ck=st.ck||{};st.ck[c.id]=c.checked;save()});
+});
+}
+</script>
+</body>
+</html>
