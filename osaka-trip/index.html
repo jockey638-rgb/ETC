@@ -48,7 +48,7 @@ svg text{fill:#fff;paint-order:stroke;stroke:var(--band);stroke-width:4px;stroke
 .nm{font-size:15px;font-weight:700}
 .dy{font-weight:400}
 .sb,.rl{font-size:13px}
-nav.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.toc{display:flex;gap:4px;overflow-x:auto;padding:8px calc(max(5vw,16px,(100% - 1240px) / 2) - 14px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:0 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel)}
 @media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
