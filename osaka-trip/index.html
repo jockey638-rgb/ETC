@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>오사카 가족여행 계획</title>
-<meta name="claude:search" content="오사카 4박 5일 가족여행의 확정 일정표입니다. 날짜별 시간표마다 구글맵 위치와 대중교통 길찾기 버튼이 있고, 4·5일차는 나라·우지 안과 고베·아리마 온천 안 중에서 골라 볼 수 있으며, 숙소 기준 이동시간 지도, 구글 내 지도로 가져갈 장소 목록, 현지 경비 계산기, 출발 전 체크리스트가 있습니다. 주홍색 띠와 노선도 모양 그림의 여행 계획서입니다.">
+<meta name="claude:search" content="오사카 4박 5일 가족여행의 확정 일정표입니다. 날짜별 시간표마다 구글맵 위치와 대중교통 길찾기 버튼이 있고, 4·5일차는 나라·우지 안과 고베·아리마 온천 안 중에서 골라 볼 수 있으며, 숙소 기준 이동시간 지도, 구글 내 지도로 가져갈 장소 목록, 현지 경비 계산기, 출발 전 체크리스트와 준비물 체크리스트가 있습니다. 주홍색 띠와 노선도 모양 그림의 여행 계획서입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -136,6 +136,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 .segb{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
 .segb[aria-pressed=true]{background:var(--ind);color:var(--bg);font-weight:700}
 .segb:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 60%,transparent);outline-offset:2px}
+.pk{font-size:17px;margin:22px 0 4px}
 @media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:330px}}
 @media(max-width:760px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.calc{grid-template-columns:minmax(0,1fr)}.tix,.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td:first-child{font-size:15px;text-align:left}.stack td:first-child::before{content:none}}
@@ -166,7 +167,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 </header>
 
 <nav class="toc" aria-label="목차">
-  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#tour">교토 투어</a><a href="#gmap">구글맵</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#src">출처</a>
+  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#tour">교토 투어</a><a href="#gmap">구글맵</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#pack">준비물</a><a href="#src">출처</a>
 </nav>
 
 <section class="band" id="flight">
@@ -550,6 +551,74 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><label><input type="checkbox" id="c13"><span>고베·아리마 안이면: 고베규 저녁 예약, (선택) 아리마 료칸 당일 대절탕 전화 예약</span></label></li>
       <li><label><input type="checkbox" id="c11"><span>교토 버스투어 예약 (1/4, 3인, 출발 7일 전까지 무료 취소인지 확인)</span></label></li>
     </ul>
+  </div>
+</section>
+
+<section class="band" id="pack">
+  <div class="wrap">
+    <h2>준비물 체크리스트</h2>
+    <p class="sub">세 사람 기준입니다. 체크한 항목은 이 기기에 저장됩니다. 가는 편은 1인 15kg이라 옷은 겹쳐 입는 쪽으로, 쇼핑 짐은 1인 23kg인 귀국 편에 넣는 걸로 잡았습니다.</p>
+    <h3 class="pk">서류 · 결제 (가장 중요)</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p1"><span>여권 3개 (유효기간 넉넉한지)</span></label></li>
+        <li><label><input type="checkbox" id="p2"><span>항공 e티켓 (트립닷컴 앱에 로그인해 두기)</span></label></li>
+        <li><label><input type="checkbox" id="p3"><span>숙소 예약 확인서 · 셀프 체크인 안내</span></label></li>
+        <li><label><input type="checkbox" id="p4"><span>Visit Japan Web QR 3인 (캡처해 두기)</span></label></li>
+        <li><label><input type="checkbox" id="p5"><span>여행자보험 가입확인서 PDF 3장 (휴대폰 저장)</span></label></li>
+        <li><label><input type="checkbox" id="p6"><span>교토 투어 확정 바우처 (카카오 알림톡)</span></label></li>
+        <li><label><input type="checkbox" id="p7"><span>라피트 지정석 QR · 치이카와 정리권</span></label></li>
+        <li><label><input type="checkbox" id="p8"><span>엔화 현금 (시장·신사·자판기용)</span></label></li>
+        <li><label><input type="checkbox" id="p9"><span>해외결제 카드 2장 이상 (트래블 카드 + 신용카드)</span></label></li>
+        <li><label><input type="checkbox" id="p10"><span>동전 지갑 (일본은 동전을 많이 씀)</span></label></li>
+    </ul>
+    <h3 class="pk">전자기기</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p11"><span>휴대폰 · 충전기 · 케이블</span></label></li>
+        <li><label><input type="checkbox" id="p12"><span>보조배터리 (위탁 금지, 기내 휴대만. 항공사 안내 확인)</span></label></li>
+        <li><label><input type="checkbox" id="p13"><span>돼지코 어댑터 2~3개 (일본은 A타입 11자 콘센트, 100V)</span></label></li>
+        <li><label><input type="checkbox" id="p14"><span>작은 멀티탭 (콘센트가 적은 숙소 대비)</span></label></li>
+        <li><label><input type="checkbox" id="p15"><span>eSIM 설치 · 개통 (출발 전날)</span></label></li>
+        <li><label><input type="checkbox" id="p16"><span>이어폰</span></label></li>
+    </ul>
+    <h3 class="pk">옷 (낮 9~10℃, 아침 2~3℃, 교토·나라는 더 추움)</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p17"><span>따뜻한 겉옷 (패딩 또는 코트)</span></label></li>
+        <li><label><input type="checkbox" id="p18"><span>히트텍 · 내의</span></label></li>
+        <li><label><input type="checkbox" id="p19"><span>니트 · 맨투맨 (실내는 따뜻해서 겹쳐 입기)</span></label></li>
+        <li><label><input type="checkbox" id="p20"><span>목도리 · 장갑 · 비니</span></label></li>
+        <li><label><input type="checkbox" id="p21"><span>편한 운동화 (하루 1만 5천~2만 보)</span></label></li>
+        <li><label><input type="checkbox" id="p22"><span>양말 넉넉히 · 잠옷</span></label></li>
+        <li><label><input type="checkbox" id="p23"><span>접이식 우산</span></label></li>
+    </ul>
+    <h3 class="pk">세면 · 건강</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p24"><span>상비약 (감기약, 소화제, 진통제, 밴드)</span></label></li>
+        <li><label><input type="checkbox" id="p25"><span>개인 복용약 (약 이름을 메모해 두기)</span></label></li>
+        <li><label><input type="checkbox" id="p26"><span>핸드크림 · 립밤 (겨울 건조)</span></label></li>
+        <li><label><input type="checkbox" id="p27"><span>작은 수건 (온천용, 없으면 현장에서 약 200엔)</span></label></li>
+        <li><label><input type="checkbox" id="p28"><span>머리끈 · 렌즈 용품</span></label></li>
+        <li><label><input type="checkbox" id="p29"><span>마스크</span></label></li>
+    </ul>
+    <h3 class="pk">여행 편의</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p30"><span>손수건 (화장실에 핸드타월이 없는 곳이 많음)</span></label></li>
+        <li><label><input type="checkbox" id="p31"><span>물티슈 (사슴공원 센베이 뒤)</span></label></li>
+        <li><label><input type="checkbox" id="p32"><span>핫팩 (교토 투어·야경 볼 때)</span></label></li>
+        <li><label><input type="checkbox" id="p33"><span>지퍼백 · 비닐봉투</span></label></li>
+        <li><label><input type="checkbox" id="p34"><span>접이식 보조가방 (귀국 쇼핑 짐)</span></label></li>
+        <li><label><input type="checkbox" id="p35"><span>휴대용 수하물 저울 (가는 편 1인 15kg)</span></label></li>
+        <li><label><input type="checkbox" id="p36"><span>볼펜</span></label></li>
+    </ul>
+    <h3 class="pk">출발 전 휴대폰에서</h3>
+    <ul class="cl">
+        <li><label><input type="checkbox" id="p37"><span>구글맵 오프라인 지도 (오사카·교토·나라)</span></label></li>
+        <li><label><input type="checkbox" id="p38"><span>번역 앱 (파파고 또는 구글 번역 카메라)</span></label></li>
+        <li><label><input type="checkbox" id="p39"><span>파라타항공 · 대한항공 앱 (온라인 체크인)</span></label></li>
+        <li><label><input type="checkbox" id="p40"><span>카카오톡 (투어 단톡방 안내용)</span></label></li>
+        <li><label><input type="checkbox" id="p41"><span>보험 24시간 번호 저장 (+82-2-360-2519)</span></label></li>
+        <li><label><input type="checkbox" id="p42"><span>여행 페이지 주소를 가족 단톡방에 공유</span></label></li>
+    </ul>
+    <p class="note" style="margin-top:16px">기내 가방의 액체류는 100ml 이하 용기만, 1L 지퍼백 1개에 넣어야 합니다. 보조배터리와 전자담배는 위탁 수하물에 넣을 수 없습니다. 면세로 산 물건은 출국 때 세관에서 보여 줘야 하니 기내 가방에 넣으세요.</p>
   </div>
 </section>
 
