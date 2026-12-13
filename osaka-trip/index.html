@@ -159,7 +159,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
         <div><dt>일정</dt><dd>2027년 1월 2일(토) – 6일(수), 4박 5일. 일본 설 연휴(1/1~3) 끝자락에 도착합니다.</dd></div>
         <div><dt>항공</dt><dd>가는 편 파라타항공 WE511, 인천 08:55 → 간사이 10:45<br>오는 편 대한항공 KE734, 간사이 19:45 → 인천 22:00</dd></div>
         <div><dt>숙소</dt><dd>아파트먼트 호텔 11 난바 미나미 에비스초, 디럭스 패밀리룸 4박</dd></div>
-        <div><dt>현지 경비 · 3인, 항공·숙소·쇼핑 제외</dt><dd class="big" id="range">약 171만~189만원</dd></div>
+        <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 362만~379만원</dd></div>
       </dl>
     </div>
   </div>
@@ -487,26 +487,22 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 
 <section class="band" id="budget">
   <div class="wrap">
-    <h2>현지 경비: 약 171만~189만원</h2>
-    <p class="sub">이미 결제한 항공권과 숙소 금액을 넣으면 여행 전체 합계가 나옵니다. 쇼핑은 뺐습니다.</p>
+    <h2>여행 총경비: 약 362만~379만원</h2>
+    <p class="sub">항공권·숙소·여행자보험은 이미 결제한 <b>1,994,470원</b>을 넣었고, 나머지는 현지에서 쓸 돈의 추정치입니다. 쇼핑은 뺐습니다. 위의 일정 버튼으로 4·5일차 안을 바꾸면 합계도 바뀝니다.</p>
     <div class="calc">
       <form class="ctl" id="cf">
-        <label for="fl">항공권 결제액 (3인 왕복, 원)
-          <input type="number" id="fl" value="0" min="0" max="20000000" step="10000" inputmode="numeric"></label>
-        <label for="hp">숙소 결제액 (4박, 원)
-          <input type="number" id="hp" value="0" min="0" max="20000000" step="10000" inputmode="numeric"></label>
         <label for="fd">식비 (1인 하루, 엔)
           <input type="number" id="fd" value="8000" min="2000" max="30000" step="500" inputmode="numeric"></label>
         <label for="fx">환율 (100엔당 원)
           <input type="number" id="fx" value="840" min="500" max="1500" step="10" inputmode="numeric"></label>
       </form>
       <div>
-        <div class="tot" id="tot">약 171만원</div>
-        <p class="pp" id="pp">1인당 약 57만원 · 쇼핑 제외</p>
+        <div class="tot" id="tot">약 362만원</div>
+        <p class="pp" id="pp">1인당 약 121만원 · 쇼핑 제외</p>
         <div class="rows" id="rows"></div>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">오사카 숙박세는 1인 1박 객실요금에 따라 0~500엔이고, 숙소 결제액을 넣으면 구간을 다시 계산합니다.</p>
+    <p class="note" style="margin-top:16px">오사카 숙박세는 1인 1박 객실요금에 따라 0~500엔인데, 여기서는 200엔 구간으로 잡았습니다. 숙소에서 현지 결제를 요구할 수 있습니다. 통신은 3인 eSIM 약 3만원으로 가정했습니다.</p>
   </div>
 </section>
 
@@ -535,7 +531,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><label><input type="checkbox" id="c4"><span>Visit Japan Web 등록 (3인)</span></label></li>
       <li><label><input type="checkbox" id="c5"><span>파라타항공 수하물 기준 확인 (위탁·기내)</span></label></li>
       <li><label><input type="checkbox" id="c6"><span>1/6 인천 T2 22:00 도착 후 귀가 교통 (공항철도·리무진 막차, 주차 터미널)</span></label></li>
-      <li><label><input type="checkbox" id="c7"><span>eSIM 또는 로밍, 여행자보험</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>eSIM 또는 로밍 (여행자보험은 결제 완료)</span></label></li>
       <li><label><input type="checkbox" id="c8"><span>ICOCA·컨택리스 카드, 엔화 소액 환전</span></label></li>
       <li><label><input type="checkbox" id="c9"><span>구글 내 지도 만들고 휴대폰에서 열어 보기</span></label></li>
       <li><label><input type="checkbox" id="c10"><span>방한복·핫팩·편한 운동화</span></label></li>
@@ -632,12 +628,11 @@ const KEY='osaka-trip-2027-final';
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const otax=pp=>pp<5000?0:pp<15000?200:pp<20000?400:500;
-const calc=(fl,hp,fd,fx,pl)=>{
-  const k=fx/100,t=hp>0?otax(hp/k/4/3):200,tx=t*3*4;
+const PAID=1994470;
+const calc=(fd,fx,pl)=>{
+  const k=fx/100,t=200,tx=t*3*4;
   return [
-    ['항공권 (결제액)',fl,0,1],
-    ['숙소 4박 (결제액)',hp,0,1],
+    ['항공권·숙소·여행자보험 (결제 완료)',PAID,0,0],
     [`숙박세 (1인 1박 ¥${t})`,tx*k,tx,0],
     ...(pl==='C'?[
       ['우지 교통 추가 (3인)',3000*k,3000,0],
@@ -651,7 +646,7 @@ const calc=(fl,hp,fd,fx,pl)=>{
     ['교통 (라피트 왕복·나라·시내)',24000*k,24000,0],
     ['식비 (5일)',fd*15*k,fd*15,0],
     ['입장료 (츠텐카쿠·오사카성·공중정원·금각사 등)',20000*k,20000,0],
-    ['통신 · 여행자보험',120000,0,0]
+    ['통신 (eSIM 3인, 추정)',30000,0,0]
   ];
 };
 const sum=r=>r.reduce((a,x)=>a+x[1],0);
@@ -659,14 +654,14 @@ const man=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만원';
 const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
 const num=(id,lo,hi,d)=>{const v=Number($(id).value);return $(id).value!==''&&v>=lo&&v<=hi?v:d};
 const render=()=>{
-  const fx=num('fx',500,1500,840),fl=num('fl',0,20000000,0),hp=num('hp',0,20000000,0),fd=num('fd',2000,30000,8000);
-  const r=calc(fl,hp,fd,fx,plan),tot=sum(r),mx=Math.max(1,...r.map(x=>x[1]));
+  const fx=num('fx',500,1500,840),fd=num('fd',2000,30000,8000);
+  const r=calc(fd,fx,plan),tot=sum(r),mx=Math.max(1,...r.map(x=>x[1]));
   $('tot').textContent='약 '+man(tot);
-  $('pp').textContent='1인당 약 '+man(tot/3)+(fl&&hp?' · 쇼핑 제외':' · 항공·숙소 '+(fl||hp?'일부 ':'')+'미입력, 쇼핑 제외');
+  $('pp').textContent='1인당 약 '+man(tot/3)+' · 쇼핑 제외';
   $('rows').innerHTML=r.map(x=>`<div class="row"><span>${x[0]}${x[2]?`<small>${yen(x[2])}</small>`:''}</span><span class="bar"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></span><span class="v">${x[1]?man(x[1]):x[3]?'입력 전':'미포함'}</span></div>`).join('');
-  st.fl=$('fl').value;st.hp=$('hp').value;st.fd=$('fd').value;st.fx=$('fx').value;save();
+  st.fd=$('fd').value;st.fx=$('fx').value;save();
 };
-for(const id of ['fl','hp','fd','fx'])if(st[id])$(id).value=st[id];
+for(const id of ['fd','fx'])if(st[id])$(id).value=st[id];
 const hp2=h=>(h==='#day4b'||h==='#day5')?'B':(h==='#day4c'||h==='#day5c'||h==='#day4')?'C':'';
 let plan=hp2(location.hash)||(['B','C'].includes(st.plan)?st.plan:'C');
 const setPlan=p=>{
