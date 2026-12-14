@@ -143,6 +143,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) max-content}.row .bar{grid-column:1/-1;grid-row:2}.row .v{grid-column:2;grid-row:1}.sch .t{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.an{animation:none}}
 .sch .fc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.sch .fc li{display:block;background:var(--panel);border-radius:12px;padding:12px 14px}.sch .w .fc b{display:inline;font-size:16px}.sch .fc i{font-style:normal;font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}.sch .fc span{display:block;margin-top:2px;font-size:14px;line-height:1.55}.sch .fc .go{margin-top:6px}
+.sum a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -160,6 +161,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <dl class="sum">
         <div><dt>일정</dt><dd>2027년 1월 2일(토) – 6일(수), 4박 5일. 일본 설 연휴(1/1~3) 끝자락에 도착합니다.</dd></div>
         <div><dt>항공</dt><dd>가는 편 파라타항공 WE511, 인천 08:55 → 간사이 10:45<br>오는 편 대한항공 KE734, 간사이 19:45 → 인천 22:00</dd></div>
+        <div><dt>지도</dt><dd><a href="https://www.google.com/maps/d/viewer?mid=1vclijsOXXPVytKYwjEBEuuy46o2XKoE">오사카 여행 구글 지도 열기</a></dd></div>
         <div><dt>숙소</dt><dd>아파트먼트 호텔 11 난바 미나미 에비스초, 디럭스 패밀리룸 4박</dd></div>
         <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 374만원</dd></div>
       </dl>
@@ -168,7 +170,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 </header>
 
 <nav class="toc" aria-label="목차">
-  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#food">식사</a><a href="#tour">교토 투어</a><a href="#gmap">구글맵</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#pack">준비물</a><a href="#src">출처</a>
+  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#food">식사</a><a href="#tour">교토 투어</a><a href="#gmap">지도</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#pack">준비물</a><a href="#src">출처</a>
 </nav>
 
 <section class="band" id="flight">
@@ -434,64 +436,9 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 
 <section class="band" id="gmap">
   <div class="wrap">
-    <h2>구글맵에 모든 장소 표시하기</h2>
-    <p class="sub">일정의 버튼은 장소 하나씩 열립니다. 일정 속 31곳을 한 지도에 날짜별 색으로 모아 보려면 구글 '내 지도(My Maps)'로 가져와 지도 제목을 <b>오사카_배포판</b>으로 정하세요. 만드는 건 PC에서 하고, 보는 건 휴대폰 구글맵 앱에서 합니다.</p>
-    <ol class="steps">
-      <li>PC에서 <a href="https://www.google.com/maps/d/">google.com/maps/d</a> (내 지도)에 접속해 <b>새 지도 만들기</b>를 누릅니다.</li>
-      <li>레이어의 <b>가져오기</b>에서 Google Drive 탭을 열고 시트 <b>오사카_배포판</b>을 고릅니다. 시트가 없으면 아래 <b>장소 목록 복사</b>로 복사한 내용을 메모장에 붙여 넣어 <code>places.csv</code>로 저장한 뒤 올리세요.</li>
-      <li>위치 열은 <b>위치</b>에 체크하고, 마커 제목 열은 <b>이름</b>을 고릅니다. 구글이 일본어 장소명으로 위치를 찾습니다. '표시할 수 없는 행'이 있다고 나오면 <b>데이터 표 열기</b>에서 빨간 칸의 위치를 아래 표의 주소로 바꾸세요.</li>
-      <li>레이어의 <b>균일한 스타일</b>을 눌러 그룹 기준을 <b>일차</b>로 바꾸면 날짜마다 색이 달라집니다.</li>
-      <li>휴대폰 구글맵 앱의 <b>저장됨 → 지도</b>에서 같은 계정으로 열어 봅니다.</li>
-    </ol>
-    <h3>위치가 안 잡힐 때 바꿔 넣을 주소</h3>
-    <div class="scroll" style="margin-bottom:20px">
-      <table class="stack">
-        <thead><tr><th>이름</th><th>위치 칸에 넣을 주소</th></tr></thead>
-        <tbody>
-          <tr><td>JO-TERRACE OSAKA</td><td>大阪府大阪市中央区大阪城3-1</td></tr>
-          <tr><td>도톤보리 글리코 간판</td><td>大阪府大阪市中央区道頓堀1-10</td></tr>
-          <tr><td>우메다 스카이빌딩 공중정원</td><td>大阪府大阪市北区大淀中1-1-88</td></tr>
-          <tr><td>쿠시카츠 다루마 신세카이 총본점</td><td>大阪府大阪市浪速区恵美須東2-3-9</td></tr>
-          <tr><td>츠텐카쿠</td><td>大阪府大阪市浪速区恵美須東1-18-6</td></tr>
-          <tr><td>오사카성 천수각</td><td>大阪府大阪市中央区大阪城1-1</td></tr>
-          <tr><td>도다이지 대불전</td><td>奈良県奈良市雑司町406-1</td></tr>
-          <tr><td>간사이공항 제1터미널</td><td>大阪府泉佐野市泉州空港北1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><button type="button" class="btn" id="cp">장소 목록 복사</button> <span class="note" id="cpm" role="status"></span></p>
-    <details><summary>장소 목록 보기 (CSV)</summary><pre id="csv">일차,순서,이름,위치,시간,메모,구글맵 링크
-숙소,0,숙소: 아파트먼트 호텔 11 난바 미나미 에비스초,大阪府大阪市浪速区日本橋5-13-6,1/2~1/6,&quot;체크인 16:00, 체크아웃 10:00&quot;,https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B5-13-6
-1일차 1월 2일 (토),1,간사이공항 제1터미널,&quot;関西国際空港 第1ターミナルビル, 大阪府泉佐野市泉州空港北1&quot;,10:45,간사이공항 T1 도착,https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB
-1일차 1월 2일 (토),2,난카이 난바역,&quot;南海なんば駅, 大阪府大阪市中央区難波5-1-60&quot;,12:45,짐 맡기기,https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E6%B5%B7%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85
-1일차 1월 2일 (토),3,도톤보리 글리코 간판,&quot;戎橋, 大阪府大阪市中央区道頓堀1丁目&quot;,13:15,도톤보리에서 점심,https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%20%E3%82%B0%E3%83%AA%E3%82%B3%E3%82%B5%E3%82%A4%E3%83%B3
-1일차 1월 2일 (토),4,신사이바시스지 상점가,&quot;心斎橋筋商店街, 大阪府大阪市中央区心斎橋筋2丁目&quot;,14:30,신사이바시스지 산책,https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97
-1일차 1월 2일 (토),5,츠텐카쿠,&quot;通天閣, 大阪府大阪市浪速区恵美須東1-18-6&quot;,17:45,츠텐카쿠 전망대 야경,https://www.google.com/maps/search/?api=1&amp;query=%E9%80%9A%E5%A4%A9%E9%96%A3
-1일차 1월 2일 (토),6,쿠시카츠 다루마 신세카이 총본점,&quot;串かつだるま 新世界総本店, 大阪府大阪市浪速区恵美須東2-3-9&quot;,19:00,신세카이 쿠시카츠 저녁,https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE%20%E6%96%B0%E4%B8%96%E7%95%8C%E7%B7%8F%E6%9C%AC%E5%BA%97
-2일차 1월 3일 (일),1,오사카성 천수각,&quot;大阪城天守閣, 大阪府大阪市中央区大阪城1-1&quot;,09:15,오사카성 천수각,https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3
-2일차 1월 3일 (일),2,JO-TERRACE OSAKA,&quot;ジョーテラスオオサカ, 大阪府大阪市中央区大阪城3-1&quot;,11:45,점심: JO-TERRACE OSAKA,https://www.google.com/maps/search/?api=1&amp;query=JO-TERRACE%20OSAKA
-2일차 1월 3일 (일),3,치이카와 파크스토어 (루쿠아 사우스 11층),&quot;ちいかわパークストア ルクア大阪, 大阪府大阪市北区梅田3丁目&quot;,13:30,치이카와 파크스토어,https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%88%E3%82%A2%20%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA
-2일차 1월 3일 (일),4,치이카와 베이커리 OSAKA (KITTE 오사카 3층),&quot;ちいかわベーカリー OSAKA, 大阪府大阪市北区梅田3-2-2&quot;,14:30,치이카와 베이커리 OSAKA,https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20OSAKA
-2일차 1월 3일 (일),5,한큐 우메다 본점,&quot;阪急うめだ本店, 大阪府大阪市北区角田町8-7&quot;,15:15,우메다 쇼핑,https://www.google.com/maps/search/?api=1&amp;query=%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97
-2일차 1월 3일 (일),6,우메다 스카이빌딩 공중정원,&quot;梅田スカイビル, 大阪府大阪市北区大淀中1-1-88&quot;,16:30,우메다 스카이빌딩 공중정원,https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB%20%E7%A9%BA%E4%B8%AD%E5%BA%AD%E5%9C%92%E5%B1%95%E6%9C%9B%E5%8F%B0
-2일차 1월 3일 (일),7,호젠지 요코초,&quot;法善寺横丁, 大阪府大阪市中央区難波1丁目&quot;,18:30,도톤보리 야경과 저녁,https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81
-2일차 1월 3일 (일),8,돈키호테 도톤보리점,&quot;ドン・キホーテ 道頓堀店, 大阪府大阪市中央区宗右衛門町7-13&quot;,20:00,돈키호테 도톤보리점 쇼핑,https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97
-3일차 1월 4일 (월),1,투어 집합: 쓰루톤탄 소에몬초점,&quot;つるとんたん 宗右衛門町店, 大阪府大阪市中央区宗右衛門町&quot;,07:10,집합 · 07:30 출발,https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%82%8B%E3%81%A8%E3%82%93%E3%81%9F%E3%82%93%20%E5%AE%97%E5%8F%B3%E8%A1%9B%E9%96%80%E7%94%BA%E5%BA%97
-3일차 1월 4일 (월),2,후시미이나리 대사,&quot;伏見稲荷大社, 京都府京都市伏見区深草藪之内町68&quot;,08:30,후시미이나리 대사,https://www.google.com/maps/search/?api=1&amp;query=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE
-3일차 1월 4일 (월),3,아라시야마 대나무숲,&quot;竹林の小径, 京都府京都市右京区嵯峨小倉山&quot;,10:30,아라시야마 자유시간,https://www.google.com/maps/search/?api=1&amp;query=%E7%AB%B9%E6%9E%97%E3%81%AE%E5%B0%8F%E5%BE%84%20%E5%B5%90%E5%B1%B1
-3일차 1월 4일 (월),4,금각사,&quot;金閣寺, 京都府京都市北区金閣寺町1&quot;,13:20,금각사,https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E9%96%A3%E5%AF%BA
-3일차 1월 4일 (월),5,기요미즈데라,&quot;清水寺, 京都府京都市東山区清水1-294&quot;,14:40,기요미즈데라,https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E6%B0%B4%E5%AF%BA
-4일차 1월 5일 (화),1,산노미야 버스터미널,&quot;三宮バスターミナル, 兵庫県神戸市中央区雲井通&quot;,09:40,산노미야 → 아리마 온천 (버스),https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E5%AE%AE%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB
-4일차 1월 5일 (화),2,아리마 유모토자카,&quot;湯本坂, 兵庫県神戸市北区有馬町&quot;,10:30,아리마 온천 거리 산책,https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%89%E9%A6%AC%E6%B8%A9%E6%B3%89%20%E6%B9%AF%E6%9C%AC%E5%9D%82
-4일차 1월 5일 (화),3,킨노유 (금탕),&quot;有馬温泉 金の湯, 兵庫県神戸市北区有馬町833&quot;,11:30,킨노유(금탕) 입욕,https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%89%E9%A6%AC%E6%B8%A9%E6%B3%89%20%E9%87%91%E3%81%AE%E6%B9%AF
-4일차 1월 5일 (화),4,풍향계의 집 (기타노),&quot;風見鶏の館, 兵庫県神戸市中央区北野町3-13-3&quot;,14:30,기타노 이진칸 거리,https://www.google.com/maps/search/?api=1&amp;query=%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8
-4일차 1월 5일 (화),5,난킨마치,&quot;南京町, 兵庫県神戸市中央区栄町通1丁目&quot;,16:00,난킨마치(차이나타운),https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%BA%AC%E7%94%BA
-4일차 1월 5일 (화),6,고베 포트타워,&quot;神戸ポートタワー, 兵庫県神戸市中央区波止場町5-5&quot;,17:00,메리켄 파크 · 고베 포트타워 일몰,https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E6%88%B8%E3%83%9D%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC
-5일차 1월 6일 (수),1,난카이 난바역,&quot;南海なんば駅, 大阪府大阪市中央区難波5-1-60&quot;,09:30,체크아웃 → 난카이 난바역,https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E6%B5%B7%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85
-5일차 1월 6일 (수),2,구로몬 시장,&quot;黒門市場, 大阪府大阪市中央区日本橋2-4-1&quot;,10:15,구로몬 시장 브런치,https://www.google.com/maps/search/?api=1&amp;query=%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4
-5일차 1월 6일 (수),3,신사이바시스지 상점가,&quot;心斎橋筋商店街, 大阪府大阪市中央区心斎橋筋2丁目&quot;,11:30,신사이바시스지 · 도톤보리 쇼핑,https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97
-5일차 1월 6일 (수),4,난바 파크스,&quot;なんばパークス, 大阪府大阪市浪速区難波中2-10-70&quot;,14:00,다카시마야 · 난바 파크스,https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9
-5일차 1월 6일 (수),5,간사이공항 제1터미널,&quot;関西国際空港 第1ターミナルビル, 大阪府泉佐野市泉州空港北1&quot;,17:20,간사이공항 T1 · 체크인,https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB</pre></details>
+    <h2>구글 지도: 오사카 여행 지도</h2>
+    <p class="sub">여행 장소를 모아 둔 구글 '내 지도'입니다. 휴대폰에서는 구글맵 앱의 <b>저장됨 → 지도</b>에서도 같은 지도가 열립니다.</p>
+    <div class="go"><a href="https://www.google.com/maps/d/viewer?mid=1vclijsOXXPVytKYwjEBEuuy46o2XKoE">지도 열기</a><a href="https://www.google.com/maps/d/edit?mid=1vclijsOXXPVytKYwjEBEuuy46o2XKoE&amp;usp=sharing">편집 화면 (내 계정)</a></div>
   </div>
 </section>
 
@@ -544,7 +491,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><label><input type="checkbox" id="c6"><span>1/6 인천 T2 22:00 도착 후 귀가 교통 (공항철도·리무진 막차, 주차 터미널)</span></label></li>
       <li><label><input type="checkbox" id="c7"><span>eSIM 또는 로밍 · 보험 24시간 지원 번호(+82-2-360-2519)를 세 사람 휴대폰에 저장 (보험은 3인 가입 완료)</span></label></li>
       <li><label><input type="checkbox" id="c8"><span>ICOCA·컨택리스 카드, 엔화 소액 환전</span></label></li>
-      <li><label><input type="checkbox" id="c9"><span>구글 내 지도 만들고 휴대폰에서 열어 보기</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>휴대폰 구글맵 앱(저장됨 → 지도)에서 오사카 여행 지도 열어 보기, 가족에게 지도 공유</span></label></li>
       <li><label><input type="checkbox" id="c10"><span>방한복·핫팩·편한 운동화</span></label></li>
       <li><label><input type="checkbox" id="c12"><span>치이카와 파크스토어 온라인 정리권(1/3 오후)·치이카와 베이커리 입장 예약</span></label></li>
       <li><label><input type="checkbox" id="c13"><span>고베규 저녁 예약 (1/5 18:00~18:30, 추천 모리야 본점: TableCheck·한국어 사이트), (선택) 아리마 료칸 당일 대절탕 전화 예약</span></label></li>
@@ -684,7 +631,6 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><a href="https://www.harijyu.co.jp/shop-info/2177/">하리주 그릴 (공식)</a></li>
       <li><a href="https://www.jiyuken.co.jp/shop/sennichimae.html">지유켄 난바 본점 (공식)</a></li>
       <li><a href="https://developers.google.com/maps/documentation/urls/get-started">구글맵 링크 형식 (Google Maps URLs)</a></li>
-      <li><a href="https://support.google.com/mymaps/answer/3024836">내 지도에 장소 가져오기 (Google 고객센터)</a></li>
     </ol>
   </div>
 </section>
@@ -774,15 +720,6 @@ document.querySelectorAll('.cl input').forEach(c=>{
   c.addEventListener('change',()=>{st.ck=st.ck||{};st.ck[c.id]=c.checked;save()});
 });
 
-$('cp').addEventListener('click',async()=>{
-  const t=$('csv').textContent;
-  try{await navigator.clipboard.writeText(t);$('cpm').textContent='복사했습니다. 메모장에 붙여 넣어 places.csv로 저장하세요.'}
-  catch(e){
-    const d=$('csv').closest('details');d.open=true;
-    const rg=document.createRange();rg.selectNodeContents($('csv'));const sel=getSelection();sel.removeAllRanges();sel.addRange(rg);
-    $('cpm').textContent='자동 복사가 막혀 목록을 선택해 두었습니다. 직접 복사해 주세요.';
-  }
-});
 }
 </script>
 </body>
