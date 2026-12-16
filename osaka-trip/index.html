@@ -182,7 +182,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
         <div><dt>항공</dt><dd>가는 편 파라타항공 WE511, 인천 08:55 → 간사이 10:45<br>오는 편 대한항공 KE734, 간사이 19:45 → 인천 22:00</dd></div>
         <div><dt>지도</dt><dd><a href="https://www.google.com/maps/d/viewer?mid=1vclijsOXXPVytKYwjEBEuuy46o2XKoE">오사카 여행 구글 지도 열기</a></dd></div>
         <div><dt>숙소</dt><dd>아파트먼트 호텔 11 난바 미나미 에비스초, 디럭스 패밀리룸 4박</dd></div>
-        <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 453만원</dd></div>
+        <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 451만원</dd></div>
       </dl>
     </div>
   </div>
@@ -405,7 +405,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 
 <section class="band" id="budget">
   <div class="wrap">
-    <h2>여행 총경비: 약 453만원</h2>
+    <h2>여행 총경비: 약 451만원</h2>
     <p class="sub">항공권·숙소·여행자보험은 이미 결제한 <b>1,994,470원</b>을 넣었고, 나머지는 현지에서 쓸 돈의 추정치입니다. 쇼핑은 뺐습니다.</p>
     <div class="calc">
       <form class="ctl" id="cf">
@@ -415,12 +415,12 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
           <input type="number" id="fx" value="840" min="500" max="1500" step="10" inputmode="numeric"></label>
       </form>
       <div>
-        <div class="tot" id="tot">약 453만원</div>
-        <p class="pp" id="pp">1인당 약 151만원 · 쇼핑 제외</p>
+        <div class="tot" id="tot">약 451만원</div>
+        <p class="pp" id="pp">1인당 약 150만원 · 쇼핑 제외</p>
         <div class="rows" id="rows"></div>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">오사카 숙박세는 1인 1박 객실요금에 따라 0~500엔인데, 여기서는 200엔 구간으로 잡았습니다. 숙소에서 현지 결제를 요구할 수 있습니다. 통신은 3인 eSIM 약 3만원으로 가정했습니다.</p>
+    <p class="note" style="margin-top:16px">오사카 숙박세는 1인 1박 객실요금에 따라 0~500엔인데, 여기서는 200엔 구간으로 잡았습니다. 숙소에서 현지 결제를 요구할 수 있습니다. 통신은 도시락eSIM 1회선(12,560원)을 핫스폿으로 가족과 나눠 씁니다.</p>
   </div>
 </section>
 
@@ -662,12 +662,12 @@ const calc=(fd,fx)=>{
     [`숙박세 (1인 1박 ¥${t})`,tx*k,tx,0],
     ['USJ 1일 입장권 (3인, 1/3 1인 ¥11,900 추정)',35700*k,35700,0],
     ['USJ 익스프레스 패스 7 (3인, 1/3 12:40 회차, 트립닷컴)',632814,0,0],
-    ['교토 버스투어 (하루하루투어 3인, 예약 완료)',146700,0,0],
+    ['교토 버스투어 (하루하루투어 3인, 결제 완료)',146700,0,0],
     ['가이유칸 입장 (3인, 날짜별 변동가)',9000*k,9000,0],
     ['교통 (라피트 왕복·시내)',20000*k,20000,0],
     ['식비 (5일)',fd*15*k,fd*15,0],
     ['입장료 (츠텐카쿠·오사카성·공중정원·금각사 등)',18000*k,18000,0],
-    ['통신 (도시락eSIM, 구매 완료 · 금액 확인 전 추정)',30000,0,0]
+    ['통신 (도시락eSIM 소프트뱅크 무제한 5일 1회선, 결제 완료)',12560,0,0]
   ];
 };
 const sum=r=>r.reduce((a,x)=>a+x[1],0);
