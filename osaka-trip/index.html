@@ -182,7 +182,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
         <div><dt>항공</dt><dd>가는 편 파라타항공 WE511, 인천 08:55 → 간사이 10:45<br>오는 편 대한항공 KE734, 간사이 19:45 → 인천 22:00</dd></div>
         <div><dt>지도</dt><dd><a href="https://www.google.com/maps/d/viewer?mid=1vclijsOXXPVytKYwjEBEuuy46o2XKoE">오사카 여행 구글 지도 열기</a></dd></div>
         <div><dt>숙소</dt><dd>아파트먼트 호텔 11 난바 미나미 에비스초, 디럭스 패밀리룸 4박</dd></div>
-        <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 451만원</dd></div>
+        <div><dt>여행 총경비 · 3인, 쇼핑 제외 (항공·숙소·보험 결제 포함)</dt><dd class="big" id="range">약 448만원</dd></div>
       </dl>
     </div>
   </div>
@@ -406,7 +406,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 
 <section class="band" id="budget">
   <div class="wrap">
-    <h2>여행 총경비: 약 451만원</h2>
+    <h2>여행 총경비: 약 448만원</h2>
     <p class="sub">항공권·숙소·여행자보험은 이미 결제한 <b>1,994,470원</b>을 넣었고, 나머지는 현지에서 쓸 돈의 추정치입니다. 쇼핑은 뺐습니다.</p>
     <div class="calc">
       <form class="ctl" id="cf">
@@ -416,8 +416,8 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
           <input type="number" id="fx" value="840" min="500" max="1500" step="10" inputmode="numeric"></label>
       </form>
       <div>
-        <div class="tot" id="tot">약 451만원</div>
-        <p class="pp" id="pp">1인당 약 150만원 · 쇼핑 제외</p>
+        <div class="tot" id="tot">약 448만원</div>
+        <p class="pp" id="pp">1인당 약 149만원 · 쇼핑 제외</p>
         <div class="rows" id="rows"></div>
       </div>
     </div>
@@ -460,7 +460,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><label><input type="checkbox" id="c9"><span>휴대폰 구글맵 앱(저장됨 → 지도)에서 오사카 여행 지도 열어 보기, 가족에게 지도 공유</span></label></li>
       <li><label><input type="checkbox" id="c10"><span>방한복·핫팩·편한 운동화</span></label></li>
       <li><label><input type="checkbox" id="c12"><span>치이카와 파크스토어 매장 정리권(1/4 오후): 공식 X에서 배포 시각 확인 후 신청, 당일 배포면 아침 8시 · 치이카와 베이커리 입장 예약</span></label></li>
-      <li><label><input type="checkbox" id="c13"><span>USJ 1/3 입장권(1일 스튜디오 패스) 3장 구매 · 익스프레스 패스 7 (마인카트 &amp; 미니언, 12:40 회차) 3장은 트립닷컴 구매 완료 (<a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW">트립닷컴 예약 내역</a>, 로그인 필요) · 바우처 화면 전체 캡처로 QR 저장 · USJ 공식 앱 설치</span></label></li>
+      <li><label><input type="checkbox" id="c13"><span>USJ 1/3 입장권(1일 스튜디오 패스) 3장 구매 완료 · 익스프레스 패스 7 (마인카트 &amp; 미니언, 12:40 회차) 3장은 트립닷컴 구매 완료 (<a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW">트립닷컴 예약 내역</a>, 로그인 필요) · 바우처 화면 전체 캡처로 QR 저장 · USJ 공식 앱 설치</span></label></li>
       <li><label><input type="checkbox" id="c14"><span>가이유칸 웹 입장권(1/6, 날짜·시간 지정) 공식 사이트에서 미리 구매</span></label></li>
       <li><label><input type="checkbox" id="c11"><span>교토 버스투어 예약 완료: <a href="https://experiences.myrealtrip.com/products/3827085">하루하루투어 아라시야마 란덴열차 버스투어</a> (1/5 출발, 3인, 07:10 닛폰바시 쓰루톤탄 앞 집합). 확정 알림톡을 받았는지 확인하고, 일정이 바뀌면 12/29까지 취소해야 전액 환불 · <a href="https://www.myrealtrip.com/reservations/list">마이리얼트립 예약 내역</a>(로그인 필요)</span></label></li>
     </ul>
@@ -661,8 +661,8 @@ const calc=(fd,fx)=>{
   return [
     ['항공권·숙소·여행자보험 (결제 완료)',PAID,0,0],
     [`숙박세 (1인 1박 ¥${t})`,tx*k,tx,0],
-    ['USJ 1일 입장권 (3인, 1/3 1인 ¥11,900 추정)',35700*k,35700,0],
-    ['USJ 익스프레스 패스 7 (3인, 1/3 12:40 회차, 트립닷컴)',632814,0,0],
+    ['USJ 1일 입장권 (3인, 1/3, 결제 완료)',265800,0,0],
+    ['USJ 익스프레스 패스 7 (3인, 1/3 12:40 회차, 트립닷컴 결제 완료)',632814,0,0],
     ['교토 버스투어 (하루하루투어 3인, 결제 완료)',146700,0,0],
     ['가이유칸 입장 (3인, 날짜별 변동가)',9000*k,9000,0],
     ['교통 (라피트 왕복·시내)',20000*k,20000,0],
