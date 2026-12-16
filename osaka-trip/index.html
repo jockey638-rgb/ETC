@@ -454,7 +454,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
       <li><label><input type="checkbox" id="c4"><span>Visit Japan Web 등록 (3인)</span></label></li>
       <li><label><input type="checkbox" id="c5"><span>수하물 확인: 가는 편 1인 15kg(파라타) · 오는 편 1인 1개 23kg(대한항공), 넘으면 출발 24시간 전까지 온라인 추가 구매</span></label></li>
       <li><label><input type="checkbox" id="c6"><span>1/6 인천 T2 22:00 도착 후 귀가 교통 (공항철도·리무진 막차, 주차 터미널)</span></label></li>
-      <li><label><input type="checkbox" id="c7"><span>eSIM 또는 로밍 · 보험 24시간 지원 번호(+82-2-360-2519)를 세 사람 휴대폰에 저장 (보험은 3인 가입 완료)</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>eSIM 구매 완료 (도시락eSIM, 1회선을 핫스폿으로 가족과 나눠 씀) · 보험 24시간 지원 번호(+82-2-360-2519)를 세 사람 휴대폰에 저장 (보험은 3인 가입 완료)</span></label></li>
       <li><label><input type="checkbox" id="c8"><span>ICOCA·컨택리스 카드, 엔화 소액 환전</span></label></li>
       <li><label><input type="checkbox" id="c9"><span>휴대폰 구글맵 앱(저장됨 → 지도)에서 오사카 여행 지도 열어 보기, 가족에게 지도 공유</span></label></li>
       <li><label><input type="checkbox" id="c10"><span>방한복·핫팩·편한 운동화</span></label></li>
@@ -491,7 +491,7 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
         <li><label><input type="checkbox" id="p12"><span>보조배터리 (위탁 금지, 기내 휴대만. 항공사 안내 확인)</span></label></li>
         <li><label><input type="checkbox" id="p13"><span>돼지코 어댑터 2~3개 (일본은 A타입 11자 콘센트, 100V)</span></label></li>
         <li><label><input type="checkbox" id="p14"><span>작은 멀티탭 (콘센트가 적은 숙소 대비)</span></label></li>
-        <li><label><input type="checkbox" id="p15"><span>eSIM 설치 · 개통 (출발 전날)</span></label></li>
+        <li><label><input type="checkbox" id="p15"><span>eSIM 설치 (출발 전날 집 와이파이에서, 설치 중 다른 앱으로 넘어가지 않기, 설치 후 절대 삭제 금지) · 보조배터리 (핫스폿용)</span></label></li>
         <li><label><input type="checkbox" id="p16"><span>이어폰</span></label></li>
     </ul>
     <h3 class="pk">옷 (낮 9~10℃, 아침 2~3℃, 교토와 바닷가 USJ는 더 추움)</h3>
@@ -667,7 +667,7 @@ const calc=(fd,fx)=>{
     ['교통 (라피트 왕복·시내)',20000*k,20000,0],
     ['식비 (5일)',fd*15*k,fd*15,0],
     ['입장료 (츠텐카쿠·오사카성·공중정원·금각사 등)',18000*k,18000,0],
-    ['통신 (eSIM 3인, 추정)',30000,0,0]
+    ['통신 (도시락eSIM, 구매 완료 · 금액 확인 전 추정)',30000,0,0]
   ];
 };
 const sum=r=>r.reduce((a,x)=>a+x[1],0);
