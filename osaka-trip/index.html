@@ -51,7 +51,7 @@ svg text{fill:#fff;paint-order:stroke;stroke:var(--band);stroke-width:4px;stroke
 nav.toc{display:flex;gap:4px;overflow-x:auto;padding:8px calc(max(5vw,16px,(100% - 1240px) / 2) - 14px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:0 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+
 .alert{background:color-mix(in srgb,var(--red) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:14px;padding:16px 20px}
 .alert h2{font-size:20px;color:var(--red);margin:0 0 6px;letter-spacing:0}
 .alert p{margin:0}
@@ -207,6 +207,19 @@ nav.toc a{font-weight:500}
 .mp img{display:block;width:100%;max-width:440px;height:auto;border-radius:10px;background:var(--panel)}
 .sch .w .mp figcaption{display:block;font-size:12px;line-height:1.5;color:var(--mute);margin-top:6px;max-width:440px}
 .sch .w .mp figcaption b{display:inline;font-size:12px}
+
+/* NAV: sticky section buttons on every width, current section filled */
+nav.toc{position:sticky;top:0;z-index:20;gap:6px;padding-block:8px;background:var(--bg);box-shadow:0 1px 0 var(--line);scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{min-height:40px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:500;font-size:14px}
+nav.toc a.dy{border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
+nav.toc a[aria-current=true]{background:var(--red);border-color:var(--red);color:#fff}
+nav.toc a:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 60%,transparent);outline-offset:2px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.toc a[aria-current=true]{color:#16181d}}
+:root[data-theme=dark] nav.toc a[aria-current=true]{color:#16181d}
+@media(pointer:coarse){nav.toc a{min-height:44px}}
+html{scroll-padding-top:80px}
+@media(min-width:900px){.dh{top:84px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -233,7 +246,7 @@ nav.toc a{font-weight:500}
 </header>
 
 <nav class="toc" aria-label="목차">
-  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a href="#food">식사</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#pack">준비물</a><a href="#src">출처</a>
+  <a href="#flight">항공편</a><a href="#hotel">숙소</a><a href="#plan">일정</a><a class="dy" href="#day1">1일차</a><a class="dy" href="#day2">2일차</a><a class="dy" href="#day3">3일차</a><a class="dy" href="#day4">4일차</a><a class="dy" href="#day5">5일차</a><a href="#food">식사</a><a href="#budget">경비</a><a href="#tips">교통·팁</a><a href="#todo">체크리스트</a><a href="#pack">준비물</a><a href="#src">출처</a>
 </nav>
 
 <section class="band" id="flight">
@@ -839,4 +852,19 @@ document.addEventListener('click',e=>{
  cap.append(d.lu?lk(d.lu,d.l):d.l,', ',lk(d.p,'위키미디어 커먼즈 원본'));
  f.hidden=false;
 });
+}</script>
+
+<script>{
+const nav=document.querySelector('nav.toc');
+if(nav){
+ const links=[...nav.querySelectorAll('a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=null,tick=false;
+ const mark=()=>{tick=false;const y=nav.getBoundingClientRect().bottom+40;let k=-1;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});
+  const a=k>=0?links[k]:null;if(a===cur)return;
+  if(cur)cur.removeAttribute('aria-current');cur=a;
+  if(a){a.setAttribute('aria-current','true');nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});
+ addEventListener('resize',mark);mark();
+}
 }</script>
