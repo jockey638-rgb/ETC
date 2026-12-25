@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>오사카 가족여행 계획</title>
-<meta name="claude:search" content="오사카 4박 5일 가족여행의 확정 일정표입니다. 날짜별 시간표마다 구글맵 위치와 대중교통 길찾기 버튼이 있고, 숙소 기준 이동시간 지도, 구글 내 지도로 가져갈 장소 목록, 현지 경비 계산기, 출발 전 체크리스트와 준비물 체크리스트가 있습니다. 주홍색 띠와 노선도 모양 그림의 여행 계획서입니다.">
+<meta name="claude:search" content="오사카 4박 5일 가족여행의 확정 일정표입니다. 날짜별 시간표마다 구글맵 위치와 대중교통 길찾기 버튼이 있고, 숙소 기준 이동시간 지도, 구글 내 지도로 가져갈 장소 목록, 현지 경비 계산기, 출발 전 체크리스트와 준비물 체크리스트가 있습니다. 주홍색 띠와 노선도 모양 그림의 여행 계획서로, 날짜마다 역 이름판 모양 머리글과 노선처럼 이어진 시간표가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a family trip plan to carry on the phone (Incheon-Kansai, 4 nights at one Ebisucho apartment hotel, day trips out)
    IDEA a rail route diagram with the hotel as the hub station, plus a boarding-pass stub for the booked flights
@@ -163,6 +163,35 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
 .gd li i{font-style:normal;font-size:11px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:0 7px;white-space:nowrap}
 .gall{grid-column:1/-1}
 .go a.yt{color:var(--red)}
+
+/* REFINE: station-sign day plates + rail-line schedule. Black Han Sans for signage numerals and titles */
+h1,h2,.dh h3,.sch .t,.tot,.sum .big,.code,.tk .stub b,.glh{font-family:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.08;margin-bottom:16px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12}
+.hero{border-bottom:8px solid #22385c}
+nav.toc{border-bottom:1px solid var(--line)}
+nav.toc a{font-weight:500}
+.dh{background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-top:8px solid var(--red);border-radius:6px;padding:14px 16px 16px;align-self:start}
+.dh .n{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:2px 9px;font-size:14px;line-height:1.5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dh .n{color:#16181d}}
+:root[data-theme=dark] .dh .n{color:#16181d}
+.dh h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2;margin:10px 0 6px}
+.day{border-top:0;padding:22px 0}
+.sch{column-gap:0}
+.sch .t,.sch .w{border-top:0;padding:12px 0}
+.sch li:first-child .t,.sch li:first-child .w{padding-top:2px}
+.sch .t{font-size:22px;padding-right:16px;line-height:1.25}
+.sch .w{position:relative;padding-left:24px;border-left:3px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.sch .w::before{content:"";position:absolute;left:-10px;top:15px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3.5px solid var(--red);box-sizing:border-box}
+.sch li:first-child .w::before{top:5px}
+.sch .w>b{font-size:17px}
+.sch .fc li{position:static}
+.go a{border-color:color-mix(in srgb,var(--ind) 28%,transparent)}
+.go a:hover,.go a:focus-visible{background:color-mix(in srgb,var(--ind) 8%,var(--bg))}
+.go a.yt{border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.tot{font-size:clamp(44px,7vw,68px)}
+.sum .big{font-size:clamp(30px,3.4vw,38px)}
+@media(max-width:520px){.sch .t{font-size:18px;padding-right:12px}.sch .w{padding-left:18px}.sch .w::before{left:-9px;width:15px;height:15px;border-width:3px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -297,9 +326,9 @@ pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:13px;
     <div class="day" id="day1">
       <div class="dh"><p class="n">1일차 · 1월 2일 (토)</p><h3>도착, 도톤보리·난바 쇼핑, 신세카이</h3><p>간사이공항 → 난바 (도톤보리 점심 · 신사이바시스지 · 빅카메라 · 난바 시티 쇼핑) → 18:00 무렵 숙소 체크인 → 츠텐카쿠 야경 → 신세카이 저녁</p></div>
       <ul class="sch">
-        <li><span class="t">08:55</span><div class="w"><b>인천 T1 출발 · 파라타항공 WE511</b><span>06:55까지 인천공항 제1터미널 도착. 무료 수하물 기준은 예약 내역에서 확인하세요.</span></div></li>
         <li><span class="t">05:30</span><div class="w"><b>인천공항 2터미널 주차 → 1터미널</b><span>2터미널 예약주차장(예약 완료)에 세웁니다. 귀국 때 바로 차를 타기 위해서입니다. 공항02번 셔틀로 2터미널, 3층에서 공항03번 셔틀(약 18분) 또는 공항철도(약 6분)로 1터미널. 예약한 입차 시각에서 4시간 넘게 늦으면 예약이 자동 취소됩니다. 가족과 짐은 먼저 1터미널 출국장 앞에 내려 주면 편합니다.</span><div class="go"><a href="#icnpark">인천공항 주차·터미널 이동</a><a href="https://parking.airport.kr/reserve" target="_blank" rel="noopener noreferrer">예약주차 조회 (공식)</a><a href="https://www.airport.kr/ap_ko/6600/subview.do" target="_blank" rel="noopener noreferrer">인천공항 셔틀 노선 (공식)</a></div></div></li>
         <li><span class="t">06:30</span><div class="w"><b>인천공항 1터미널 체크인 → 08:55 출발</b><span>정초 연휴라 출발 2시간 반 전 도착 목표. 파라타항공 WE511, 위탁 1인 15kg.</span></div></li>
+        <li><span class="t">08:55</span><div class="w"><b>인천 T1 출발 · 파라타항공 WE511</b><span>파라타항공 WE511로 간사이공항까지 약 1시간 50분. 무료 수하물 기준은 예약 내역에서 확인하세요.</span></div></li>
         <li><span class="t">10:45</span><div class="w"><b>간사이공항 T1 도착</b><span>입국심사·세관은 Visit Japan Web QR로 통과. 정초라 1시간 가까이 걸릴 수 있습니다. 공항 안 세븐은행 ATM(해외 카드 가능, 24시간, 1회 3만 엔까지)에서 엔화를 뽑고, JR 간사이공항역 매표소에서 ICOCA를 사세요(현금, 여권 지참). 라피트는 휴대폰으로 디지털 할인권. 착륙하면 eSIM 회선을 켜고 핫스팟으로 가족과 나눠 씁니다(아래 「eSIM 도착 후 설정」 버튼).</span><div class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener noreferrer">구글맵 위치</a><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">ICOCA 사는 곳 (JR 매표소)</a><a href="#icoca">ICOCA 안내</a><a href="#esim">eSIM 도착 후 설정</a><a href="https://www.youtube.com/watch?v=XeKr1URTMK8" target="_blank" rel="noopener noreferrer">eSIM 영상 (안드로이드)</a></div></div></li>
         <li><span class="t">12:00</span><div class="w"><b>난카이 라피트 → 난바</b><span>약 40분, 전석 지정석입니다. 미리 산 디지털 킷푸로 입국 심사가 끝난 뒤 다음 열차 좌석을 지정하세요. 라피트 디지털 킷푸 3장은 구매 완료. 레귤러 칸 중 난바 개찰구와 가장 가까운 4호차, 문 옆 첫 줄 1·2·4번을 지정하면 짐 보관소까지 덜 걷습니다.</span><div class="go"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;destination=%E5%8D%97%E6%B5%B7%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">대중교통 길찾기</a><a href="https://nk-digital-ticket.nankai.co.jp/tabs/ticket" target="_blank" rel="noopener noreferrer">라피트 구매한 티켓 (예약 확인·좌석 지정)</a></div></div></li>
         <li><span class="t">12:45</span><div class="w"><b>짐 맡기기</b><span>숙소가 체크인(16:00) 전에는 짐을 맡아 주지 않아, 난카이 난바역 2층 중앙 개찰구 앞(개찰구 밖) 짐 보관 카운터 n・e・s・t 난바점에 맡깁니다. 09:00~21:00. Bounce로 예약 완료(1/2 11:00~18:00, 짐 3개 3,705엔)했으니 맡길 때 Bounce 앱의 예약 화면을 보여 주세요. 가는 길: 라피트는 3층 9번 승강장(개찰구를 보고 맨 오른쪽)에 도착 → 승강장을 따라 개찰구 쪽(열차 앞쪽)으로 걷기 → 2층 중앙 개찰구로 내려가기(캐리어는 엘리베이터) → 개찰구를 나오면 정면이 n・e・s・t, 약 5~10분.</span><div class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E6%B5%B7%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85" target="_blank" rel="noopener noreferrer">구글맵 위치</a><a href="https://ja.bounce.com/?utm_source=affiliates&amp;utm_campaign=qrcode&amp;ref=NANHAIDIANQI42281699&amp;coupon=NANKAI5" target="_blank" rel="noopener noreferrer">n・e・s・t 짐 보관 예약 (Bounce)</a><a href="https://sites.google.com/airporter.co.jp/howtouse/nestcounter" target="_blank" rel="noopener noreferrer">n・e・s・t 안내</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E6%B5%B7%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85%202%E9%9A%8E%20%E4%B8%AD%E5%A4%AE%E6%94%B9%E6%9C%AD%E5%8F%A3" target="_blank" rel="noopener noreferrer">n・e・s・t 위치 (구글맵)</a></div></div></li>
