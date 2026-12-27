@@ -91,6 +91,12 @@ main section:first-child{border-top:0}
 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;margin-top:22px;align-items:start}
 .notes{margin:0;padding-left:1.15em;display:grid;gap:9px}
 .notes li::marker{color:var(--mute)}
+.sync{font-size:15px;color:var(--mute);margin-top:14px;max-width:46em}
+.sync .btn{margin-top:8px}
+.flag .btn{margin-top:10px}
+.autochk{display:flex!important;grid-column:1/-1;gap:10px!important;align-items:center;min-height:44px;color:var(--ink)!important;font-size:16px!important}
+.autochk input{width:20px!important;min-height:20px!important;height:20px;accent-color:var(--act);flex:none}
+.item input:disabled{opacity:.6}
 .flag{background:var(--warn);border:1px solid var(--warn-line);border-radius:8px;padding:12px 16px;margin-top:18px;max-width:46em}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -131,7 +137,7 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .dates small{display:block;color:var(--mute);font-weight:400;font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 footer{color:var(--mute);font-size:14px;padding-block:28px 48px;border-top:1px solid var(--line)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:#0f2733;color:#fff;padding:12px 20px;border-radius:8px;max-width:min(92vw,520px);box-shadow:0 4px 14px rgba(8,24,33,.3)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:#0f2733;color:#fff;padding:12px 20px;border-radius:8px;width:max-content;max-width:min(92vw,520px);box-shadow:0 4px 14px rgba(8,24,33,.3)}
 
 /* 고치기 */
 dialog{width:min(760px,100vw);max-width:100vw;max-height:100dvh;border:0;border-radius:14px;padding:0;background:var(--bg);color:var(--ink)}
@@ -247,6 +253,9 @@ dialog .one{display:grid;gap:6px;max-width:380px}
 <dialog id="editDlg" aria-labelledby="editTitle"><form id="editForm" novalidate>
   <div><h2 id="editTitle">내용 고치기</h2><p class="lead">대출 잔액은 오늘 날짜로 계산된 값입니다. 은행 앱의 실제 잔액과 다르면 고쳐 주세요.</p></div>
   <div><h3>자산</h3><div id="fAssets"></div><button class="btn" type="button" id="addAsset" style="margin-top:12px">자산 추가</button></div>
+  <div><h3>실거래 자동 조회</h3>
+    <p class="lead" style="margin-bottom:10px"><a href="https://www.data.go.kr/data/15126468/openapi.do" target="_blank" rel="noopener noreferrer">공공데이터포털의 ‘아파트 매매 실거래가 상세 자료’</a>에서 활용신청을 하고, 마이페이지에 나오는 인증키를 붙여 넣으세요. 무료입니다. 인증키도 암호화해서 저장합니다.</p>
+    <label class="one" for="apiKey">인증키<input id="apiKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
   <div><h3>대출</h3><div id="fLoans"></div><button class="btn" type="button" id="addLoan" style="margin-top:12px">대출 추가</button></div>
   <div class="bar"><button class="btn main">저장</button><button class="btn" type="button" data-close>취소</button><p class="formerr" id="editErr" role="alert"></p></div>
 </form></dialog>
@@ -263,7 +272,7 @@ dialog .one{display:grid;gap:6px;max-width:380px}
 <div id="tip" hidden></div>
 <div id="toast" role="status" hidden></div>
 
-<script type="application/json" id="vault">{"v":1,"iter":600000,"salt":"/uvYJVSpyTL73O3eHYSe4g==","iv":"8Hz8zA/G3phbyOEI","ct":"UhH8LjWMFxr3iijQkd7jaa+jPIncZB8zNxlfnxXRtQ0MxnTxTG0YZ6nbFZC/jw8+F383UhaIdvee2YFTlsgEF56ShKSMOUpcIeFVqfhBJJqLQNqmdToBqY0hVTTnWJp//YQpSrxJwwqLQOf3D3aPW/LpkWo5XmVOF2nvCvkr2PGQivhtW5TazZJCGUeQVUSB+1bKjpCBiO10XSlAVsehAD34q4JWs5jpnSBezfmYyOIqf4RE6Se1aLMILlddoWT9YI9MtCP7FPMaSQyqw0qrmbU/xLDHNs1eJvgMKzV+BId+rcYISvPxczgD157s/CIpKpeiPYBUj3qzxEmywnjNGx/ObxAZJZB4GHXsXMBseJUJpXtxQbw7XSdKo2Xs66hBE7uRdiBc4n2Mf9gPF7OvYwJF4rg1i5iReZjdtzWIx+1f6kTCmpObThzjqgO4gPSrA1Vdio1isY/sDdGdM4lsSFr/c1Xs/hCcLxCclTxtbrkQf5v++7SUdVd0pooJHY5pbSlJRP9nZ++gu+jeFmKp4kH4yAp7XW7D6LqJW861/uPZule+sxYF88yXnUBaX7uZdjhMCeZHGbXAzSk6cvQd0PiKRKfPpb+r7wxF7J1BYgimaMTmr0HvnnlHJckwfTIYueP/dkNbqWgwGJO+uvFDbMUCkCAIOQb3aHpKSXr1rkH38Z8yDpCaQgWEg2EyVIP9Bb4gBI2Pr+mSWe+D+4o1b6YnLQ91iORPSpd0a6p8res7TF9RSAWWAeZrSlA0ob+kfMW1RUYwRSKwHfUckpuHWQDzo/dhH6QN8Dd6TsqC3y0H7X0JbkqGGn4kwo83Zi1+DZW46KLFgErbX6AxEkfEtNVhHUV0cdsa+ZqkdbYX9L9enRzbgwAv4msB593hnTE1dF0tchIvSHiB0DY5ytIhZUGgVgnmxOxcw1LfWdY8az10R4iK8h50lt2nsrXbbw8SeXEd4RfEfm5RLnPdxMR4sX3KW5V6O1rYYcODy5JGo6QH9OeiDwwl091xAyMYsfqegG1vXPrfyRkiPcmSWWWbjDc9sj9ENeDLfSIGZ0BDo2Ja/ib+vCyYQuZRW2NNf2BGEduSEbjuo+GvN85xNGUKK3joyxMmCBUfpOgVPTk2JuvNXU+gwvarFdpT5FVraj9/D0CWF8JwVFQj7JpW6Fbpgr0ky6y/94TIMTabmDj6wr+GAlKd4psqtt86tpicSfgQfgkv7synsTwUu192C3e2KLyxvgU3xlLYXV3HNRm6mDa2ABxsSqwEEFXaMSbDuSOsZTro9zUnAGeTJiPdVs+9b/Duz3h1VLmMTEwVC2GPQ1+oZYeTSHB5P+uXxeVhGkasmpiZLhThvW8ZEQRVa7P6kv7QP0kKFy0Dmem/nzkTZ/rJ2cwF7ESkAC0sWMQ3rpMqWxyobx7S0AkjlSMkKjH3UFTh9zwoeI4+qa3y0x6o/If2jVOV/YgFXGVomcfFRsnEK6qmOZNZatj56oUnfmXshte8lGNI7w0S1ZUs80NEwW8qmYRLgMyyzNnkiUiKiICx3X4/2PEaFqYO1izHmm1HviaXsBUH4qmVJJrgvH+DejkJ2Krzx442zIoq1Yrx5zf48lJSDsIBqxsTO9WhXGrCvuD5ngGuEIKId+Pcti3+66rzBaVTE7G+QjNn8qpfxg4Z4YgwUUw1wAfKIhq3wLENaFgrHrVOeOW7pU4GezyUU7Njvrmoe3vgxUyhLTs7mORo62W2QSiiAZ6S3mcpSObReJ3FgzrS62darqtlvutvfUfk/ogEF4uvUE/hg0ZUHV+UZBzkBV3F2mMQrgzQHWCJah0qSG+MAINJi9Sa4LMQbnHi0+7P5vOsaUwwUKaZohjKnQMSz0qRaL7HSCKnrwKiE9Tjgg+dvzSXtprSmhzHabde2ox9cJmIjrZ2zzcH0asbKiH8znDj0mI+QPPyWsX5zjsxQG70UDmFhI40YY9/ijHPUGAMcNYM/MBiWr9PFueI+7RUL13kcfLXD1FT/FuOVtGR+OPh2r6zGu4lADrUpDF0WSXcrIUpYOltH2TrbpB0bEBy/04jdWvNv8p7DwpHunHP3CNqJHO+aH+dt83hagnFOCAUBURSbeeGPz/DWL+MJ3EdXVtbHM56BBk/JYKe8BbPmq6xYhdr0ykwJBdBxY31T3oUdAfL10MZVEdPB8tskjTi+5CdYPJ/51eJkY44UCJ6A4pcsHzlPzLcE2oBKp3c0efYBaA0evnigJCSXIhYAkGaJzGk1u1i+tPgxjIycQHdtJoJ5SsnG0iCZckLIt2w1Imj4j/jxfoSXXTSR4WKShgSytMDUyHAZYwGXzdsUUGhuHYRPM0EnuuDHuFEhDvuQTWSm1F1pRvB7cH4MEDF2dk5SewceGgPPrhQAgrvBGo4om3vqIuOZi9CP6Hc1Tls+jJl/bvhj6du1812Na2OaUBex4C+uN7PbkzeuzqyLAdnF7+uilccfz0oc/1MD76OUI8t0EV7PuIWhl4W0jgvw3kTdSMKQTCTZvNmuMTHe+AbZax36rcueKUl+XhnLa+YvzmThdDU95iWnoT8In5TllKPQvm3F3zAtm158ev6e7Vm/q2FFIz1qkXfMDRp0HnzOrmXpUjH5rz7GUqgM8uE3mkP5DNouTg4gk/tAPwSmJcnuyvoXf7q2AnqrOWWLvAc60QU41Br6xN/vg3dj+X7p0JKWG8IiIBizYg7RYCeA1aZOicvMuss1rQ5dNUdwshiZRdo2fXV/NWl91aV0omkBFetoCx5MJamxbplAHNVuMsiEtSpGpTfsSu1uPvQVdlqPrbl0zSWZZHyzYeOkrPToyIgn2/RFeExeT7CEEaUMHAtzqD95/HrW8k9Ej0N+fxV3EAJ8tJPkks32RMwotBc1agchxOeUMtDmtmZNvf7EmtScMYylL/zF25yeE402cV0UsHKkWsMZqd87hDDUnTUkJHxeoTyw6+WXEJt0mRaTU0S/xHENNbLkwPM12jl1K/xxXzhbgxsBybna+W85BJo6v0ktTNdpI/PhjGZGw+6mOWUELSNqpka8FTL4YNS491vSSFSbpzbsCO+ySQi/0TrEjv028IdRc7iD5+CWGNgPmESkIH9rjnkPm3zv2U5x3Dq+o+ftDgGN/0CbL1yCUdZ1p49JI9xz4LI77cl52GMFZ4Utx0CtdqEXA3y338LCT8skyTAYzJKlNJL9SLKx/w9DHAZJm0awp9hrXlA4q087+yKkJybXrIGaoL9PJFTebm6RACciBcw74s8DjZ6qBTCqXGvd269B5JTSJwyL8G2mpU6zoixFoLEeO0tMQ/zDADSgjDhbu4GtneTGlHm2nbKIxIZA96ewqE2A3T8NpW1FyouXRc3DDqK5UN9dk8ai2J3WSj5VVw8D0joHEByUggGnK3AvDaCg3NiPlXRln9Sst3Im6w2MtO8uuUU7rs2pfKwqs2QY9k1FCn/0ofIm0Giu8yArEAfCaZz3iseFMek/nIi1rat+zkhW2Zg0sNiFVvfNtpILNkFoI28iMqjrW776qHc3lSqD+Mi/0CSxZqLqayFzikEtUkYBokmTfMLeWDytRgNVNNqwvkx3DF0IDERTRqQVROx4spG7F/mlAFZozLOv3N1UbZWXepzaunTqd2r/v3OJgSrRRlPWCmDqAal9n2PJBGiNR1wBG3j2pgQkDxsKFejUh9EUxOP0CQ4DjTrxsfWoTV5fI5s0FstU0pJ9lgqYND9RiDoHhyIAwvkefDOztSRlAsEnHl9WprBPPdIv9UgZl3HHVYc5oRjw9ZhR8sTipQj0gfzknQOiVu2ZF0zS0b3toRpN1k0ZQ4eCn2Txe6PEzd1mXs4ihnpoP5Zj1cXwC5VQsY4OrvCAs1ip3+ry8Ly78yMYl+z1wV7dD9mI/+SNyRtz2yYEAkA4wtRNZ3g2vhggzEO8qRckPrT3/0xXS/Jw6PzafoiWd+o8DFmRTF+0/9RRB65x9+H/Algh+UAQOmMFloXL5xI4xpUHVrDJnrZd0yBrrne3dB+qaUEW3uMSVPqLESPlVbY7Hur/J4dvu2y8sW21PKj089uVTaN8O1YS82gy+rvQ/BmJaviLHcKTOWZKLDrRVNszKZBDEGtilROMKSmfD1dHhCPMMC4iNqjYYBhiJ3TJ71Hyt3OieAtUTpdySlw51M7akymUbO/6OGgNVWb757rOIMyTPi2SXOe/g8/sU22FEbWiO+gEPPs2NZKt3jeAZN2eCl/07/t3jyMceAQx33S3QVVCUf3e6iOyh5Ck9ZhOBjl472X8GFCNhtVPtKBAdxXXHrl/uLEFiRdcKp1Jzl85Eu+h2A8bXS6D58+lou2x56GCQUuZYiUDFhvV0aJSN231mseQXx/2sdpjpK8B3jb9N7tade+vbQKPDmf5tcXrsJaXcZejEm8MjSTbsBOFm5ui+TYy7MCnDyLBQGjpe5pqEU4RW9hi8eI/LJbO/s0HGE2uMvOnm6I4yLg66G3t7ZT9fVag1oHhuemMNoV715ep21g/Qhtme62NYxVrjm6LoQ71cm2TiX46YTZLbVR+iyq9Lg6E/SM2UjtCtRIP2HGfrK3akXNshYw+q/yeb3MaWjBhfHjc7I0Wi5ZAdINgbHeY9ev0jAA0eSyDyvCNouVk8LJihxdeQVTkLOYdh4Hn5qBED912T8WH33qiZmgHcVuhjyTZYwYf/rW1KZVhS/T05gtFC7lWGiQkjecdqoJBQvU0YTkyJ0IHeEO9iaiG0gUp0P0xs2puIYiV+4HVS2m+cdmUY6FnIHGeBRqtwz2Pmrrx3O64nDAfgYKO+1ifxACFexfY5FfaWsUWGw+AxDbyiVai0Ip1l2xu60wF6Rwed1gMHV1bPQ="}</script>
+<script type="application/json" id="vault">{"v":1,"iter":600000,"salt":"/uvYJVSpyTL73O3eHYSe4g==","iv":"p2PslBkx9pU4AGWl","ct":"Gr5csfjDoPZFEoTYmc3P0a5GNuwO50iBzncy+/J9PR9PiSRG88mfTvK0mXZ/ezKNi06pZDUwa47d3Y9GmlzdA4o+R2qw5P9icI7Ji26uIBRcYL4XUMttpAoECtqE2RYTJ045Vj0bGL1bSOUr1kG56dVBI48FBuoH0e88RRv3jBB/ZHjbMKQPfOEcDPCCwqNh5uFOW6ktOX0NYQNdpb1VqucPO+wMdEf0h8D2/OEOrAguhuCR0lZ3twp1pwIlMWbkjYYLh0n0XJLtrkaV3XUtgNE+riPm7lIYq55ycgHCRn3mrPMku6/mmkxpe2igr0GUQDx5RfY65RiLymFgXytKYzIh6ax1IxfWpq5ePIKlgx96A6U2ZPnK+8m0MMx1c1+lCF2hpykiK/0XrODC602lOxjYEjsCH7RMRO1CLiKiFZ9j4qyNsGqd3c2C/oLo4VyKJ4p8aejzjVw3d5H71YlEbK/cnSMGObGfrcpJG983Bm0Wkgy7RP+ZGl+IPqEK4w0RkVPnM7alP7Cw+2txM4IpP9508z0Htc5Dg/h9IPZSBrbNKVQmjzVlCyFOGs28N2p9IJ5DoEZTLL24E8/q6U4sQY0XfFeDDgDSziXaEMnZ05BZgsPx9OVl503T2JhH5Dz4J4FrTlG09c8GLG27+vE5bzyyUB269BeO6pNlgAMOuLwBQwxpqqym9HCo06N0TPJ5Cvhdf9/yDTLTmndQA+YbIvwFs6Xzb1+2SgqEkCmfnU9fACLnnM3eHLtzhv6J9n+pJY3YrXnNwAjN5BSK5RR0G0zkC+EaQDc8v83QktrVfngpd9PC4QrQiJi5KXNCXksR1URSqTpFtBZcMsEaOojvHqI9MrTJCfoEyA98vRD37OyTXeSVTUExO2hqhl/P2dwGp5d9vdU0EVnPbzEFczLFnG5Csun6Z8354VF56b/1IKk6PAYyZTNf5OrV3WkmFznW5+0IC+rQMKyETJWWVp3yUfrs3iR0RaDUm3DqOHDdZBzN3qbB26IOINR9PBVbejeuEyYk955f9wxrkkrUatWOMA2u3SyTzJfQgEeqMjNfl3duxf1d36YgOiy7HIXOx9a+OXDbRYKB6qp4rM6kdsSlSZtvnr4lYPn1VozDzZJ6VJuPtGQGXsejd7XyaMJnzRLkEEHO+lcNcOgWs7umVqfi717IvWsvPC2UgVpJXjbnAOukaustWr9p4m9qwr58z+C8L1oaSw5asuN8gntoWlqD1R9jFagNysCS1avk433OSULWPAuu8814L2C1Vh+dVQjc8RvyWsJQnqoO70LIkP8fVy02cMr4fWb7MioF7m1GZZdamE8bHT2si48qPOYUuUzDXy++W8Kk9FhOnsTQQix5psQUq81pFeLLpjejoweqS7eQ6ihze24y1tBpNem86+7VmKbt5ZOd+EZ068fGmaYch2WoFOxIkU1Ar9UsYMV7KjADcwM7Ua+H767fILPhY1ATrEeBAcCGMPz2mbq6WWC8zpzB4sW72zrdyjF3ME+hs9OAn3FDFo23MgcAPa8x2mNV2MporxjuwVJ5tkl2zij04JL/7GK5DUrcjj3jxOZ1EiPE9d30phxWZL91u9324VujKnvUhCY247T8GhX4B62GG9rgTHsp3f+sQbczOu0D3VOrRsL3pLcFUv13n553l+vdmCGEE/KMnVmLBcx1kg1WnIyH7r779tded1L5YdDmXZ13r3ENWmL7tQ8k/yFNV7rbBs5Qdwr+lLTLIW9Q6X+F4VJqf4fajit4eQR0h6FR4Su0zof+pQ2xw2QA9tVOJxc9PldFojkGEis7YBurV0RMXV876E9LdYuQORpGojSQoGYjgB6qo60ESP51vL+s1s/YhxBl/KaW3tSwSFmPP3ByvSndD6ZdSr94WvlHWdPOdAVfj6/m3aGFDeKi/iwW/eE05+mw8oejsAkPjqG/Ih4ScR90q6FqHRw+UsI4b3gy3eSXpPgxHNq6lIHD2yo9KIliokf2twTda/OHKNIkV511ZT4XKuFay6XrZq3fnTLEO1am/qywCAXSs1Osu4YbNjowcUuTFG2SIL0WaTseAFojFbYrAZA635gi24yZtGEisE61Ai7FjwN7hJGuWaB7tuVDKdrY/7izWFHD/4HIrApPan/H/ovb2RTWf65hHVZPAK8V4ezUGbiiuy019Jq0VUXC8CoGtgIwoR+7x8dbIy6MTzuFui2hECLpmEi4KGC83b6wciUmRTgo0kCEr4Z1b3SpltoUZQKnwU79RbeUUzyrO3XHW7Z37ftaupnUttmMvXJqsvrEhSxEhM7pfOkyjUcfcyMS4HYvcZn8qqr/iqo0xISZJf/ycQbLRVhlc6c352TdHt4Xe5tTPVQxCE9+uUlVZkydoQ3Izvo0PwV5uZfB6IvANqGbS7LxrvZsND1K7gCKG1zNL85DjK/qQJ2G6oiFaHIONFzkHfCiTO+jLQQHD65HprjfNer1LGJvRWOoORL1/GY3Pzex8bjijl1x2IYvGfP/afqW9oHxPCY1D9yGT0h4BUAfTpElfKir0Ofl90kxGPO/MBt+dOR99eTTRhnZfNeIzaUNL3QTeMYwuC8LyKuYSeJMJHyh43M0Rwg4jTfIjaAtkBOPSPM8tXFdZ2BidqJGYaMsxY6gWYH9xHRqrrpqCh4tCm92VHHvV6KMUOgwDrPaMoFdWMO2Hln8YqpZ+WG/MaHgMUL1hL+ZNZck9AGIlor9Xo9IyUn4l7qTqRNfq6nls5QQxDwLahhL5arVChMp1oHpkXH1lyLIW1XzhwVklhhZB5m58Jk/6wds/HlgWp9mqPjwvEcgMnDkK9pbg+iaoazhVPW0D8WzbwiI3mz+1nCypGwF58s9KRNzslfqjloajk0rZwMA6jmSMuCqOTRf+ERwHjD02g9AVwht76xmJFcaXFjBeXNflaZlHqZYRyv5y5XgusHqL9j85VzbVND4Qc+VY+021lSSDeQMGKfyoiNIWYnVC0xP/ZHluyQNYuRKqmxRnKfiSAS7PMxtjX1Nudk+wJQ/wamdGRhn6Kudksyx+v9IbSnWVjMcl+opt8BXYMy1+x9qfwKt7ibOU3vl3Hlv82i/7pZJVJ47asIxs4LlZlN68rvuuh4cWsenfNyyHnOCOm4QxR0ypssFG+PEgI2Yx/M0V3/0u6JMTKyECTx75Wf+uhmz0S0UYRz+OC8uEn49LEIFuSRMyDJFjeagIT8TNznhD9VoiGuitVR0dpYSwMlE8TThbzbYcwm+Gsx7NcyNBYqiam0HJY50PBvlDpzfa894PNScp0f2pP4FhxCsq+HlWNUV4+7TaRpcpXRW7T7/gL0yVgY4r2Rghg6C8RZYeFVOd3n/DGcJeU5K0CNCbOE6gi1ZnTMNm6MK6S6CPcUSBN17iG3ToyDnnzf8/mtUXmh2fg6X+p6KWBtS01hwK2SGM5oXveZm9dfjvoq2KOjq4HWjuI2XogvofCjppREeYQaxbAkiGXT/k6k88qT0aRBowod1eOJtsBuGzq+HPp/1AVW43Jx2Cr8t5bznnLwILG/Lvs+hxue7YEF/99FnfGNX1wyzD57IhDQOEGNic4AdLxlLD64B4zXMMKBQ0XwMHFugOjwmUxjPoyxf4wUqyErYLx9AcNNzHavdDRQPdQBN8+KoKMpGA7Fjj+UoLCcCzcdI2/ehz68kXtKcU5Kf9Vrjtgb5kK/oBXPduSrrPZ9DxLZS5XRIIsREsNHL4lmEaZ2m0JDvHgbPakWl580vVqmGuWgk5eTZEd0/LzGlPOFoS0Hcxj3N2DAYKLJy8M+8IM3A3Ms9grYFf9+vHWTK+xMT5AtV6C7E6dr5OvFiIGFiHeT/KIYN0KNKjE90YNbyYXidmAiLSGcTcINF502wQRlfSJQ8eWyIav/1hpFBoLTbVvqUNiFycxoQlUi8zzcxPwbQ33wCHhp5FeobWBUXHUVeY+gakqhXVio+S/hsdXFzWnvbf6buxxWuhDbKH3uWqFFFn5P1rdRMqlhAWKhJFgit2brYkTf+MFIO85AJf1DKGFVUFeOqdcO8B/jiHu6VeomRbLkUNt29K/hqtpOOF8HJ324piSzWiYPTur8D9AxP0a9pYabszDKdd4DQaYbt9OMdRNAlJuW6BPtLsmiIfm9IfYTNyCabJY8GvWEiZGiOTKZavLCA3Iaoy7bAwJJtv3irGc0a3nmRMSZBTfTmFcpCLfs6rW0Sp4+q5tQz4iqK2qhJbRfVsVXBVYOYo8zzfPmO6a7h1TUGwG3rbynBh7Xi3CAaH7chTRVzzZspArxCFPD32xA6+Pq3Ta6GY/iGHt4C3qekl6/WMRecT7WO+HTtlgxox9AL2VMbDPkv7ggQEN4MnURYC72IGwcqKQOcx9VO2ycrNxZNeEyoSEs9lRVsFT2XJEAn/2wy//ZcRubU/AP49QBKj6dNH2Am+zObYvjbfVi+nzfkz4Xzh0lnZ/rY60ZNeUdM85LhEm+OoUZmL0EkNl7/adaNxC0xVgQMXV0j5/e2yKkRpA1qNAjga8eB+TmJqA0FZGgYsQ9A+bRA0rhQuo/oH8CS4C7ukO8lz1WPxYO8Aa78mSK/lu0LGQSEZ2XBaehljkDd+dk675COW7kdoPC96unHUxauaQ40tZ1hthcxhPMzrfEqHWUW+5I7pNXfFROsxeuKQJIREoBejdXzXKEw/tPMPk2o9TLxDS0rh90TQqBBxt5WaZIEs7Rij2h+g2q6vq3mWk/4myGErB2I3ngm+0p9edZj5TiLmVPD5LQGkiCxjySyoZZyHGZYXbhNW/S2PUoRKtBHQZDvmkbGB4i/YRhWdSPDLtA0xWpG8RwVaSAdKy+0JD+5b8XXxGFDJ0e8N9oiq7lOhO//0luvnyVX84pFPi6wG8G7io0XLKAhdL96G/W+IYs1IZKdeZuCz+aGrmHBNXP48gXxBIJ+5sBPXoCr77XqF0Ax61tv96C+wit7hkIaGNTLPFWV1uLxX+6pCHzr7KjENf1D38+O0FsnMjCJ8AOP/ihBsgA2CmZf/SJfOXk4JPHQ3P7CqAwiu47VEpa6qgurhuoL5b4kwzgovD1ygdsMMZ8PDkrpCAqyQ1vpKlHvJt2pZCIE32iLgKXAhH1KZqmmGhkorMJKvYr/AaDRgEfhLZ+26TdN0tPe5yABtgn+75y7eb3og5t6pqjnB553610S7XKcXkuR43YRtrDKiooStIm9YXcn8mSDsf+Mkg3oAqAIk5sQfRcW6JNpr62WxWaBIQBIioN8rE629mNSmvgAYiypI/feFcEN8jduGHzt5IiRGpWP"}</script>
 <script>
 "use strict";
 const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // 새 파일 만들기에 쓰는 원본
@@ -348,19 +357,133 @@ const store = {
 };
 
 let V = null, KEY = null, S = null, scen = "mid", step = 0;
-const clean = d => ({...d, loans: d.loans.map(({_s, ...L}) => L)});
+const clean = d => ({...d, loans: d.loans.map(({_s, ...L}) => L), assets: d.assets.map(({calc, ...a}) => a)});
 
 async function enter(raw) {
-  let data = await unseal(raw, V), edited = false;
+  const base = await unseal(raw, V); let data = base, edited = false;
   const loc = store.get("edit");
   if (loc && loc.salt === V.salt) {
     try { const e = await unseal(raw, loc); if (e.updatedAt > data.updatedAt) { data = e; edited = true; } } catch {}
   }
-  KEY = raw; S = data;
+  if (edited) data.assets = data.assets.map(a => { // 자동 계산이 생기기 전에 고친 내용이면 계산 설정만 가져온다
+    const b = a.auto ? null : base.assets.find(x => x.id === a.id);
+    return b && b.auto ? {...a, auto: b.auto, notes: b.notes, sources: b.sources} : a;
+  });
+  const box = store.get("trades"); CACHE = {};
+  if (box && box.salt === V.salt) { try { CACHE = await unseal(raw, box); } catch {} }
+  KEY = raw; S = data; recalc();
   $("resetBtn").hidden = !edited;
   $("lock").hidden = true; $("app").hidden = false;
-  render(); lightUp();
+  render(); lightUp(); sync();
 }
+
+/* ── 자동 계산 ── */
+let CACHE = {}; const SYNC = {}; // CACHE: 자산별로 조회한 달의 거래, SYNC: 조회 상태
+const isAuto = a => !!a.auto && a.autoOn !== false;
+const backMonths = (d, k) => { const [y, m, x] = parts(d), [yy, mm] = addMonths(y, m, -k); return iso(yy, mm, x); };
+const ymOf = d => d.slice(0, 7).replace("-", "");
+const byDate = (x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0;
+function fromTrades(trades, d) { // 최근 6개월, 3건이 안 되면 9·12·24개월로 넓힌다
+  let list = [], months = 6;
+  for (months of [6, 9, 12, 24]) { list = trades.filter(t => t.d >= backMonths(d, months) && t.d <= d); if (list.length >= 3) break; }
+  if (!list.length) return null;
+  const p = list.map(t => t.p).sort((x, y) => x - y), n = p.length, median = Math.round((p[(n - 1) >> 1] + p[n >> 1]) / 2);
+  const lastD = list.map(t => t.d).sort().pop(), last = list.filter(t => t.d === lastD), latest = Math.round(last.reduce((s, t) => s + t.p, 0) / last.length);
+  const mid = Math.round((median + latest) / 2 / 1e7) * 1e7, low = Math.min(median, latest), high = Math.max(median, latest);
+  return {low, high, mid: Math.max(low, Math.min(high, mid)), n, months, median, latest, lastD, lastF: last.length === 1 ? last[0].f : null};
+}
+function recalc() {
+  const d = now();
+  S.assets.forEach(a => {
+    delete a.calc;
+    if (!isAuto(a)) return;
+    if (a.auto.type === "trades") {
+      const c = CACHE[a.id];
+      if (c) a.trades = a.trades.filter(t => !c.months[ymOf(t.d)]).concat(...Object.values(c.months)).sort(byDate);
+      const r = fromTrades(a.trades, d);
+      if (r) { a.low = r.low; a.mid = r.mid; a.high = r.high; a.calc = r; }
+    } else if (a.auto.type === "depreciation") {
+      const q = (1 - a.auto.rate / 100) ** (Math.max(0, dayGap(a.auto.base, d)) / 365.25);
+      ["low", "mid", "high"].forEach(k => a[k] = Math.round(a.auto[k] * q / 1e4) * 1e4);
+      a.calc = {};
+    }
+  });
+}
+function autoNotes(a) {
+  if (!a.calc) return [];
+  if (a.auto.type === "depreciation") return [`${a.auto.base.replaceAll("-", ".")}의 ${won(a.auto.mid)}에서 한 해 ${a.auto.rate}%씩 떨어지는 것으로 보고, 화면을 열 때마다 오늘 값을 계산합니다.`];
+  const c = a.calc, med = `최근 ${c.months}개월 거래 ${c.n}건의 중앙값입니다.`, lat = `가장 최근 거래(${c.lastD.replaceAll("-", ".")}${c.lastF === null ? "" : `, ${c.lastF}층`})입니다.`;
+  const lowIsMed = c.median <= c.latest, gap = Math.floor(dayGap(c.lastD, now()) / 30);
+  return [`낮게(${won(c.low, "")}): ${lowIsMed ? med : lat}`, `높게(${won(c.high, "")}): ${lowIsMed ? lat : med}`, `기준(${won(c.mid, "")}): 두 값의 중간을 1,000만원 단위로 맞췄습니다.`,
+    ...(gap >= 3 ? [`가장 최근 거래가 약 ${gap}개월 전입니다. 지금 시세와 다를 수 있습니다.`] : [])];
+}
+
+/* 국토교통부 실거래가: 해제된 거래와 직거래는 뺀다 */
+const API = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev";
+class ApiError extends Error {}
+async function fetchMonth(q, ym, key) {
+  const out = {all: 0, rows: []}, k = key.includes("%") ? key : encodeURIComponent(key);
+  for (let page = 1; page <= 10; page++) {
+    let txt, status;
+    for (let i = 0; ; i++) {
+      try { const r = await fetch(`${API}?serviceKey=${k}&LAWD_CD=${q.lawd}&DEAL_YMD=${ym}&pageNo=${page}&numOfRows=1000`, {signal: AbortSignal.timeout(20000), cache: "no-store"}); status = r.status; txt = await r.text(); if (status < 500) break; } catch (e) { if (i >= 2) throw e; }
+      if (i >= 2) break;
+      await new Promise(r => setTimeout(r, 600 * (i + 1)));
+    }
+    const x = new DOMParser().parseFromString(txt, "text/xml"), g = (n, t) => n.querySelector(t)?.textContent.trim() || "";
+    const why = g(x, "returnReasonCode"), code = g(x, "resultCode");
+    if (why === "30" || why === "31" || status === 401 || (status === 403 && !why)) throw new ApiError("인증키가 맞지 않거나 아직 등록되지 않았습니다. 방금 신청했다면 잠시 뒤에 다시 조회해 보세요.");
+    if (why === "22" || status === 429) throw new ApiError("오늘 조회 한도를 넘었습니다. 내일 다시 조회합니다.");
+    if (why === "20") throw new ApiError("이 자료의 활용신청이 필요합니다. ‘아파트 매매 실거래가 상세 자료’를 신청했는지 확인하세요.");
+    if (!/^0+$/.test(code)) throw new Error(`응답 오류 ${status} ${why || code}`);
+    const items = [...x.querySelectorAll("item")];
+    for (const it of items) {
+      if (g(it, "umdNm") !== q.umd || g(it, "jibun") !== q.jibun) continue;
+      out.all++;
+      if (Math.abs(+g(it, "excluUseAr") - q.area) > .3 || g(it, "cdealType") || g(it, "dealingGbn") === "직거래") continue;
+      const p = +g(it, "dealAmount").replace(/,/g, "") * 1e4, d = iso(+g(it, "dealYear"), +g(it, "dealMonth"), +g(it, "dealDay"));
+      if (p > 0) out.rows.push({d, p, f: +g(it, "floor") || 0});
+    }
+    if (!items.length || page * 1000 >= +g(x, "totalCount")) break;
+  }
+  return out;
+}
+async function sync() {
+  const todo = S.assets.filter(a => isAuto(a) && a.auto.type === "trades"), key = S.apiKey;
+  if (!todo.length || !key) return;
+  todo.forEach(a => { SYNC[a.id] = {state: "loading"}; showSync(a); });
+  for (const a of todo) {
+    const c = CACHE[a.id] || {full: "", months: {}}, d = now(), [y, m] = parts(d);
+    const yms = Array.from({length: 12}, (_, k) => { const [yy, mm] = addMonths(y, m, -k); return `${yy}${pad(mm)}`; });
+    const full = !c.full || dayGap(c.full, d) >= 30; // 지난 달들은 한 달에 한 번만 다시 확인
+    const need = yms.filter((ym, k) => k < 3 || full || !c.months[ym]);
+    const res = await Promise.allSettled(need.map(ym => fetchMonth(a.auto, ym, key)));
+    const bad = res.filter(r => r.status === "rejected"), good = res.filter(r => r.status === "fulfilled"), known = bad.find(r => r.reason instanceof ApiError);
+    const seen = new Set(a.trades.map(t => `${t.d}|${t.p}|${t.f}`));
+    if (known || !good.length) { SYNC[a.id] = {state: "error", msg: known ? known.reason.message : "국토교통부 서버에 연결하지 못했습니다."}; continue; }
+    if (full && !bad.length && !good.some(r => r.value.all)) { SYNC[a.id] = {state: "error", msg: "조회한 자료에서 이 단지를 찾지 못했습니다."}; continue; }
+    const months = {...c.months}; let fresh = 0;
+    res.forEach((r, i) => { if (r.status === "fulfilled") { months[need[i]] = r.value.rows; fresh += r.value.rows.filter(t => !seen.has(`${t.d}|${t.p}|${t.f}`)).length; } });
+    CACHE[a.id] = {full: full && !bad.length ? d : c.full, months};
+    SYNC[a.id] = {state: "ok", at: new Date(), fresh, miss: bad.length};
+  }
+  store.set("trades", {salt: V.salt, ...(await seal(KEY, CACHE))});
+  recalc(); render();
+}
+function syncText(a) {
+  if (!isAuto(a) || a.auto.type !== "trades") return "";
+  const s = SYNC[a.id];
+  if (!S.apiKey) return `<div class="flag">새 거래를 자동으로 가져오려면 인증키가 필요합니다. 지금은 저장된 거래로만 계산합니다.<br><button class="btn" type="button" data-key>인증키 넣기</button></div>`;
+  if (!s) return "";
+  if (s.state === "loading") return `<p class="sync">국토교통부 실거래를 확인하고 있습니다.</p>`;
+  if (s.state === "error") return `<div class="flag">${esc(s.msg)} 저장된 거래로 계산했습니다.<br><button class="btn" type="button" data-retry>다시 조회</button> <button class="btn" type="button" data-key>인증키 고치기</button></div>`;
+  return `<p class="sync">${s.at.toLocaleString("ko-KR", {month: "long", day: "numeric", hour: "numeric", minute: "2-digit"})}에 국토교통부 실거래를 확인했습니다. ${s.fresh ? `새 거래 ${s.fresh}건을 반영했습니다.` : "새 거래는 없습니다."}${s.miss ? ` ${s.miss}개 달은 응답이 없어 다음에 다시 확인합니다.` : ""}</p>`;
+}
+const showSync = a => { const el = document.querySelector(`[data-sync="${CSS.escape(a.id)}"]`); if (el) el.innerHTML = syncText(a); };
+$("assets").addEventListener("click", e => {
+  if (e.target.closest("[data-retry]")) sync();
+  if (e.target.closest("[data-key]")) { openEdit(); $("apiKey").focus(); $("apiKey").scrollIntoView({block: "center"}); }
+});
 
 /* ── 건물 그림: 창 한 칸 = 1,000만원 ── */
 const UNIT = 1e7, COLS = 7;
@@ -434,8 +557,10 @@ function assetSection(a, i) {
   const range = a.low !== a.high ? `낮게 보면 ${won(a.low)}, 높게 보면 ${won(a.high)}입니다.` : "";
   let h = `<section><h2>${esc(a.name)} <span class="nb">${won(a.mid)}</span></h2><p class="lead">${esc(a.desc || "")} ${range}</p>`;
   if (a.flag) h += `<p class="flag">${esc(a.flag)}</p>`;
+  h += `<div data-sync="${esc(a.id)}">${syncText(a)}</div>`;
   const tr = (a.trades || []).slice().sort((x, y) => x.d < y.d ? -1 : 1);
-  const notes = (a.notes || []).length ? `<ul class="notes">${a.notes.map(n => `<li>${keep(n)}</li>`).join("")}</ul>` : "";
+  const all = [...autoNotes(a), ...(a.notes || [])];
+  const notes = all.length ? `<ul class="notes">${all.map(n => `<li>${keep(n)}</li>`).join("")}</ul>` : "";
   const src = (a.sources || []).filter(s => href(s.url)).map(s => `<a href="${href(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(", ");
   if (tr.length) {
     h += `<div class="two"><div><h3>${esc(a.tradeTitle || "실거래")}</h3><div class="chart" data-trades="${i}" style="margin-top:14px"></div>
@@ -548,7 +673,9 @@ addEventListener("scroll", hideTip, {passive: true});
 const F = (cls, label, name, val, attr = "") => `<label class="${cls}">${label}<input name="${name}" value="${esc(val ?? "")}" ${attr}></label>`;
 const N = 'type="number" inputmode="decimal" min="0" step="any"';
 const tradeRow = t => `<div class="row" data-trade>${F("", "계약일", "d", t.d, 'type="date"')}${F("", "금액(만원)", "p", t.p ? t.p / 1e4 : "", N)}${F("", "층", "f", t.f, 'type="number"')}<button class="btn quiet" type="button" data-rm="[data-trade]" aria-label="이 거래 지우기">지우기</button></div>`;
-const assetForm = a => `<div class="item" data-asset="${esc(a.id)}">${F("c6", "이름", "name", a.name)}${F("c2", "낮게(만원)", "low", a.low / 1e4 || "", N)}${F("c2", "기준(만원)", "mid", a.mid / 1e4 || "", N)}${F("c2", "높게(만원)", "high", a.high / 1e4 || "", N)}
+const assetForm = a => `<div class="item" data-asset="${esc(a.id)}">${F("c6", "이름", "name", a.name)}
+  ${a.auto ? `<label class="autochk"><input type="checkbox" name="autoOn" ${isAuto(a) ? "checked" : ""}> 화면을 열 때마다 자동으로 다시 계산</label>` : ""}
+  ${["낮게", "기준", "높게"].map((n, i) => { const k = ["low", "mid", "high"][i]; return F("c2", n + "(만원)", k, a[k] / 1e4 || "", N + (isAuto(a) && a.auto.type === "trades" ? " disabled" : "")); }).join("")}
   ${a.trades ? `<div class="c6"><h3 style="font-size:17px;margin-bottom:8px">실거래</h3><div data-trades-box>${a.trades.map(tradeRow).join("")}</div><button class="btn" type="button" data-addtrade>거래 추가</button></div>` : ""}
   <div class="c6"><button class="btn quiet" type="button" data-rm=".item">이 자산 지우기</button></div></div>`;
 const loanForm = L => `<div class="item" data-loan="${esc(L.id)}">${F("c3", "이름", "name", L.name)}<label class="c3">상환방법<select name="method">${Object.entries(METHOD).map(([k, n]) => `<option value="${k}" ${k === L.method ? "selected" : ""}>${n}</option>`).join("")}</select></label>
@@ -556,9 +683,14 @@ const loanForm = L => `<div class="item" data-loan="${esc(L.id)}">${F("c3", "이
   ${F("c2", "금리(%)", "rate", L.rate, N)}${F("c2", "만기일", "maturity", L.maturity, 'type="date"')}${F("c2", "매월 납입일", "payDay", L.payDay, 'type="number" min="1" max="31"')}${F("c6", "금리 종류", "rateType", L.rateType)}
   <div class="c6"><button class="btn quiet" type="button" data-rm=".item">이 대출 지우기</button></div></div>`;
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-$("editBtn").onclick = () => { $("fAssets").innerHTML = S.assets.map(assetForm).join(""); $("fLoans").innerHTML = S.loans.map(loanForm).join(""); $("editErr").textContent = ""; $("editDlg").showModal(); };
+const openEdit = $("editBtn").onclick = () => { $("apiKey").value = S.apiKey || ""; $("fAssets").innerHTML = S.assets.map(assetForm).join(""); $("fLoans").innerHTML = S.loans.map(loanForm).join(""); $("editErr").textContent = ""; $("editDlg").showModal(); };
 $("addAsset").onclick = () => { $("fAssets").insertAdjacentHTML("beforeend", assetForm({id: uid("a"), name: "", low: 0, mid: 0, high: 0})); $("fAssets").lastElementChild.querySelector("input").focus(); };
 $("addLoan").onclick = () => { $("fLoans").insertAdjacentHTML("beforeend", loanForm({id: uid("l"), name: "", method: "annuity", payDay: 25})); $("fLoans").lastElementChild.querySelector("input").focus(); };
+$("fAssets").addEventListener("change", e => {
+  if (e.target.name !== "autoOn") return;
+  const it = e.target.closest(".item"), a = S.assets.find(x => x.id === it.dataset.asset);
+  if (a.auto.type === "trades") it.querySelectorAll("[name=low],[name=mid],[name=high]").forEach(i => i.disabled = e.target.checked);
+});
 $("editDlg").addEventListener("click", e => {
   const rm = e.target.closest("[data-rm]"), ad = e.target.closest("[data-addtrade]");
   if (rm) rm.closest(rm.dataset.rm).remove();
@@ -577,6 +709,10 @@ $("editForm").onsubmit = async e => {
       if (low > mid) fail(el, "low", `${name}의 ‘낮게’ 금액이 기준보다 큽니다.`);
       if (high < mid) fail(el, "high", `${name}의 ‘높게’ 금액이 기준보다 작습니다.`);
       const out = {...old, name, low, mid, high};
+      if (old.auto) {
+        out.autoOn = el.querySelector("[name=autoOn]").checked;
+        if (old.auto.type === "depreciation" && (low !== old.low || mid !== old.mid || high !== old.high)) out.auto = {...old.auto, base: d, low, mid, high};
+      }
       if (old.trades) out.trades = [...el.querySelectorAll("[data-trade]")].map(r => ({d: val(r, "d") || fail(r, "d", "거래 계약일을 넣어 주세요."), p: Math.round(+val(r, "p") * 1e4) || fail(r, "p", "거래 금액을 넣어 주세요."), f: +val(r, "f") || 0}));
       return out;
     });
@@ -589,15 +725,16 @@ $("editForm").onsubmit = async e => {
       if (!same) delete L.principal; // 잔액이나 만기가 바뀌면 남은 횟수로 다시 나눈다
       delete L._s; return L;
     });
-    S = {...S, assets, loans: list, updatedAt: new Date().toISOString()};
+    S = {...S, apiKey: $("apiKey").value.trim(), assets, loans: list, updatedAt: new Date().toISOString()};
   } catch (x) { if (x !== 0) { console.error(x); $("editErr").textContent = "저장하지 못했습니다. 넣은 값을 확인해 주세요."; } return; }
+  recalc();
   const ok = store.set("edit", {salt: V.salt, ...(await seal(KEY, clean(S)))});
-  $("editDlg").close(); $("resetBtn").hidden = !ok; render();
+  $("editDlg").close(); $("resetBtn").hidden = !ok; render(); sync();
   toast(ok ? "이 기기에 저장했습니다." : "이 브라우저에는 저장할 수 없습니다. ‘새 파일 만들기’로 내려받아 두세요.");
 };
 $("resetBtn").onclick = async () => {
   if (!confirm("이 기기에서 고친 내용을 지우고 깃허브에 올라간 내용으로 되돌릴까요?")) return;
-  store.del("edit"); S = await unseal(KEY, V); $("resetBtn").hidden = true; render(); toast("깃허브에 올라간 내용으로 되돌렸습니다.");
+  store.del("edit"); S = await unseal(KEY, V); recalc(); $("resetBtn").hidden = true; render(); sync(); toast("깃허브에 올라간 내용으로 되돌렸습니다.");
 };
 
 /* ── 새 파일 ── */
@@ -617,7 +754,7 @@ $("expForm").onsubmit = async e => {
 $("seg").addEventListener("change", e => { scen = e.target.value; hero(); });
 $("when").addEventListener("input", e => { step = +e.target.value; hero(); });
 $("nowBtn").onclick = () => { step = 0; $("when").value = 0; hero(); $("when").focus(); };
-$("lockBtn").onclick = () => { store.del("key"); location.reload(); };
+$("lockBtn").onclick = () => { store.del("key"); store.del("trades"); location.reload(); };
 let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 5000); }
 
 $("lockForm").onsubmit = async e => {
