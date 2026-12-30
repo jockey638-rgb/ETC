@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>재정현황</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b3b4d'/%3E%3Cg fill='%23ffd262'%3E%3Crect x='7' y='13' width='7' height='5'/%3E%3Crect x='18' y='13' width='7' height='5'/%3E%3Crect x='7' y='21' width='7' height='5'/%3E%3Crect x='18' y='21' width='7' height='5'/%3E%3C/g%3E%3Cg fill='%230f2733'%3E%3Crect x='7' y='5' width='7' height='5'/%3E%3Crect x='18' y='5' width='7' height='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f7f8,#111b21); --panel:light-dark(#fff,#18252c); --ink:light-dark(#14252e,#e8eef0);
+  --mute:light-dark(#50636d,#a0b1b9); --line:light-dark(#d3dde1,#2d3e47); --act:light-dark(#1b5e7a,#8accE6);
+  --act-ink:light-dark(#fff,#0c2530); --warn:light-dark(#fff3d6,#3a2f14); --warn-line:light-dark(#e2b13c,#8a6a1f);
+  --band:light-dark(#dcebf2,#1f3a48);
+  --s1:light-dark(#257de0,#338ced); --s2:light-dark(#f47230,#e76624); --s3:light-dark(#00b894,#00a888);
+  --sky:#1b3b4d; --wall:#577789; --side:#6a8a9b; --off:#18323f; --on:#ffd262;
+  --disp:"Do Hyeon","Gothic A1",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gothic A1",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.2;margin:0}
+h2{font-size:30px}
+h3{font-size:21px}
+p{margin:0}
+a{color:var(--act)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.hero :focus-visible,.lock :focus-visible{outline-color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.nb{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.btn:hover{border-color:var(--act)}
+.btn.main{background:var(--act);border-color:var(--act);color:var(--act-ink);font-weight:700}
+.btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+
+/* 잠금 화면 */
+.lock,.hero{background:var(--sky);color:#fff}
+.lock{min-height:100svh;display:grid;align-items:center}
+.lock .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 72px;align-items:center;width:100%;padding-block:40px}
+.lock h1{font-size:44px;margin-bottom:10px}
+.lock form{margin-top:24px;max-width:360px;display:grid;gap:12px}
+.lock label.pw{display:grid;gap:6px}
+.lock input[type=password]{min-height:48px;padding:8px 14px;border-radius:8px;border:1px solid #8fb0c0;background:#fff;color:#14252e;width:100%}
+.lock .chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.lock .chk input{width:20px;height:20px;accent-color:var(--on)}
+.lock .btn.main{background:var(--on);border-color:var(--on);color:#14252e}
+.lock .err{min-height:1.65em;color:#ffd9cf}
+.lock svg{width:260px;height:auto}
+
+/* 순자산 */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:center;padding-block:44px 48px}
+.hero h1{font-size:24px;color:#cfe0e8}
+.net{font-family:var(--disp);font-size:clamp(42px,7.4vw,76px);line-height:1.1;margin:4px 0 10px;white-space:nowrap}
+.hero .say{color:#dce8ed;max-width:32em}
+.eq{display:flex;flex-wrap:wrap;gap:6px 28px;margin:22px 0 0;padding:0}
+.eq div{display:grid}
+.eq dt{color:#b9cfd9;font-size:14px}
+.eq dd{margin:0;font-size:20px;font-weight:700}
+.ctl{margin-top:26px;display:grid;gap:18px;max-width:440px}
+.ctl fieldset{border:0;padding:0;margin:0}
+.ctl legend,.ctl label.t{color:#b9cfd9;font-size:14px;padding:0;margin-bottom:6px;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#0f2a38;border-radius:10px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:7px;cursor:pointer;text-align:center;line-height:1.25;padding:4px}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.seg label:has(:checked){background:var(--on);color:#14252e;font-weight:700}
+.seg label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.seg small{font-size:13px;font-weight:400}
+.time{display:flex;gap:12px;align-items:center}
+.time input{flex:1;accent-color:var(--on);height:44px;margin:0}
+.time .btn{background:none;color:#fff;border-color:#7d9eae;padding-inline:14px}
+.time .btn[disabled]{opacity:.45;cursor:default}
+.bld{margin:0;display:grid;justify-items:center;gap:12px}
+.bld svg{display:block;width:min(400px,86vw);height:auto}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#dce8ed;justify-content:center}
+.key i{display:inline-block;width:16px;height:11px;margin-right:7px;border-radius:1px}
+.w{transition:fill .25s}
+@media (prefers-reduced-motion:reduce){.w{transition:none!important}}
+
+/* 본문 */
+main section{padding-block:44px;border-top:1px solid var(--line)}
+main section:first-child{border-top:0}
+.lead{color:var(--mute);max-width:44em;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;margin-top:22px;align-items:start}
+.notes{margin:0;padding-left:1.15em;display:grid;gap:9px}
+.notes li::marker{color:var(--mute)}
+.sync{font-size:15px;color:var(--mute);margin-top:14px;max-width:46em}
+.sync .btn{margin-top:8px}
+.flag .btn{margin-top:10px}
+.autochk{display:flex!important;grid-column:1/-1;gap:10px!important;align-items:center;min-height:44px;color:var(--ink)!important;font-size:16px!important}
+.autochk input{width:20px!important;min-height:20px!important;height:20px;accent-color:var(--act);flex:none}
+.item input:disabled{opacity:.6}
+.flag{background:var(--warn);border:1px solid var(--warn-line);border-radius:8px;padding:12px 16px;margin-top:18px;max-width:46em}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.chart text.strong{fill:var(--ink);font-weight:700}
+.grid{stroke:var(--line);stroke-width:1}
+.ref{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus-visible{outline:none;stroke:var(--act);stroke-width:2.5}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#0f2733;color:#fff;border-radius:8px;padding:9px 13px;font-size:14px;line-height:1.5;max-width:260px;box-shadow:0 4px 14px rgba(8,24,33,.3)}
+#tip b{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:0 0 10px;color:var(--mute)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;flex:none}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--act);text-decoration:underline;text-underline-offset:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.src{font-size:14px;color:var(--mute);margin-top:14px}
+
+.loans{margin:22px 0 0;padding:0;list-style:none}
+.loans li{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.loans li:first-child{border-top:1px solid var(--line)}
+.loans .nm{display:flex;align-items:center;font-weight:700;font-size:18px}
+.loans .bal{font-family:var(--disp);font-size:26px;line-height:1.25}
+.loans .k{color:var(--mute);font-size:14px}
+.loans .v{font-weight:500}
+.meter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,var(--bg));margin:8px 0 4px;overflow:hidden;max-width:300px}
+.meter i{display:block;height:100%;background:var(--c);border-radius:4px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0 0}
+.sum b{font-size:20px;display:block}
+.sum span{color:var(--mute);font-size:14px}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dates time{font-weight:700;font-variant-numeric:tabular-nums}
+.dates small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer{color:var(--mute);font-size:14px;padding-block:28px 48px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:#0f2733;color:#fff;padding:12px 20px;border-radius:8px;width:max-content;max-width:min(92vw,520px);box-shadow:0 4px 14px rgba(8,24,33,.3)}
+
+/* 고치기 */
+dialog{width:min(760px,100vw);max-width:100vw;max-height:100dvh;border:0;border-radius:14px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(8,24,33,.6)}
+dialog form{display:grid;gap:20px;padding:24px}
+dialog .bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-bottom:-24px}
+.item{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;margin:12px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.item>label,.row>label{display:grid;gap:4px;font-size:14px;color:var(--mute);align-content:start}
+.item input,.item select,.item textarea,dialog .one input{width:100%;min-height:44px;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:1/-1}
+.row{display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
+dialog .one{display:grid;gap:6px;max-width:380px}
+.formerr{color:light-dark(#a8321a,#ff9d86);font-weight:500}
+
+@media (max-width:820px){
+  .hero .wrap,.lock .wrap,.two{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{padding-block:28px 36px}
+  .lock svg{width:170px;order:-1}
+  .lock .wrap{gap:24px}
+  .loans li{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+  .loans li>:first-child{grid-column:1/-1}
+  h2{font-size:27px}
+}
+@media (max-width:560px){
+  .item .c2,.item .c4{grid-column:1/-1}
+  .row{grid-template-columns:2fr 1fr auto;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .row>label:first-child{grid-column:1/-1}
+  dialog{border-radius:0;width:100vw;height:100dvh}
+  dialog form{padding:18px}
+  .dates li{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div class="wrap">
+    <div>
+      <h1>재정현황</h1>
+      <p>내용이 암호화되어 있습니다. 비밀번호를 넣으면 창에 불이 켜집니다.</p>
+      <form id="lockForm">
+        <label class="pw" for="pw">비밀번호
+          <input type="password" id="pw" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label class="chk"><input type="checkbox" id="keep"> 이 기기에서는 다시 묻지 않기</label>
+        <button class="btn main" id="openBtn">열기</button>
+        <p class="err" id="lockErr" role="alert"></p>
+      </form>
+    </div>
+    <div id="lockBld" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1 id="netLabel"></h1>
+        <p class="net" id="net" aria-live="polite"></p>
+        <p class="say" id="say"></p>
+        <dl class="eq" id="eq"></dl>
+        <div class="ctl">
+          <fieldset><legend>시세를 어떻게 볼까요?</legend><div class="seg" id="seg"></div></fieldset>
+          <div>
+            <label class="t" for="when">대출을 갚아 나가면 <span id="whenTxt"></span></label>
+            <div class="time"><input type="range" id="when" min="0" value="0" step="1"><button class="btn" type="button" id="nowBtn">지금으로</button></div>
+          </div>
+        </div>
+      </div>
+      <figure class="bld">
+        <div id="bld"></div>
+        <figcaption class="key" id="key"></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="assets"></div>
+    <section id="loanSec">
+      <h2>대출</h2>
+      <p class="lead" id="loanLead"></p>
+      <ul class="loans" id="loans"></ul>
+      <div class="sum num" id="loanSum"></div>
+      <div class="two">
+        <div>
+          <h3>해마다 남는 대출</h3>
+          <p class="lead" id="debtLead"></p>
+          <div class="lg" id="debtLg" style="margin-top:12px"></div>
+          <div class="chart" id="debtChart"></div>
+          <details><summary>숫자로 보기</summary><div class="scroll" id="debtTable"></div></details>
+        </div>
+        <div>
+          <h3>챙길 날짜</h3>
+          <ul class="dates" id="dates"></ul>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>내용 관리</h2>
+      <p class="lead">예금, 주식, 보험처럼 아직 넣지 않은 자산은 ‘내용 고치기’에서 추가하세요. 순자산에 바로 더해집니다.</p>
+      <p class="lead">고친 내용은 이 기기에만 저장됩니다. 다른 기기에서도 보려면 새 파일을 만들어 깃허브의 <b>finance/index.html</b>에 덮어쓰세요. 새 파일도 암호화됩니다.</p>
+      <div class="acts">
+        <button class="btn main" type="button" id="editBtn">내용 고치기</button>
+        <button class="btn" type="button" id="exportBtn">새 파일 만들기</button>
+        <button class="btn" type="button" id="lockBtn">잠그기</button>
+        <button class="btn quiet" type="button" id="resetBtn" hidden>이 기기에서 고친 내용 지우기</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="foot"></footer>
+</div>
+
+<dialog id="editDlg" aria-labelledby="editTitle"><form id="editForm" novalidate>
+  <div><h2 id="editTitle">내용 고치기</h2><p class="lead">대출 잔액은 오늘 날짜로 계산된 값입니다. 은행 앱의 실제 잔액과 다르면 고쳐 주세요.</p></div>
+  <div><h3>자산</h3><div id="fAssets"></div><button class="btn" type="button" id="addAsset" style="margin-top:12px">자산 추가</button></div>
+  <div><h3>실거래 자동 조회</h3>
+    <p class="lead" style="margin-bottom:10px"><a href="https://www.data.go.kr/data/15126468/openapi.do" target="_blank" rel="noopener noreferrer">공공데이터포털의 ‘아파트 매매 실거래가 상세 자료’</a>에서 활용신청을 하고, 마이페이지에 나오는 인증키를 붙여 넣으세요. 무료입니다. 인증키도 암호화해서 저장합니다.</p>
+    <label class="one" for="apiKey">인증키<input id="apiKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+  <div><h3>대출</h3><div id="fLoans"></div><button class="btn" type="button" id="addLoan" style="margin-top:12px">대출 추가</button></div>
+  <div class="bar"><button class="btn main">저장</button><button class="btn" type="button" data-close>취소</button><p class="formerr" id="editErr" role="alert"></p></div>
+</form></dialog>
+
+<dialog id="expDlg" aria-labelledby="expTitle"><form id="expForm">
+  <div><h2 id="expTitle">새 파일 만들기</h2><p class="lead">지금 보이는 내용을 암호화해 index.html로 내려받습니다. 깃허브의 finance 폴더에 올리면 모든 기기에 반영됩니다.</p></div>
+  <label class="one" for="newPw">새 비밀번호 (바꾸지 않으려면 비워 두세요)
+    <input type="password" id="newPw" minlength="12" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+  </label>
+  <p class="lead">공개된 곳에 올라가는 파일이므로 12자 이상, 다른 곳에서 쓰지 않는 비밀번호로 정하세요. 잊으면 되찾을 방법이 없습니다.</p>
+  <div class="bar"><button class="btn main">파일 내려받기</button><button class="btn" type="button" data-close>취소</button></div>
+</form></dialog>
+
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script type="application/json" id="vault">{"v":1,"iter":600000,"salt":"/uvYJVSpyTL73O3eHYSe4g==","iv":"p2PslBkx9pU4AGWl","ct":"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"}</script>
+<script>
+"use strict";
+const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // 새 파일 만들기에 쓰는 원본
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keep = s => esc(s).replace(/억 (?=\d)/g, "억\u00a0"); // 금액이 줄바꿈으로 끊기지 않게
+const href = u => /^https:\/\//.test(u || "") ? esc(u) : "";
+
+/* ── 날짜 ── */
+const pad = n => String(n).padStart(2, "0");
+const monthEnd = (y, m) => new Date(y, m, 0).getDate();
+const iso = (y, m, d) => `${y}-${pad(m)}-${pad(Math.min(d, monthEnd(y, m)))}`;
+const parts = s => s.split("-").map(Number);
+const today = () => { const d = new Date(); return iso(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+const addMonths = (y, m, k) => { const t = y * 12 + m - 1 + k; return [Math.floor(t / 12), t % 12 + 1]; };
+const dayGap = (a, b) => Math.round((Date.UTC(...ymd0(b)) - Date.UTC(...ymd0(a))) / 864e5);
+const ymd0 = s => { const [y, m, d] = parts(s); return [y, m - 1, d]; };
+
+/* ── 돈 표기 ── */
+function won(v, unit = "원") {
+  const neg = v < 0 ? "-" : ""; let man = Math.round(Math.abs(v) / 1e4);
+  const eok = Math.floor(man / 1e4); man %= 1e4;
+  const t = [eok ? eok.toLocaleString() + "억" : "", man ? man.toLocaleString() + "만" : ""].filter(Boolean).join("\u00a0");
+  return t ? neg + t + unit : "0" + unit;
+}
+const man1 = v => (v / 1e4).toLocaleString("ko-KR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "만원";
+const eokS = v => +(v / 1e8).toFixed(2) + "억";
+
+/* ── 대출 계산 ── 기준일 잔액에서 시작해 납입일마다 원금을 뺀다 */
+function schedule(L) {
+  const rows = [], r = L.rate / 1200;
+  if (L.method === "interestOnly") return rows;
+  let [y, m] = parts(L.baseDate); const days = [];
+  for (let k = 0; k < 720; k++) {
+    const [yy, mm] = addMonths(y, m, k), d = iso(yy, mm, L.payDay);
+    if (d > L.maturity) break;
+    if (d > L.baseDate) days.push(d);
+  }
+  let bal = L.balance; const n = days.length;
+  const pay = r ? bal * r / (1 - (1 + r) ** -n) : bal / n;
+  const fix = L.principal || bal / n;
+  days.forEach((d, i) => {
+    const interest = bal * r;
+    let p = L.method === "annuity" ? pay - interest : fix;
+    if (i === n - 1 || p > bal) p = bal;
+    bal -= p; rows.push({date: d, interest, principal: p, balance: bal});
+  });
+  return rows;
+}
+function at(L, date) { // date 시점의 잔액과 다음 달 납입액
+  const s = L._s || (L._s = schedule(L));
+  let bal = L.balance, next = s[0];
+  for (const x of s) { if (x.date <= date) bal = x.balance; else break; }
+  next = s.find(x => x.date > date);
+  const interest = bal * L.rate / 1200;
+  return {bal, interest, pay: interest + (next ? next.principal : 0)};
+}
+const debtAt = date => S.loans.reduce((t, L) => t + at(L, date).bal, 0);
+
+/* ── 암호화 (PBKDF2-SHA256 + AES-256-GCM) ── */
+const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8)));
+const un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function derive(pw, salt, iter) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: un64(salt), iterations: iter}, k, 256));
+}
+const aes = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+async function seal(raw, data) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), out = [];
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, await aes(raw), new TextEncoder().encode(JSON.stringify(data))));
+  for (let i = 0; i < ct.length; i += 8192) out.push(String.fromCharCode(...ct.subarray(i, i + 8192)));
+  return {iv: b64(iv), ct: btoa(out.join(""))};
+}
+async function unseal(raw, box) {
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: un64(box.iv)}, await aes(raw), un64(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem("finance." + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("finance." + k, JSON.stringify(v)); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem("finance." + k); } catch {} }
+};
+
+let V = null, KEY = null, S = null, scen = "mid", step = 0;
+const clean = d => ({...d, loans: d.loans.map(({_s, ...L}) => L), assets: d.assets.map(({calc, ...a}) => a)});
+
+async function enter(raw) {
+  const base = await unseal(raw, V); let data = base, edited = false;
+  const loc = store.get("edit");
+  if (loc && loc.salt === V.salt) {
+    try { const e = await unseal(raw, loc); if (e.updatedAt > data.updatedAt) { data = e; edited = true; } } catch {}
+  }
+  if (edited) data.assets = data.assets.map(a => { // 자동 계산이 생기기 전에 고친 내용이면 계산 설정만 가져온다
+    const b = a.auto ? null : base.assets.find(x => x.id === a.id);
+    return b && b.auto ? {...a, auto: b.auto, notes: b.notes, sources: b.sources} : a;
+  });
+  const box = store.get("trades"); CACHE = {};
+  if (box && box.salt === V.salt) { try { CACHE = await unseal(raw, box); } catch {} }
+  KEY = raw; S = data; recalc();
+  $("resetBtn").hidden = !edited;
+  $("lock").hidden = true; $("app").hidden = false;
+  render(); lightUp(); sync();
+}
+
+/* ── 자동 계산 ── */
+let CACHE = {}; const SYNC = {}; // CACHE: 자산별로 조회한 달의 거래, SYNC: 조회 상태
+const isAuto = a => !!a.auto && a.autoOn !== false;
+const backMonths = (d, k) => { const [y, m, x] = parts(d), [yy, mm] = addMonths(y, m, -k); return iso(yy, mm, x); };
+const ymOf = d => d.slice(0, 7).replace("-", "");
+const byDate = (x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0;
+function fromTrades(trades, d) { // 최근 6개월, 3건이 안 되면 9·12·24개월로 넓힌다
+  let list = [], months = 6;
+  for (months of [6, 9, 12, 24]) { list = trades.filter(t => t.d >= backMonths(d, months) && t.d <= d); if (list.length >= 3) break; }
+  if (!list.length) return null;
+  const p = list.map(t => t.p).sort((x, y) => x - y), n = p.length, median = Math.round((p[(n - 1) >> 1] + p[n >> 1]) / 2);
+  const lastD = list.map(t => t.d).sort().pop(), last = list.filter(t => t.d === lastD), latest = Math.round(last.reduce((s, t) => s + t.p, 0) / last.length);
+  const mid = Math.round((median + latest) / 2 / 1e7) * 1e7, low = Math.min(median, latest), high = Math.max(median, latest);
+  return {low, high, mid: Math.max(low, Math.min(high, mid)), n, months, median, latest, lastD, lastF: last.length === 1 ? last[0].f : null};
+}
+function recalc() {
+  const d = now();
+  S.assets.forEach(a => {
+    delete a.calc;
+    if (!isAuto(a)) return;
+    if (a.auto.type === "trades") {
+      const c = CACHE[a.id];
+      if (c) a.trades = a.trades.filter(t => !c.months[ymOf(t.d)]).concat(...Object.values(c.months)).sort(byDate);
+      const r = fromTrades(a.trades, d);
+      if (r) { a.low = r.low; a.mid = r.mid; a.high = r.high; a.calc = r; }
+    } else if (a.auto.type === "depreciation") {
+      const q = (1 - a.auto.rate / 100) ** (Math.max(0, dayGap(a.auto.base, d)) / 365.25);
+      ["low", "mid", "high"].forEach(k => a[k] = Math.round(a.auto[k] * q / 1e4) * 1e4);
+      a.calc = {};
+    }
+  });
+}
+function autoNotes(a) {
+  if (!a.calc) return [];
+  if (a.auto.type === "depreciation") return [`${a.auto.base.replaceAll("-", ".")}의 ${won(a.auto.mid)}에서 한 해 ${a.auto.rate}%씩 떨어지는 것으로 보고, 화면을 열 때마다 오늘 값을 계산합니다.`];
+  const c = a.calc, med = `최근 ${c.months}개월 거래 ${c.n}건의 중앙값입니다.`, lat = `가장 최근 거래(${c.lastD.replaceAll("-", ".")}${c.lastF === null ? "" : `, ${c.lastF}층`})입니다.`;
+  const lowIsMed = c.median <= c.latest, gap = Math.floor(dayGap(c.lastD, now()) / 30);
+  return [`낮게(${won(c.low, "")}): ${lowIsMed ? med : lat}`, `높게(${won(c.high, "")}): ${lowIsMed ? lat : med}`, `기준(${won(c.mid, "")}): 두 값의 중간을 1,000만원 단위로 맞췄습니다.`,
+    ...(gap >= 3 ? [`가장 최근 거래가 약 ${gap}개월 전입니다. 지금 시세와 다를 수 있습니다.`] : [])];
+}
+
+/* 국토교통부 실거래가: 해제된 거래와 직거래는 뺀다 */
+const API = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev";
+class ApiError extends Error {}
+async function fetchMonth(q, ym, key) {
+  const out = {all: 0, rows: []}, k = key.includes("%") ? key : encodeURIComponent(key);
+  for (let page = 1; page <= 10; page++) {
+    let txt, status;
+    for (let i = 0; ; i++) {
+      try { const r = await fetch(`${API}?serviceKey=${k}&LAWD_CD=${q.lawd}&DEAL_YMD=${ym}&pageNo=${page}&numOfRows=1000`, {signal: AbortSignal.timeout(20000), cache: "no-store"}); status = r.status; txt = await r.text(); if (status < 500) break; } catch (e) { if (i >= 2) throw e; }
+      if (i >= 2) break;
+      await new Promise(r => setTimeout(r, 600 * (i + 1)));
+    }
+    const x = new DOMParser().parseFromString(txt, "text/xml"), g = (n, t) => n.querySelector(t)?.textContent.trim() || "";
+    const why = g(x, "returnReasonCode"), code = g(x, "resultCode");
+    if (why === "30" || why === "31" || status === 401 || (status === 403 && !why)) throw new ApiError("인증키가 맞지 않거나 아직 등록되지 않았습니다. 방금 신청했다면 잠시 뒤에 다시 조회해 보세요.");
+    if (why === "22" || status === 429) throw new ApiError("오늘 조회 한도를 넘었습니다. 내일 다시 조회합니다.");
+    if (why === "20") throw new ApiError("이 자료의 활용신청이 필요합니다. ‘아파트 매매 실거래가 상세 자료’를 신청했는지 확인하세요.");
+    if (!/^0+$/.test(code)) throw new Error(`응답 오류 ${status} ${why || code}`);
+    const items = [...x.querySelectorAll("item")];
+    for (const it of items) {
+      if (g(it, "umdNm") !== q.umd || g(it, "jibun") !== q.jibun) continue;
+      out.all++;
+      if (Math.abs(+g(it, "excluUseAr") - q.area) > .3 || g(it, "cdealType") || g(it, "dealingGbn") === "직거래") continue;
+      const p = +g(it, "dealAmount").replace(/,/g, "") * 1e4, d = iso(+g(it, "dealYear"), +g(it, "dealMonth"), +g(it, "dealDay"));
+      if (p > 0) out.rows.push({d, p, f: +g(it, "floor") || 0});
+    }
+    if (!items.length || page * 1000 >= +g(x, "totalCount")) break;
+  }
+  return out;
+}
+async function sync() {
+  const todo = S.assets.filter(a => isAuto(a) && a.auto.type === "trades"), key = S.apiKey;
+  if (!todo.length || !key) return;
+  todo.forEach(a => { SYNC[a.id] = {state: "loading"}; showSync(a); });
+  for (const a of todo) {
+    const c = CACHE[a.id] || {full: "", months: {}}, d = now(), [y, m] = parts(d);
+    const yms = Array.from({length: 12}, (_, k) => { const [yy, mm] = addMonths(y, m, -k); return `${yy}${pad(mm)}`; });
+    const full = !c.full || dayGap(c.full, d) >= 30; // 지난 달들은 한 달에 한 번만 다시 확인
+    const need = yms.filter((ym, k) => k < 3 || full || !c.months[ym]);
+    const res = await Promise.allSettled(need.map(ym => fetchMonth(a.auto, ym, key)));
+    const bad = res.filter(r => r.status === "rejected"), good = res.filter(r => r.status === "fulfilled"), known = bad.find(r => r.reason instanceof ApiError);
+    const seen = new Set(a.trades.map(t => `${t.d}|${t.p}|${t.f}`));
+    if (known || !good.length) { SYNC[a.id] = {state: "error", msg: known ? known.reason.message : "국토교통부 서버에 연결하지 못했습니다."}; continue; }
+    if (full && !bad.length && !good.some(r => r.value.all)) { SYNC[a.id] = {state: "error", msg: "조회한 자료에서 이 단지를 찾지 못했습니다."}; continue; }
+    const months = {...c.months}; let fresh = 0;
+    res.forEach((r, i) => { if (r.status === "fulfilled") { months[need[i]] = r.value.rows; fresh += r.value.rows.filter(t => !seen.has(`${t.d}|${t.p}|${t.f}`)).length; } });
+    CACHE[a.id] = {full: full && !bad.length ? d : c.full, months};
+    SYNC[a.id] = {state: "ok", at: new Date(), fresh, miss: bad.length};
+  }
+  store.set("trades", {salt: V.salt, ...(await seal(KEY, CACHE))});
+  recalc(); render();
+}
+function syncText(a) {
+  if (!isAuto(a) || a.auto.type !== "trades") return "";
+  const s = SYNC[a.id];
+  if (!S.apiKey) return `<div class="flag">새 거래를 자동으로 가져오려면 인증키가 필요합니다. 지금은 저장된 거래로만 계산합니다.<br><button class="btn" type="button" data-key>인증키 넣기</button></div>`;
+  if (!s) return "";
+  if (s.state === "loading") return `<p class="sync">국토교통부 실거래를 확인하고 있습니다.</p>`;
+  if (s.state === "error") return `<div class="flag">${esc(s.msg)} 저장된 거래로 계산했습니다.<br><button class="btn" type="button" data-retry>다시 조회</button> <button class="btn" type="button" data-key>인증키 고치기</button></div>`;
+  return `<p class="sync">${s.at.toLocaleString("ko-KR", {month: "long", day: "numeric", hour: "numeric", minute: "2-digit"})}에 국토교통부 실거래를 확인했습니다. ${s.fresh ? `새 거래 ${s.fresh}건을 반영했습니다.` : "새 거래는 없습니다."}${s.miss ? ` ${s.miss}개 달은 응답이 없어 다음에 다시 확인합니다.` : ""}</p>`;
+}
+const showSync = a => { const el = document.querySelector(`[data-sync="${CSS.escape(a.id)}"]`); if (el) el.innerHTML = syncText(a); };
+$("assets").addEventListener("click", e => {
+  if (e.target.closest("[data-retry]")) sync();
+  if (e.target.closest("[data-key]")) { openEdit(); $("apiKey").focus(); $("apiKey").scrollIntoView({block: "center"}); }
+});
+
+/* ── 건물 그림: 창 한 칸 = 1,000만원 ── */
+const UNIT = 1e7, COLS = 7;
+function building(total, lit, label) {
+  const cw = 40, ch = 19, gx = 7, gy = 9, side = 74, top = 34, padX = 13, rows = Math.max(1, Math.ceil(total / COLS));
+  const fullRows = Math.floor(total / COLS), rest = total % COLS;
+  const bw = padX * 2 + COLS * cw + (COLS - 1) * gx, H = fullRows * (ch + gy) + 16, W = side + bw;
+  const roof = rest ? ch + gy + 6 : 0, y0 = top + roof, h = y0 + H + 18;
+  let s = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label.aria)}">`;
+  s += `<rect x="${side}" y="${y0}" width="${bw}" height="${H + 18}" fill="var(--wall)"/><polygon points="0,${y0 + 12} ${side},${y0} ${side},${h} 0,${h}" fill="var(--side)"/>`;
+  const rx = side + padX + (COLS - rest) * (cw + gx) / 2;
+  if (rest) s += `<rect x="${rx - 9}" y="${top}" width="${rest * (cw + gx) - gx + 18}" height="${roof + 1}" fill="var(--wall)"/>`;
+  for (let i = 0; i < total; i++) {
+    const r = Math.floor(i / COLS), c = i % COLS, up = r === fullRows;
+    const x = up ? rx + c * (cw + gx) : side + padX + c * (cw + gx);
+    const y = up ? top + 9 : y0 + H - 4 - (r + 1) * (ch + gy) + gy - 4;
+    s += `<g><rect class="w" data-i="${i}" x="${x}" y="${y}" width="${cw}" height="${ch}" fill="var(--${i < lit ? "on" : "off"})"/><path d="M${x + cw / 2} ${y}v${ch}" stroke="var(--wall)" stroke-width="2"/></g>`;
+  }
+  if (label.big) s += `<text x="${side / 2}" y="${y0 + 62}" text-anchor="middle" fill="#fff" style="font:31px var(--disp)">${esc(label.big)}</text><text x="${side / 2}" y="${y0 + 82}" text-anchor="middle" fill="#fff" style="font-size:14px">${esc(label.small)}</text>`;
+  return s + "</svg>";
+}
+function lightUp() {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  $("bld").querySelectorAll(".w").forEach(w => {
+    if (w.getAttribute("fill") !== "var(--on)") return;
+    w.setAttribute("fill", "var(--off)");
+    setTimeout(() => w.setAttribute("fill", "var(--on)"), 120 + Math.floor(w.dataset.i / COLS) * 45 + (w.dataset.i * 37 % 60));
+  });
+}
+
+/* ── 순자산 ── */
+const NAMES = {low: "낮게", mid: "기준", high: "높게"};
+const assetSum = k => S.assets.reduce((t, a) => t + a[k], 0);
+const now = () => { const t = today(), b = S.loans.map(L => L.baseDate).sort().pop() || t; return t > b ? t : b; };
+function whenDate() {
+  if (!step) return now();
+  const [y, m] = parts(now()), [yy, mm] = addMonths(y, m, step); return iso(yy, mm, 31);
+}
+function hero() {
+  const d = whenDate(), A = assetSum(scen), D = debtAt(d), N = A - D, [y, m] = parts(d);
+  $("netLabel").textContent = step ? `${y}년 ${m}월 말 예상 순자산` : "지금 내 순자산";
+  $("net").textContent = won(N);
+  $("say").textContent = step ? "집값과 차값이 지금 그대로이고 대출만 예정대로 갚았을 때의 금액입니다." : "가진 것을 지금 시세로 팔고 대출을 모두 갚으면 남는 돈입니다. 중개보수와 세금은 빼지 않았습니다.";
+  $("eq").innerHTML = `<div><dt>자산</dt><dd>${won(A)}</dd></div><div><dt>대출</dt><dd>${won(D)}</dd></div><div><dt>자산 중 대출 비율</dt><dd>${A ? (D / A * 100).toFixed(1) : 0}%</dd></div>`;
+  $("whenTxt").textContent = step ? `(${y}년 ${m}월 말)` : "(오른쪽으로 밀어 보세요)";
+  $("when").setAttribute("aria-valuetext", step ? `${y}년 ${m}월 말` : "지금");
+  $("nowBtn").disabled = !step;
+  const total = Math.max(1, Math.min(420, Math.round(A / UNIT))), bank = Math.max(0, Math.min(total, Math.round(D / UNIT))), lit = total - bank;
+  const pct = A ? Math.max(0, Math.round(N / A * 100)) : 0;
+  $("bld").innerHTML = building(total, lit, {aria: `창 ${total}칸 중 내 몫 ${lit}칸, 은행 몫 ${bank}칸. 한 칸은 1,000만원`, big: pct + "%", small: "내 몫"});
+  $("key").innerHTML = `<span><i style="background:var(--on)"></i>내 몫 ${lit}칸</span><span><i style="background:var(--off);outline:1px solid #7d9eae"></i>은행 몫 ${bank}칸</span><span>한 칸은 1,000만원</span>`;
+}
+
+/* ── 툴팁 ── */
+function tips(root) {
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    const show = () => {
+      const t = $("tip"), b = el.getBoundingClientRect(); t.innerHTML = el.dataset.tip; t.hidden = false;
+      const w = t.offsetWidth, h = t.offsetHeight;
+      t.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + "px";
+      t.style.top = (b.top - h - 8 < 8 ? Math.min(b.bottom + 8, innerHeight - h - 8) : b.top - h - 8) + "px";
+    };
+    el.addEventListener("pointerenter", show); el.addEventListener("focus", show); el.addEventListener("click", show);
+    el.addEventListener("pointerleave", hideTip); el.addEventListener("blur", hideTip);
+  });
+}
+const hideTip = () => { $("tip").hidden = true; };
+
+/* ── 자산 ── */
+function assetSection(a, i) {
+  const range = a.low !== a.high ? `낮게 보면 ${won(a.low)}, 높게 보면 ${won(a.high)}입니다.` : "";
+  let h = `<section><h2>${esc(a.name)} <span class="nb">${won(a.mid)}</span></h2><p class="lead">${esc(a.desc || "")} ${range}</p>`;
+  if (a.flag) h += `<p class="flag">${esc(a.flag)}</p>`;
+  h += `<div data-sync="${esc(a.id)}">${syncText(a)}</div>`;
+  const tr = (a.trades || []).slice().sort((x, y) => x.d < y.d ? -1 : 1);
+  const all = [...autoNotes(a), ...(a.notes || [])];
+  const notes = all.length ? `<ul class="notes">${all.map(n => `<li>${keep(n)}</li>`).join("")}</ul>` : "";
+  const src = (a.sources || []).filter(s => href(s.url)).map(s => `<a href="${href(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(", ");
+  if (tr.length) {
+    h += `<div class="two"><div><h3>${esc(a.tradeTitle || "실거래")}</h3><div class="chart" data-trades="${i}" style="margin-top:14px"></div>
+      <details><summary>거래 ${tr.length}건 표로 보기</summary><div class="scroll"><table><thead><tr><th>계약일</th><th>층</th><th>금액</th></tr></thead><tbody>${tr.slice().reverse().map(t => `<tr><td>${esc(t.d)}</td><td>${esc(t.f)}층</td><td>${won(t.p)}</td></tr>`).join("")}</tbody></table></div></details></div>
+      <div><h3>이렇게 정했습니다</h3><div style="margin-top:14px">${notes}</div></div></div>`;
+  } else if (notes) h += `<div style="margin-top:18px;max-width:46em">${notes}</div>`;
+  if (src) h += `<p class="src">자료: ${src}</p>`;
+  return h + "</section>";
+}
+function tradeChart(el, a) {
+  const tr = a.trades.slice().sort((x, y) => x.d < y.d ? -1 : 1), W = Math.max(280, el.clientWidth), H = 270, l = 48, r = 14, t = 22, b = 30;
+  const U = 5e7, ps = tr.map(x => x.p).concat(a.low, a.high);
+  const y0 = Math.floor(Math.min(...ps) / U) * U - (Math.min(...ps) % U ? 0 : U), y1 = Math.ceil(Math.max(...ps) / U) * U + U / 2;
+  const T = s => Date.UTC(...ymd0(s)), [fy, fm] = parts(tr[0].d), x0 = Date.UTC(fy, fm - 1, 1), x1 = Math.max(T(now()), T(tr.at(-1).d)) + 5 * 864e5;
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), Y = v => t + (y1 - v) / (y1 - y0) * (H - t - b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="실거래 ${tr.length}건의 계약일과 금액">`;
+  s += `<rect x="${l}" y="${Y(a.high)}" width="${W - l - r}" height="${Math.max(1, Y(a.low) - Y(a.high))}" fill="var(--band)"/>`;
+  const every = (y1 - y0) / U > 7 ? U * 2 : U;
+  for (let v = Math.ceil(y0 / every) * every; v <= y1; v += every) s += `<path class="grid" d="M${l} ${Y(v)}H${W - r}"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end">${eokS(v)}</text>`;
+  const months = Math.round((x1 - x0) / 2.63e9), st = Math.max(1, Math.ceil(months / (W < 420 ? 4 : 6)));
+  for (let k = 0; k <= months; k += st) { const [yy, mm] = addMonths(fy, fm, k), x = X(Date.UTC(yy, mm - 1, 1)); if (x < W - r - 16) s += `<text x="${x}" y="${H - 8}">${mm === 1 || !k ? `${String(yy).slice(2)}년 ` : ""}${mm}월</text>`; }
+  s += `<path class="ref" d="M${l} ${Y(a.mid)}H${W - r}"/><text class="strong" x="${W - r}" y="${Y(a.mid) - 8}" text-anchor="end">기준 ${eokS(a.mid)}</text>`;
+  const hi = tr.reduce((m, x) => x.p > m.p ? x : m), lo = tr.reduce((m, x) => x.p < m.p ? x : m);
+  tr.forEach(p => {
+    const x = X(T(p.d)), y = Y(p.p);
+    s += `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>`;
+    if (p === hi || p === lo) s += `<text class="strong" x="${x + 11}" y="${y + 5}">${eokS(p.p)}</text>`;
+    s += `<circle class="hit" cx="${x}" cy="${y}" r="14" tabindex="0" role="img" aria-label="${esc(p.d)} ${esc(p.f)}층 ${won(p.p)}" data-tip="${esc(`<b>${won(p.p)}</b>${esc(p.d)} 계약, ${esc(p.f)}층`)}"/>`;
+  });
+  el.innerHTML = s + "</svg>"; tips(el);
+}
+
+/* ── 대출 ── */
+const METHOD = {annuity: "원리금균등", equalPrincipal: "원금균등", interestOnly: "이자만 (한도대출)"};
+const color = i => `var(--s${i % 3 + 1})`;
+function loans() {
+  const d = now(), cur = S.loans.map(L => at(L, d)), sum = k => cur.reduce((t, x) => t + x[k], 0);
+  $("loanLead").textContent = S.loans.length ? `${d.replaceAll("-", ".")} 기준입니다. 날짜가 지나면 납입일에 맞춰 잔액이 자동으로 줄어듭니다.` : "등록된 대출이 없습니다.";
+  $("loans").innerHTML = S.loans.map((L, i) => {
+    const c = cur[i], io = L.method === "interestOnly", ratio = L.original ? (io ? c.bal / L.original : 1 - c.bal / L.original) : 0;
+    return `<li style="--c:${color(i)}"><div><div class="nm"><span class="dot" style="background:var(--c)"></span>${esc(L.name)}</div><div class="bal">${won(c.bal)}</div>
+      ${L.original ? `<div class="meter"><i style="width:${Math.max(0, Math.min(100, ratio * 100))}%"></i></div><div class="k">${io ? `한도 ${won(L.original)} 중 ${(ratio * 100).toFixed(0)}% 사용` : `${won(L.original)} 중 ${(ratio * 100).toFixed(0)}% 상환`}</div>` : ""}</div>
+      <div><div class="k">금리</div><div class="v num">${L.rate}%</div><div class="k">${esc(L.rateType || "")}</div></div>
+      <div><div class="k">월 납입</div><div class="v num">${man1(c.pay)}</div><div class="k">이자 ${man1(c.interest)}</div></div>
+      <div><div class="k">만기</div><div class="v num">${esc(L.maturity.replaceAll("-", "."))}</div><div class="k">${METHOD[L.method]}</div></div></li>`;
+  }).join("");
+  const D = sum("bal"), avg = D ? S.loans.reduce((t, L, i) => t + L.rate * cur[i].bal, 0) / D : 0;
+  $("loanSum").innerHTML = `<div><span>남은 대출</span><b>${Math.round(D).toLocaleString()}원</b></div><div><span>월 납입</span><b>${man1(sum("pay"))}</b></div><div><span>그중 이자</span><b>${man1(sum("interest"))}</b></div><div><span>평균 금리</span><b>${avg.toFixed(2)}%</b></div>`;
+
+  /* 연말 잔액 막대 */
+  const [Y0] = parts(d), last = Math.max(Y0, ...S.loans.filter(L => L.method !== "interestOnly").map(L => parts(L.maturity)[0]));
+  const cols = [{t: "지금", d}]; for (let y = Y0 + 1; y <= last; y++) cols.push({t: String(y), d: iso(y, 12, 31)});
+  cols.forEach(c => { c.v = S.loans.map(L => at(L, c.d).bal); c.sum = c.v.reduce((a, b) => a + b, 0); });
+  const io = S.loans.filter(L => L.method === "interestOnly");
+  $("debtLead").textContent = "연말 잔액입니다." + (io.length ? ` ${io.map(L => L.name).join(", ")}은 원금을 갚지 않고 계속 연장한다고 봤습니다.` : "");
+  $("debtLg").innerHTML = S.loans.map((L, i) => `<span><span class="dot" style="background:${color(i)}"></span>${esc(L.name)}</span>`).join("");
+  $("debtTable").innerHTML = `<table><thead><tr><th>시점</th>${S.loans.map(L => `<th>${esc(L.name)}</th>`).join("")}<th>합계</th></tr></thead><tbody>${cols.map(c => `<tr><td>${c.t}</td>${c.v.map(v => `<td>${won(v)}</td>`).join("")}<td><b>${won(c.sum)}</b></td></tr>`).join("")}</tbody></table>`;
+  debtChart($("debtChart"), cols);
+
+  /* 날짜 */
+  const ev = [];
+  S.loans.forEach(L => {
+    const c = at(L, d);
+    if (L.method === "interestOnly") ev.push([L.maturity, `${L.name} 만기`, "연장하지 못하면 잔액을 한 번에 갚아야 합니다."]);
+    else ev.push([L.maturity, `${L.name} 완납`, L.method === "annuity" ? `매달 내던 ${man1(c.pay)}이 남습니다.` : "이후로는 원금과 이자를 내지 않습니다."]);
+    if (L.resetDate) ev.push([L.resetDate, `${L.name} 금리 변경`, L.resetNote || ""]);
+  });
+  ev.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  $("dates").innerHTML = ev.map(([x, t, n]) => { const g = dayGap(d, x); return `<li><time datetime="${esc(x)}">${esc(x.replaceAll("-", "."))}<small>${g >= 0 ? `${g.toLocaleString()}일 남음` : "지난 날짜"}</small></time><div>${esc(t)}<small>${esc(n)}</small></div></li>`; }).join("");
+  if (S.loans.length > 1) {
+    const top = S.loans.reduce((m, L) => L.rate > m.rate ? L : m);
+    $("dates").insertAdjacentHTML("beforeend", `<li style="display:block;border:0">금리가 가장 높은 대출은 ${esc(top.name)}(${top.rate}%)입니다. 100만원을 먼저 갚으면 이자가 1년에 약 ${man1(top.rate * 1e4)} 줄어듭니다.</li>`);
+  }
+}
+function debtChart(el, cols) {
+  const W = Math.max(280, el.clientWidth), H = 270, l = 48, r = 4, t = 24, b = 28, n = cols.length, max = Math.max(1, ...cols.map(c => c.sum));
+  const U = [1e7, 2e7, 5e7, 1e8, 2e8, 5e8, 1e9].find(u => max / u <= 5) || 2e9, y1 = Math.max(max, Math.ceil(max / U) * U);
+  const slot = (W - l - r) / n, bw = Math.min(24, slot * .68), Y = v => t + (1 - v / y1) * (H - t - b), order = S.loans.map((_, i) => i).reverse();
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="연말 대출 잔액 막대그래프">`;
+  for (let v = 0; v <= y1 + 1; v += U) s += `<path class="grid" d="M${l} ${Y(v)}H${W - r}"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end">${v ? (v < 1e8 ? (v / 1e4).toLocaleString() + "만" : eokS(v)) : 0}</text>`;
+  const skip = Math.ceil(44 / slot);
+  cols.forEach((c, k) => {
+    const x = l + slot * k + (slot - bw) / 2; let base = 0; const vis = order.filter(i => c.v[i] > 0);
+    vis.forEach((i, z) => {
+      const yb = Y(base) - (z ? 1 : 0), yt = Y(base + c.v[i]) + (z < vis.length - 1 ? 1 : 0), h = Math.max(1, yb - yt), q = z === vis.length - 1 ? Math.min(4, h) : 0;
+      s += `<path fill="${color(i)}" d="M${x} ${yb}V${yt + q}q0 ${-q} ${q} ${-q}h${bw - 2 * q}q${q} 0 ${q} ${q}V${yb}z"/>`; base += c.v[i];
+    });
+    if (k === 0 || k === n - 1) s += `<text class="strong" x="${k ? W - r : x}" y="${Y(k ? Math.max(c.sum, cols[k - 1].sum, (cols[k - 2] || c).sum) : c.sum) - 8}" text-anchor="${k ? "end" : "start"}">${won(c.sum, "")}</text>`;
+    if (k % skip === 0) s += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${c.t}</text>`;
+    const tip = `<b>${k ? c.t + "년 말" : "지금"} ${won(c.sum)}</b>` + S.loans.map((L, i) => `${esc(L.name)} ${won(c.v[i])}`).join("<br>");
+    s += `<rect class="hit" x="${l + slot * k}" y="${t}" width="${slot}" height="${H - t - b}" tabindex="0" role="img" aria-label="${k ? c.t + "년 말" : "지금"} ${won(c.sum)}" data-tip="${esc(tip)}"/>`;
+  });
+  el.innerHTML = s + "</svg>"; tips(el);
+}
+
+function render() {
+  S.loans.forEach(L => delete L._s);
+  const [y, m] = parts(now()), end = Math.max(0, ...S.loans.filter(L => L.method !== "interestOnly").map(L => { const [a, b] = parts(L.maturity); return (a - y) * 12 + b - m; }));
+  $("when").max = end; step = Math.min(step, end); $("when").value = step;
+  $("seg").innerHTML = Object.entries(NAMES).map(([k, n]) => `<label><input type="radio" name="scen" value="${k}" ${k === scen ? "checked" : ""}><span>${n}<br><small>${won(assetSum(k), "")}</small></span></label>`).join("");
+  $("assets").innerHTML = S.assets.map(assetSection).join("");
+  hero(); loans(); charts();
+  $("foot").textContent = `마지막으로 고친 날: ${new Date(S.updatedAt).toLocaleDateString("ko-KR", {year: "numeric", month: "long", day: "numeric"})}. 시세는 공개 자료로 추정한 값이며 감정평가나 투자 조언이 아닙니다.`;
+}
+const charts = () => document.querySelectorAll("[data-trades]").forEach(el => tradeChart(el, S.assets[el.dataset.trades]));
+let rz, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (S) { hideTip(); charts(); loans(); } }, 150); });
+addEventListener("scroll", hideTip, {passive: true});
+
+/* ── 고치기 ── */
+const F = (cls, label, name, val, attr = "") => `<label class="${cls}">${label}<input name="${name}" value="${esc(val ?? "")}" ${attr}></label>`;
+const N = 'type="number" inputmode="decimal" min="0" step="any"';
+const tradeRow = t => `<div class="row" data-trade>${F("", "계약일", "d", t.d, 'type="date"')}${F("", "금액(만원)", "p", t.p ? t.p / 1e4 : "", N)}${F("", "층", "f", t.f, 'type="number"')}<button class="btn quiet" type="button" data-rm="[data-trade]" aria-label="이 거래 지우기">지우기</button></div>`;
+const assetForm = a => `<div class="item" data-asset="${esc(a.id)}">${F("c6", "이름", "name", a.name)}
+  ${a.auto ? `<label class="autochk"><input type="checkbox" name="autoOn" ${isAuto(a) ? "checked" : ""}> 화면을 열 때마다 자동으로 다시 계산</label>` : ""}
+  ${["낮게", "기준", "높게"].map((n, i) => { const k = ["low", "mid", "high"][i]; return F("c2", n + "(만원)", k, a[k] / 1e4 || "", N + (isAuto(a) && a.auto.type === "trades" ? " disabled" : "")); }).join("")}
+  ${a.trades ? `<div class="c6"><h3 style="font-size:17px;margin-bottom:8px">실거래</h3><div data-trades-box>${a.trades.map(tradeRow).join("")}</div><button class="btn" type="button" data-addtrade>거래 추가</button></div>` : ""}
+  <div class="c6"><button class="btn quiet" type="button" data-rm=".item">이 자산 지우기</button></div></div>`;
+const loanForm = L => `<div class="item" data-loan="${esc(L.id)}">${F("c3", "이름", "name", L.name)}<label class="c3">상환방법<select name="method">${Object.entries(METHOD).map(([k, n]) => `<option value="${k}" ${k === L.method ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+  ${F("c3", "오늘 잔액(원)", "balance", L.name ? Math.round(at(L, now()).bal) : "", N)}${F("c3", "최초금액 또는 한도(원)", "original", L.original, N)}
+  ${F("c2", "금리(%)", "rate", L.rate, N)}${F("c2", "만기일", "maturity", L.maturity, 'type="date"')}${F("c2", "매월 납입일", "payDay", L.payDay, 'type="number" min="1" max="31"')}${F("c6", "금리 종류", "rateType", L.rateType)}
+  <div class="c6"><button class="btn quiet" type="button" data-rm=".item">이 대출 지우기</button></div></div>`;
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const openEdit = $("editBtn").onclick = () => { $("apiKey").value = S.apiKey || ""; $("fAssets").innerHTML = S.assets.map(assetForm).join(""); $("fLoans").innerHTML = S.loans.map(loanForm).join(""); $("editErr").textContent = ""; $("editDlg").showModal(); };
+$("addAsset").onclick = () => { $("fAssets").insertAdjacentHTML("beforeend", assetForm({id: uid("a"), name: "", low: 0, mid: 0, high: 0})); $("fAssets").lastElementChild.querySelector("input").focus(); };
+$("addLoan").onclick = () => { $("fLoans").insertAdjacentHTML("beforeend", loanForm({id: uid("l"), name: "", method: "annuity", payDay: 25})); $("fLoans").lastElementChild.querySelector("input").focus(); };
+$("fAssets").addEventListener("change", e => {
+  if (e.target.name !== "autoOn") return;
+  const it = e.target.closest(".item"), a = S.assets.find(x => x.id === it.dataset.asset);
+  if (a.auto.type === "trades") it.querySelectorAll("[name=low],[name=mid],[name=high]").forEach(i => i.disabled = e.target.checked);
+});
+$("editDlg").addEventListener("click", e => {
+  const rm = e.target.closest("[data-rm]"), ad = e.target.closest("[data-addtrade]");
+  if (rm) rm.closest(rm.dataset.rm).remove();
+  if (ad) ad.previousElementSibling.insertAdjacentHTML("beforeend", tradeRow({d: today(), p: "", f: ""}));
+});
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("editForm").onsubmit = async e => {
+  e.preventDefault();
+  const val = (el, n) => el.querySelector(`[name="${n}"]`).value.trim(), fail = (el, n, msg) => { const f = el.querySelector(`[name="${n}"]`); $("editErr").textContent = msg; f.focus(); throw 0; };
+  try {
+    const d = now();
+    const assets = [...$("fAssets").children].map(el => {
+      const old = S.assets.find(a => a.id === el.dataset.asset) || {id: el.dataset.asset}, name = val(el, "name") || fail(el, "name", "자산 이름을 넣어 주세요.");
+      if (val(el, "mid") === "") fail(el, "mid", `${name}의 기준 금액을 넣어 주세요.`);
+      const w = n => Math.round(+val(el, n) * 1e4), mid = w("mid"), low = val(el, "low") === "" ? mid : w("low"), high = val(el, "high") === "" ? mid : w("high");
+      if (low > mid) fail(el, "low", `${name}의 ‘낮게’ 금액이 기준보다 큽니다.`);
+      if (high < mid) fail(el, "high", `${name}의 ‘높게’ 금액이 기준보다 작습니다.`);
+      const out = {...old, name, low, mid, high};
+      if (old.auto) {
+        out.autoOn = el.querySelector("[name=autoOn]").checked;
+        if (old.auto.type === "depreciation" && (low !== old.low || mid !== old.mid || high !== old.high)) out.auto = {...old.auto, base: d, low, mid, high};
+      }
+      if (old.trades) out.trades = [...el.querySelectorAll("[data-trade]")].map(r => ({d: val(r, "d") || fail(r, "d", "거래 계약일을 넣어 주세요."), p: Math.round(+val(r, "p") * 1e4) || fail(r, "p", "거래 금액을 넣어 주세요."), f: +val(r, "f") || 0}));
+      return out;
+    });
+    const list = [...$("fLoans").children].map(el => {
+      const old = S.loans.find(L => L.id === el.dataset.loan), name = val(el, "name") || fail(el, "name", "대출 이름을 넣어 주세요.");
+      ["balance", "rate"].forEach(n => val(el, n) === "" && fail(el, n, `${name}의 ${n === "rate" ? "금리" : "잔액"}를 넣어 주세요.`));
+      const L = {...(old || {id: el.dataset.loan}), name, method: val(el, "method"), balance: Math.round(+val(el, "balance")), original: +val(el, "original") || 0, rate: +val(el, "rate"), maturity: val(el, "maturity") || fail(el, "maturity", `${name}의 만기일을 넣어 주세요.`), payDay: Math.min(31, Math.max(1, +val(el, "payDay") || 1)), rateType: val(el, "rateType"), baseDate: d};
+      if (L.method !== "interestOnly" && L.balance > 0 && !schedule(L).length) fail(el, "maturity", `${name}의 만기일이 다음 납입일보다 빠릅니다.`);
+      const same = old && old.method === L.method && old.maturity === L.maturity && old.payDay === L.payDay && Math.round(at(old, d).bal) === L.balance;
+      if (!same) delete L.principal; // 잔액이나 만기가 바뀌면 남은 횟수로 다시 나눈다
+      delete L._s; return L;
+    });
+    S = {...S, apiKey: $("apiKey").value.trim(), assets, loans: list, updatedAt: new Date().toISOString()};
+  } catch (x) { if (x !== 0) { console.error(x); $("editErr").textContent = "저장하지 못했습니다. 넣은 값을 확인해 주세요."; } return; }
+  recalc();
+  const ok = store.set("edit", {salt: V.salt, ...(await seal(KEY, clean(S)))});
+  $("editDlg").close(); $("resetBtn").hidden = !ok; render(); sync();
+  toast(ok ? "이 기기에 저장했습니다." : "이 브라우저에는 저장할 수 없습니다. ‘새 파일 만들기’로 내려받아 두세요.");
+};
+$("resetBtn").onclick = async () => {
+  if (!confirm("이 기기에서 고친 내용을 지우고 깃허브에 올라간 내용으로 되돌릴까요?")) return;
+  store.del("edit"); S = await unseal(KEY, V); recalc(); $("resetBtn").hidden = true; render(); sync(); toast("깃허브에 올라간 내용으로 되돌렸습니다.");
+};
+
+/* ── 새 파일 ── */
+$("exportBtn").onclick = () => { $("newPw").value = ""; $("expDlg").showModal(); };
+$("expForm").onsubmit = async e => {
+  e.preventDefault();
+  const pw = $("newPw").value.trim(); let salt = V.salt, raw = KEY, iter = V.iter;
+  if (pw) { salt = b64(crypto.getRandomValues(new Uint8Array(16))); raw = await derive(pw, salt, iter); }
+  const box = {v: 1, iter, salt, ...(await seal(raw, {...clean(S), updatedAt: new Date().toISOString()}))};
+  const html = PRISTINE.replace(/(<script type="application\/json" id="vault">)[\s\S]*?(<\/script>)/, (_, a, z) => a + JSON.stringify(box) + z);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], {type: "text/html"})); a.download = "index.html"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("expDlg").close(); toast("index.html을 내려받았습니다. 깃허브의 finance 폴더에 올려 주세요.");
+};
+
+/* ── 조작 ── */
+$("seg").addEventListener("change", e => { scen = e.target.value; hero(); });
+$("when").addEventListener("input", e => { step = +e.target.value; hero(); });
+$("nowBtn").onclick = () => { step = 0; $("when").value = 0; hero(); $("when").focus(); };
+$("lockBtn").onclick = () => { store.del("key"); store.del("trades"); location.reload(); };
+let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 5000); }
+
+$("lockForm").onsubmit = async e => {
+  e.preventDefault(); $("lockErr").textContent = ""; $("openBtn").disabled = true; $("openBtn").textContent = "여는 중";
+  try {
+    const raw = await derive($("pw").value, V.salt, V.iter); await enter(raw);
+    if ($("keep").checked) store.set("key", {salt: V.salt, raw: b64(raw)});
+    $("pw").value = "";
+  } catch (x) {
+    $("lockErr").textContent = x && x.name === "OperationError" ? "비밀번호가 맞지 않습니다. 대소문자와 하이픈(-)을 확인해 주세요." : "파일을 열지 못했습니다. 페이지를 새로고침해 주세요.";
+    if (!x || x.name !== "OperationError") console.error(x);
+    $("pw").select();
+  } finally { $("openBtn").disabled = false; $("openBtn").textContent = "열기"; }
+};
+(async () => {
+  $("lockBld").innerHTML = building(70, 0, {aria: ""});
+  if (!window.crypto || !crypto.subtle) { $("lockErr").textContent = "이 주소에서는 암호를 풀 수 없습니다. https 주소로 열어 주세요."; return; }
+  V = JSON.parse($("vault").textContent);
+  const k = store.get("key");
+  if (k && k.salt === V.salt) { try { await enter(un64(k.raw)); } catch { store.del("key"); } }
+})();
+</script>
+</body>
+</html>
