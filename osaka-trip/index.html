@@ -112,9 +112,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);flex:none;ma
 .bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ind);border-radius:6px}
 .row .v{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:22px 32px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:22px 32px}
 .tips p{margin:0}
-.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:0 28px}
+.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19em,100%),1fr));gap:0 28px}
 .cl label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .cl input{margin-top:2px}
 .cl input:checked+span{color:var(--mute);text-decoration:line-through}
@@ -225,6 +225,19 @@ html{scroll-padding-top:80px}
 .sch .w .mp .mr{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 10px;padding:8px 14px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:14px;text-decoration:none;max-width:440px;text-align:center}
 .sch .w .mp .mr:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
 .sch .w .mp img{opacity:.92}
+
+/* PHONE: table cells keep their text in one box; long text goes under its label */
+.go a{white-space:normal;max-width:100%;padding-block:8px;line-height:1.35}
+.mb{max-width:100%;flex-wrap:wrap;gap:2px 6px}
+.mb small{white-space:nowrap}
+@media(max-width:600px){
+.stack td>.v{min-width:0;overflow-wrap:anywhere}
+.stack td.lg{display:block;text-align:left}
+.stack td.lg::before{display:block;margin-bottom:2px}
+.stack.two td{display:block;text-align:left}
+.stack.two td::before{content:none}
+.stack.two td:not(:first-child){font-size:14px;line-height:1.6}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -268,9 +281,9 @@ html{scroll-padding-top:80px}
       <table class="stack">
         <thead><tr><th>수하물 (1인)</th><th>가는 편 · 파라타항공</th><th>오는 편 · 대한항공</th></tr></thead>
         <tbody>
-          <tr><td>무료 위탁</td><td><b>15kg</b></td><td><b>1개 23kg</b></td></tr>
-          <tr><td>기내 휴대</td><td>1개 10kg (55×40×20cm) + 노트북·핸드백 등 소지품</td><td>가방 1개 + 소지품 1개</td></tr>
-          <tr><td>초과 시</td><td>온라인 5kg 35,000원 (출발 24시간 전까지), 공항 1kg 12,000원</td><td>2개째·23kg 초과 시 추가 요금</td></tr>
+          <tr><td><div class="v">무료 위탁</div></td><td><div class="v"><b>15kg</b></div></td><td><div class="v"><b>1개 23kg</b></div></td></tr>
+          <tr><td><div class="v">기내 휴대</div></td><td class="lg"><div class="v">1개 10kg (55×40×20cm) + 노트북·핸드백 등 소지품</div></td><td><div class="v">가방 1개 + 소지품 1개</div></td></tr>
+          <tr><td><div class="v">초과 시</div></td><td class="lg"><div class="v">온라인 5kg 35,000원 (출발 24시간 전까지), 공항 1kg 12,000원</div></td><td><div class="v">2개째·23kg 초과 시 추가 요금</div></td></tr>
         </tbody>
       </table>
     </div>
@@ -283,23 +296,23 @@ html{scroll-padding-top:80px}
       <table class="stack">
         <thead><tr><th>2터미널 → 1터미널</th><th>타는 곳 · 운행</th><th>시간</th><th>요금</th></tr></thead>
         <tbody>
-          <tr><td>공항 셔틀버스 공항03번</td><td>2터미널 3층, 04:30~23:35, 7~20분 간격 (2터미널 → P5 예약주차장 → 1터미널)</td><td class="nw">약 18분</td><td class="nw">무료</td></tr>
-          <tr><td>공항철도 일반열차</td><td>인천공항2터미널역 → 1터미널역. 일반열차 첫차 05:08, 새벽에도 6~7분 간격(휴일 기준 05:47·05:53·05:57 등, <a href="https://www.airportrailroad.com/train/normal/info/110/0" target="_blank" rel="noopener noreferrer">공식 시간표</a>). 05:16·06:00 등 직통열차는 지정석 표가 따로 필요하니 일반열차를 타세요</td><td class="nw">약 6분</td><td class="nw">1인 1,200원</td></tr>
+          <tr><td><div class="v">공항 셔틀버스 공항03번</div></td><td class="lg"><div class="v">2터미널 3층, 04:30~23:35, 7~20분 간격 (2터미널 → P5 예약주차장 → 1터미널)</div></td><td class="nw"><div class="v">약 18분</div></td><td class="nw"><div class="v">무료</div></td></tr>
+          <tr><td><div class="v">공항철도 일반열차</div></td><td class="lg"><div class="v">인천공항2터미널역 → 1터미널역. 일반열차 첫차 05:08, 새벽에도 6~7분 간격(휴일 기준 05:47·05:53·05:57 등, <a href="https://www.airportrailroad.com/train/normal/info/110/0" target="_blank" rel="noopener noreferrer">공식 시간표</a>). 05:16·06:00 등 직통열차는 지정석 표가 따로 필요하니 일반열차를 타세요</div></td><td class="nw"><div class="v">약 6분</div></td><td class="nw"><div class="v">1인 1,200원</div></td></tr>
         </tbody>
       </table>
     </div>
     <figure class="dmap" style="margin:16px 0 0"><a href="img/icn-shuttle-route.jpg"><img src="img/icn-shuttle-route.jpg" alt="인천공항 셔틀버스 노선도: 2터미널 예약주차장에서 공항02번으로 2터미널, 3층 7번에서 공항03번으로 1터미널 3층까지 가는 동선을 빨간 번호 1~4로 표시" width="1100" height="1173" loading="lazy"></a><figcaption>빨간 번호 ①~④가 1/2 아침 동선입니다. 초록 공항02번(2터미널 ↔ 주차장, 24시간), 주황 공항03번(2터미널 → P5 예약주차장 → 1터미널, 04:30~23:35). T2 장기주차장·주차타워에 세우면 공항03번이 그곳에서도 출발해 한 번에 1터미널까지 갑니다. 원본: <a href="https://www.airport.kr/ap_ko/6600/subview.do" target="_blank" rel="noopener noreferrer">인천공항 공식 셔틀버스 노선도</a>. 누르면 크게 보입니다.</figcaption></figure>
     <h3 style="margin-top:20px">1/2 출발 아침 동선</h3>
     <div class="scroll">
-      <table class="stack">
+      <table class="stack two">
         <thead><tr><th>시각</th><th>할 일</th></tr></thead>
         <tbody>
-          <tr><td class="nw">~05:30</td><td>2터미널 예약주차장 도착 (예약한 입차 시각에서 4시간 넘게 늦으면 예약이 자동 취소)</td></tr>
-          <tr><td class="nw">~05:50</td><td>공항02번 셔틀로 2터미널 건물 1층 5번 승강장</td></tr>
-          <tr><td class="nw">~06:00</td><td>2터미널 3층 → 공항03번 셔틀(약 18분) 또는 공항철도(약 6분)</td></tr>
-          <tr><td class="nw"><b>06:00~06:30</b></td><td><b>하나은행 엔화 수령</b> (앱 신청 완료): 1터미널 <b>3층 일반지역 하나은행 환전소</b>(06:00~22:00). 3층에 2곳(<b>2번 출국장 부근</b>, <b>11번 출입구 부근</b>)이 있으니 앱 수령증에 적힌 창구로 갑니다. 신청한 본인이 신분증을 들고 가야 하고 대신 받을 수 없습니다 · <a href="https://www.airport.kr/ap_ko/1008/subview.do?TERMINAL_ID=T1" target="_blank" rel="noopener noreferrer">공항 환전소 위치 (공식)</a></td></tr>
-          <tr><td class="nw"><b>~06:30</b></td><td><b>1터미널 도착</b> → 파라타항공 체크인, 짐 부치기 (정초 연휴라 출발 2시간 반 전 목표)</td></tr>
-          <tr><td class="nw">08:55</td><td>WE511 출발</td></tr>
+          <tr><td class="nw"><div class="v">~05:30</div></td><td><div class="v">2터미널 예약주차장 도착 (예약한 입차 시각에서 4시간 넘게 늦으면 예약이 자동 취소)</div></td></tr>
+          <tr><td class="nw"><div class="v">~05:50</div></td><td><div class="v">공항02번 셔틀로 2터미널 건물 1층 5번 승강장</div></td></tr>
+          <tr><td class="nw"><div class="v">~06:00</div></td><td><div class="v">2터미널 3층 → 공항03번 셔틀(약 18분) 또는 공항철도(약 6분)</div></td></tr>
+          <tr><td class="nw"><div class="v"><b>06:00~06:30</b></div></td><td><div class="v"><b>하나은행 엔화 수령</b> (앱 신청 완료): 1터미널 <b>3층 일반지역 하나은행 환전소</b>(06:00~22:00). 3층에 2곳(<b>2번 출국장 부근</b>, <b>11번 출입구 부근</b>)이 있으니 앱 수령증에 적힌 창구로 갑니다. 신청한 본인이 신분증을 들고 가야 하고 대신 받을 수 없습니다 · <a href="https://www.airport.kr/ap_ko/1008/subview.do?TERMINAL_ID=T1" target="_blank" rel="noopener noreferrer">공항 환전소 위치 (공식)</a></div></td></tr>
+          <tr><td class="nw"><div class="v"><b>~06:30</b></div></td><td><div class="v"><b>1터미널 도착</b> → 파라타항공 체크인, 짐 부치기 (정초 연휴라 출발 2시간 반 전 목표)</div></td></tr>
+          <tr><td class="nw"><div class="v">08:55</div></td><td><div class="v">WE511 출발</div></td></tr>
         </tbody>
       </table>
     </div>
@@ -341,12 +354,12 @@ html{scroll-padding-top:80px}
       <table class="stack">
         <thead><tr><th>목적지</th><th>경로</th><th>시간</th></tr></thead>
         <tbody>
-          <tr><td>난바·도톤보리</td><td>걸어서, 또는 사카이스지선 에비스초 → 닛폰바시</td><td class="nw">약 15분</td></tr>
-          <tr><td>간사이공항</td><td>사카이스지선 덴가차야 또는 난카이 난바에서 라피트</td><td class="nw">약 45~50분</td></tr>
-          <tr><td>오사카성</td><td>사카이스지선 → 주오선 다니마치욘초메, 걸어서 15분</td><td class="nw">약 35분</td></tr>
-          <tr><td>우메다</td><td>도부쓰엔마에역에서 미도스지선</td><td class="nw">약 25분</td></tr>
-          <tr><td>교토 후시미이나리 (투어 버스)</td><td>닛폰바시 쓰루톤탄 앞 08:10 집합 → 투어 버스</td><td class="nw">약 1시간 (정초 추정)</td></tr>
-          <tr><td>유니버설 스튜디오 재팬</td><td>닛폰바시 → 한신 난바선 니시쿠조 → JR 유메사키선</td><td class="nw">약 35분</td></tr>
+          <tr><td><div class="v">난바·도톤보리</div></td><td><div class="v">걸어서, 또는 사카이스지선 에비스초 → 닛폰바시</div></td><td class="nw"><div class="v">약 15분</div></td></tr>
+          <tr><td><div class="v">간사이공항</div></td><td><div class="v">사카이스지선 덴가차야 또는 난카이 난바에서 라피트</div></td><td class="nw"><div class="v">약 45~50분</div></td></tr>
+          <tr><td><div class="v">오사카성</div></td><td><div class="v">사카이스지선 → 주오선 다니마치욘초메, 걸어서 15분</div></td><td class="nw"><div class="v">약 35분</div></td></tr>
+          <tr><td><div class="v">우메다</div></td><td><div class="v">도부쓰엔마에역에서 미도스지선</div></td><td class="nw"><div class="v">약 25분</div></td></tr>
+          <tr><td><div class="v">교토 후시미이나리 (투어 버스)</div></td><td><div class="v">닛폰바시 쓰루톤탄 앞 08:10 집합 → 투어 버스</div></td><td class="nw"><div class="v">약 1시간 (정초 추정)</div></td></tr>
+          <tr><td><div class="v">유니버설 스튜디오 재팬</div></td><td><div class="v">닛폰바시 → 한신 난바선 니시쿠조 → JR 유메사키선</div></td><td class="nw"><div class="v">약 35분</div></td></tr>
         </tbody>
       </table>
     </div>
@@ -538,10 +551,10 @@ html{scroll-padding-top:80px}
       <div><h3>교통카드 · 패스</h3><p>1인 1장 ICOCA에 3,000엔쯤 충전하면 지하철·JR·긴테쓰·한신을 모두 탑니다. 우리 일정의 교통비는 1인 약 6,500엔이라 오사카 주유패스(1일 3,500엔)나 간사이 레일웨이 패스(2일 5,200엔)는 본전이 안 됩니다. 작은 가게나 택시에서 쓸 현금도 조금 챙기세요.</p></div>
       <div id="icoca"><h3>ICOCA 사는 곳 · 반환하는 곳 · 수수료</h3>
         <div class="scroll"><table class="stack"><thead><tr><th>할 일</th><th>곳</th><th>언제</th><th>메모</th></tr></thead><tbody>
-          <tr><td><span><b>사기</b> (실물 카드 2장)</span></td><td><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 간사이공항역 매표소(미도리노마도구치)</a> 또는 ICOCA 발매기</span></td><td class="nw"><span>1/2 도착 후, 라피트 타기 전</span></td><td><span>1장 2,000엔, 현금만. 여권을 보여 주면 외국인 전용 디자인 카드도 같은 값</span></td></tr>
-          <tr><td><span><b>사기</b> (아이폰 1장)</span></td><td><span>Apple 지갑 → + → 교통카드 → ICOCA</span></td><td class="nw"><span>출국 전</span></td><td><span>해외 겸용 Visa·Mastercard로 충전. 갤럭시는 안 되니 실물 카드</span></td></tr>
-          <tr><td><span><b>반환</b></span></td><td><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 간사이공항역 매표소</a> (개찰구 밖)</span></td><td class="nw"><span>1/6 17:20 공항 도착 후, 체크인 전</span></td><td><span>잔액 − 220엔 + 보증금 500엔. 잔액 0엔이면 수수료 없이 500엔</span></td></tr>
-          <tr><td><span>사기·반환 (대안)</span></td><td><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E5%A4%A7%E9%98%AA%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 오사카역 매표소</a></span></td><td class="nw"><span>1/4 (3일차)</span></td><td><span>공항에서 못 샀을 때</span></td></tr>
+          <tr><td><div class="v"><span><b>사기</b> (실물 카드 2장)</span></div></td><td class="lg"><div class="v"><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 간사이공항역 매표소(미도리노마도구치)</a> 또는 ICOCA 발매기</span></div></td><td class="nw"><div class="v"><span>1/2 도착 후, 라피트 타기 전</span></div></td><td class="lg"><div class="v"><span>1장 2,000엔, 현금만. 여권을 보여 주면 외국인 전용 디자인 카드도 같은 값</span></div></td></tr>
+          <tr><td><div class="v"><span><b>사기</b> (아이폰 1장)</span></div></td><td><div class="v"><span>Apple 지갑 → + → 교통카드 → ICOCA</span></div></td><td class="nw"><div class="v"><span>출국 전</span></div></td><td class="lg"><div class="v"><span>해외 겸용 Visa·Mastercard로 충전. 갤럭시는 안 되니 실물 카드</span></div></td></tr>
+          <tr><td><div class="v"><span><b>반환</b></span></div></td><td><div class="v"><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 간사이공항역 매표소</a> (개찰구 밖)</span></div></td><td class="nw"><div class="v"><span>1/6 17:20 공항 도착 후, 체크인 전</span></div></td><td class="lg"><div class="v"><span>잔액 − 220엔 + 보증금 500엔. 잔액 0엔이면 수수료 없이 500엔</span></div></td></tr>
+          <tr><td><div class="v"><span>사기·반환 (대안)</span></div></td><td><div class="v"><span><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E5%A4%A7%E9%98%AA%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">JR 오사카역 매표소</a></span></div></td><td class="nw"><div class="v"><span>1/4 (3일차)</span></div></td><td><div class="v"><span>공항에서 못 샀을 때</span></div></td></tr>
         </tbody></table></div>
         <p style="margin-top:12px"><b>사기</b> 실물 카드는 JR 간사이공항역 매표소(미도리노마도구치)나 ICOCA 마크가 있는 발매기에서 2,000엔에 삽니다(보증금 500엔 포함, 1,500엔 사용). 현금만 되고, 매표소에서 여권을 보여 주면 외국인 전용 디자인 카드(1인 1장)도 같은 값에 살 수 있습니다. <b>아이폰</b>은 Apple 지갑 → + → 교통카드 → ICOCA로 출국 전에 만들고 익스프레스 교통카드로 지정하세요. Visa·Mastercard 해외 겸용 카드가 지갑에 있어야 충전되고, 환불은 안 됩니다. 갤럭시는 실물 카드를 사세요. 충전은 역 발매기와 편의점 계산대에서 현금으로 하며, 최대 2만 엔까지 넣을 수 있습니다.</p><p><b>수수료</b> 사고, 충전하고, 쓸 때는 수수료가 없습니다. 환불할 때만 220엔이 붙습니다.</p><p><b>환불</b> 돌려받는 돈은 「남은 잔액 − 220엔 + 보증금 500엔」입니다. 예를 들어 잔액이 700엔이면 980엔을 받습니다. 잔액이 220엔 이하면 보증금 500엔만 돌려받고, 잔액을 0엔까지 다 쓰고 환불하면 수수료 없이 500엔을 받습니다. 환불은 JR 서일본 역의 매표소(미도리노마도구치)에서 개찰구 밖에서만 됩니다. 간사이공항역은 JR과 난카이가 같은 역 건물을 써서, 라피트를 타고 내리는 길에 JR 매표소에 들러 첫날 사고 마지막 날 환불하기 편하고, 3일차에 지나가는 JR 오사카역 매표소에서도 됩니다. 카드는 돌려주게 되니, 일본에 다시 올 계획이 있으면 환불하지 않고 가져가도 됩니다.</p><p><b>마지막 날 요령</b> 5일차에는 남은 지하철 요금만 남기고 나머지는 편의점이나 공항 가게에서 ICOCA로 결제해 잔액을 줄이세요. 아이폰 ICOCA는 보증금이 없고 잔액 환불이 어려워(일본 은행 계좌가 필요한 것으로 알려짐) 마지막 날 다 쓰는 것이 좋습니다.</p><div class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">구입·환불: JR 간사이공항역 매표소 (1·5일차)</a><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E5%A4%A7%E9%98%AA%E9%A7%85%20%E3%81%BF%E3%81%A9%E3%82%8A%E3%81%AE%E7%AA%93%E5%8F%A3" target="_blank" rel="noopener noreferrer">구입·환불: JR 오사카역 매표소 (3일차)</a></div></div>
       <div id="esim"><h3>eSIM 현지 도착 후 설정 (도시락eSIM, 갤럭시 S23 FE)</h3><p>설치는 출발 전날(1/1) 집 와이파이에서 끝내 두고, 설치 후 eSIM은 꺼 둡니다. 간사이공항에 내리면 아래 순서로 켭니다. 도시락eSIM 공식 갤럭시 안내(Android 13 이후) 기준이고, 상품은 소프트뱅크 <b>로컬망</b>·데이터 전용·<b>핫스팟 가능</b>입니다. 갤럭시 S23 FE는 삼성 공식 eSIM 지원 기기이고 도시락 지원 목록(S23 시리즈 전체)에도 들어 있습니다. 가족은 이 폰의 핫스팟에 연결해 씁니다.</p>
@@ -598,15 +611,15 @@ html{scroll-padding-top:80px}
       <table class="stack">
         <thead><tr><th>예약</th><th>날짜</th><th>금액</th><th>예약 내역</th></tr></thead>
         <tbody>
-          <tr><td>항공 (파라타 WE511 / 대한항공 KE734) · 숙소 4박 · 여행자보험 3인</td><td class="nw">1/2~1/6</td><td class="nw">1,994,470원</td><td><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></td></tr>
-          <tr><td>USJ 1일 입장권 (스튜디오 패스) 3장</td><td class="nw">1/3</td><td class="nw">265,800원</td><td><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></td></tr>
-          <tr><td>USJ 익스프레스 패스 7 (마인카트 &amp; 미니언, 12:40 회차) 3장</td><td class="nw">1/3</td><td class="nw">632,814원</td><td><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></td></tr>
-          <tr><td>교토 버스투어 엔데이트립 (한국어 가이드·사진 촬영) 3인, 결제 완료</td><td class="nw">1/5</td><td class="nw">111,000원</td><td><span><a href="https://www.myrealtrip.com/reservations/list" target="_blank" rel="noopener noreferrer">마이리얼트립 예약 내역</a> · <a href="https://experiences.myrealtrip.com/products/3412140" target="_blank" rel="noopener noreferrer">상품 안내</a></span></td></tr>
-          <tr><td>eSIM (도시락eSIM 소프트뱅크 무제한 5일, 1회선)</td><td class="nw">1/2~1/6</td><td class="nw">12,560원</td><td><a href="https://dosirakesim.com/Mypage" target="_blank" rel="noopener noreferrer">도시락eSIM 구매 내역</a></td></tr>
-          <tr><td>라피트 디지털 킷푸 (1/2 공항→난바, 1/6 난바→공항 각 3장)</td><td class="nw">1/2, 1/6</td><td class="nw">1인 1,410엔</td><td><a href="https://nk-digital-ticket.nankai.co.jp/tabs/ticket" target="_blank" rel="noopener noreferrer">구매한 티켓</a></td></tr>
-          <tr><td>n・e・s・t 난바점 짐 보관 (Bounce, 짐 3개)</td><td class="nw">1/2 11:00~18:00</td><td class="nw">3,705엔</td><td><a href="https://ja.bounce.com/?utm_source=affiliates&amp;utm_campaign=qrcode&amp;ref=NANHAIDIANQI42281699&amp;coupon=NANKAI5" target="_blank" rel="noopener noreferrer">Bounce (앱 예약 내역)</a></td></tr>
-          <tr><td>인천공항 2터미널 예약주차장</td><td class="nw">1/2~1/6</td><td class="nw">출차 때 정산 (약 45,000원)</td><td><a href="https://parking.airport.kr/reserve" target="_blank" rel="noopener noreferrer">예약 조회·취소</a></td></tr>
-          <tr><td>인천공항 주차대행 (예약주차장과 중복, 하나 취소 예정)</td><td class="nw">1/2~1/6</td><td class="nw">대행료 2만원 + 주차료</td><td><span><a href="https://maxerve-mparking.com/valet" target="_blank" rel="noopener noreferrer">1터미널 맥서브</a> · <a href="https://valet.amanopark.co.kr" target="_blank" rel="noopener noreferrer">2터미널 아마노</a></span></td></tr>
+          <tr><td class="lg"><div class="v">항공 (파라타 WE511 / 대한항공 KE734) · 숙소 4박 · 여행자보험 3인</div></td><td class="nw"><div class="v">1/2~1/6</div></td><td class="nw"><div class="v">1,994,470원</div></td><td><div class="v"><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></div></td></tr>
+          <tr><td><div class="v">USJ 1일 입장권 (스튜디오 패스) 3장</div></td><td class="nw"><div class="v">1/3</div></td><td class="nw"><div class="v">265,800원</div></td><td><div class="v"><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></div></td></tr>
+          <tr><td class="lg"><div class="v">USJ 익스프레스 패스 7 (마인카트 &amp; 미니언, 12:40 회차) 3장</div></td><td class="nw"><div class="v">1/3</div></td><td class="nw"><div class="v">632,814원</div></td><td><div class="v"><a href="https://kr.trip.com/order/all?locale=ko-KR&amp;curr=KRW" target="_blank" rel="noopener noreferrer">트립닷컴 예약 내역</a></div></td></tr>
+          <tr><td class="lg"><div class="v">교토 버스투어 엔데이트립 (한국어 가이드·사진 촬영) 3인, 결제 완료</div></td><td class="nw"><div class="v">1/5</div></td><td class="nw"><div class="v">111,000원</div></td><td><div class="v"><span><a href="https://www.myrealtrip.com/reservations/list" target="_blank" rel="noopener noreferrer">마이리얼트립 예약 내역</a> · <a href="https://experiences.myrealtrip.com/products/3412140" target="_blank" rel="noopener noreferrer">상품 안내</a></span></div></td></tr>
+          <tr><td class="lg"><div class="v">eSIM (도시락eSIM 소프트뱅크 무제한 5일, 1회선)</div></td><td class="nw"><div class="v">1/2~1/6</div></td><td class="nw"><div class="v">12,560원</div></td><td><div class="v"><a href="https://dosirakesim.com/Mypage" target="_blank" rel="noopener noreferrer">도시락eSIM 구매 내역</a></div></td></tr>
+          <tr><td class="lg"><div class="v">라피트 디지털 킷푸 (1/2 공항→난바, 1/6 난바→공항 각 3장)</div></td><td class="nw"><div class="v">1/2, 1/6</div></td><td class="nw"><div class="v">1인 1,410엔</div></td><td><div class="v"><a href="https://nk-digital-ticket.nankai.co.jp/tabs/ticket" target="_blank" rel="noopener noreferrer">구매한 티켓</a></div></td></tr>
+          <tr><td class="lg"><div class="v">n・e・s・t 난바점 짐 보관 (Bounce, 짐 3개)</div></td><td class="nw"><div class="v">1/2 11:00~18:00</div></td><td class="nw"><div class="v">3,705엔</div></td><td><div class="v"><a href="https://ja.bounce.com/?utm_source=affiliates&amp;utm_campaign=qrcode&amp;ref=NANHAIDIANQI42281699&amp;coupon=NANKAI5" target="_blank" rel="noopener noreferrer">Bounce (앱 예약 내역)</a></div></td></tr>
+          <tr><td><div class="v">인천공항 2터미널 예약주차장</div></td><td class="nw"><div class="v">1/2~1/6</div></td><td class="nw"><div class="v">출차 때 정산 (약 45,000원)</div></td><td><div class="v"><a href="https://parking.airport.kr/reserve" target="_blank" rel="noopener noreferrer">예약 조회·취소</a></div></td></tr>
+          <tr><td class="lg"><div class="v">인천공항 주차대행 (예약주차장과 중복, 하나 취소 예정)</div></td><td class="nw"><div class="v">1/2~1/6</div></td><td class="nw"><div class="v">대행료 2만원 + 주차료</div></td><td><div class="v"><span><a href="https://maxerve-mparking.com/valet" target="_blank" rel="noopener noreferrer">1터미널 맥서브</a> · <a href="https://valet.amanopark.co.kr" target="_blank" rel="noopener noreferrer">2터미널 아마노</a></span></div></td></tr>
         </tbody>
       </table>
     </div>
